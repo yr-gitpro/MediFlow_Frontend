@@ -4,7 +4,18 @@ All notable changes to **MediFlow Frontend** are documented in this file with ti
 
 ---
 
-## [Unreleased] — PR #18: 2× Upscaled README Assets (4:4:4 Chroma)
+## [Unreleased] — PR #19: Login Page Editorial Illustration
+
+**Date:** `2026-12-22` (IST, `UTC+05:30`)  
+**Branch:** `feat/login-panel-illustration` (branched from `main` at `d8b0df3`)
+
+| Timestamp (IST) | Area / Category | Files Changed | What Changed | Why It Was Needed |
+| :--- | :--- | :--- | :--- | :--- |
+| `2026-12-22 12:36` | Login Visual Polish | `assets/login-illustration.jpg` *(new)*, `index.html`, `styles.css` | Replaced the 3 bullet points below the login headline with a matching flat-isometric clinic hardware illustration (`1358×694`, 119 KB, 4:4:4 chroma JPEG cropped cleanly from `mediflow_hero_banner_v2` without the ruler edge) framed inside a hairline rounded card. Kept all 5 operational dashboards distraction-free and hid the illustration cleanly on mobile (`<= 820px`). | Adds cohesive visual character on the login entry screen without cluttering staff/patient workspaces or affecting mobile layout. |
+
+---
+
+## [Merged] — PR #18: 2× Upscaled README Assets (4:4:4 Chroma)
 
 **Date:** `2026-12-22` (IST, `UTC+05:30`)  
 **Branch:** `docs/upscale-readme-images` (branched from `main` at `9b7790e`)
