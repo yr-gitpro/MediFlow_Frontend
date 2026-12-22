@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-label="MediFlow Healthcare Workflow Frontend Banner">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(20,20,19,0.05)" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Warm paper background -->
+  <rect width="1200" height="300" rx="20" fill="#F4F1EA"/>
+  <rect width="1200" height="300" rx="20" fill="url(#grid)"/>
+  <rect x="1" y="1" width="1198" height="298" rx="19" fill="none" stroke="rgba(20,20,19,0.18)" stroke-width="2"/>
+
+  <!-- Subtle bottom vernier ruler ticks -->
+  <g stroke="rgba(20,20,19,0.2)" stroke-width="1">
+    <line x1="60" y1="264" x2="1140" y2="264"/>
+    <path d="M60 256v16 M120 259v10 M180 259v10 M240 256v16 M300 259v10 M360 259v10 M420 256v16 M480 259v10 M540 259v10 M600 256v16 M660 259v10 M720 259v10 M780 256v16 M840 259v10 M900 259v10 M960 256v16 M1020 259v10 M1080 259v10 M1140 256v16"/>
+  </g>
+
+  <!-- Brand icon badge -->
+  <rect x="64" y="66" width="64" height="64" rx="15" fill="#141413"/>
+  <rect x="90" y="79" width="12" height="38" rx="4" fill="#FF4D1C"/>
+  <rect x="77" y="92" width="38" height="12" rx="4" fill="#FF4D1C"/>
+  <polyline points="81,98 88,98 92,89 98,107 102,98 111,98" fill="none" stroke="#F4F1EA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Status pill -->
+  <rect x="148" y="84" width="160" height="28" rx="14" fill="#F9F7F2" stroke="rgba(20,20,19,0.22)" stroke-width="1"/>
+  <circle cx="166" cy="98" r="4" fill="#18A957"/>
+  <text x="178" y="102" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="600" fill="#5C5A54" letter-spacing="0.4">LIVE DEMO  ·  v2.0</text>
+
+  <!-- Title & subtitle -->
+  <text x="64" y="182" font-family="Georgia, 'Times New Roman', serif" font-size="54" fill="#141413" letter-spacing="-1">MediFlow</text>
+  <line x1="64" y1="194" x2="278" y2="194" stroke="#FF4D1C" stroke-width="3" stroke-linecap="round"/>
+  <text x="64" y="226" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="17" fill="#5C5A54">Connected clinic workflow prototype — Reception, Doctor, Pharmacy, Billing &amp; Patient Portal.</text>
+
+  <!-- Right-side mini workflow diagram cards -->
+  <g transform="translate(720, 62)">
+    <rect x="0" y="0" width="416" height="162" rx="16" fill="#F9F7F2" stroke="rgba(20,20,19,0.22)" stroke-width="1.2"/>
+    <text x="20" y="28" font-family="Inter, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#5C5A54" letter-spacing="1.2">END-TO-END CLINIC FLOW</text>
+
+    <!-- Nodes row 1 -->
+    <rect x="20" y="46" width="84" height="40" rx="10" fill="#EAE5DA" stroke="rgba(20,20,19,0.2)"/>
+    <text x="62" y="70" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#141413">Reception</text>
+
+    <path d="M106 66h18" stroke="#FF4D1C" stroke-width="2" stroke-linecap="round"/>
+    <path d="M119 61l5 5-5 5" fill="none" stroke="#FF4D1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="128" y="46" width="76" height="40" rx="10" fill="rgba(255,77,28,0.12)" stroke="#FF4D1C"/>
+    <text x="166" y="70" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#FF4D1C">Doctor</text>
+
+    <path d="M206 66h18" stroke="#FF4D1C" stroke-width="2" stroke-linecap="round"/>
+    <path d="M219 61l5 5-5 5" fill="none" stroke="#FF4D1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="228" y="46" width="82" height="40" rx="10" fill="#EAE5DA" stroke="rgba(20,20,19,0.2)"/>
+    <text x="269" y="70" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#141413">Pharmacy</text>
+
+    <path d="M312 66h18" stroke="#18A957" stroke-width="2" stroke-linecap="round"/>
+    <path d="M325 61l5 5-5 5" fill="none" stroke="#18A957" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="334" y="46" width="62" height="40" rx="10" fill="rgba(24,169,87,0.14)" stroke="#18A957"/>
+    <text x="365" y="70" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#147A40">Billing</text>
+
+    <!-- Patient portal bar -->
+    <path d="M269 88v16 M166 104h103" fill="none" stroke="rgba(20,20,19,0.28)" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <rect x="20" y="106" width="376" height="36" rx="18" fill="#141413"/>
+    <circle cx="42" cy="124" r="4" fill="#18A957"/>
+    <text x="56" y="128" font-family="Inter, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#F4F1EA">Patient Portal  —  Reminders, History, Receipts &amp; Symptom Reports</text>
+  </g>
+</svg>
