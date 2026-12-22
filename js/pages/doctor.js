@@ -26,6 +26,7 @@ import {
     showToast,
     statusBadgeClass,
 } from '../ui.js';
+import { getLiveClient, isCloudSessionActive } from '../supabase-sync.js';
 
 export function initDoctorPage({ registerDirty, registerRefresher }) {
     const doctorQueueEl = document.getElementById('doctor-queue');
@@ -330,11 +331,19 @@ export function initDoctorPage({ registerDirty, registerRefresher }) {
                     className: `btn-small compact-btn${r.reviewed ? ' btn-secondary' : ''}`,
                     text: r.reviewed ? 'Reopen' : 'Mark Reviewed',
                     on: {
-                        click: () => {
+                        click: async () => {
                             const latest = getDB(STORAGE_KEYS.patientReports, []);
                             const idx = latest.findIndex((item) => item.id === r.id);
                             if (idx > -1) {
                                 const nextReviewed = !latest[idx].reviewed;
+                                if (isCloudSessionActive()) {
+                                    try {
+                                        await getLiveClient().reviewReport(r.id, nextReviewed);
+                                    } catch (err) {
+                                        showToast(err?.message || 'Unable to update report in Supabase.', 'error');
+                                        return;
+                                    }
+                                }
                                 latest[idx] = {
                                     ...latest[idx],
                                     reviewed: nextReviewed,
@@ -519,6 +528,22 @@ export function initDoctorPage({ registerDirty, registerRefresher }) {
         const consultationFee = CONSULTATION_FEES[consultationType];
         const consultationDesc = consultationType === 'specialist' ? 'Specialist Consultation' : 'General Consultation';
         const nowIso = new Date().toISOString();
+
+        if (isCloudSessionActive()) {
+            try {
+                const sb = getLiveClient();
+                await sb.updateVisit(visitId, {
+                    status: 'Consulted',
+                    clinical_notes: notesText,
+                    prescribed_meds: meds,
+                    consulted_at: nowIso,
+                });
+                await sb.createConsultationInvoice(visitId);
+            } catch (err) {
+                showToast(err?.message || 'Unable to submit consultation to Supabase.', 'error');
+                return;
+            }
+        }
 
         updateReceptionStatus(recQ, visitId, patient.token, 'Consulted', {
             clinicalNotes: notesText,

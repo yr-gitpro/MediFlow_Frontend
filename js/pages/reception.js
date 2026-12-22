@@ -9,6 +9,7 @@ import {
     updateReceptionStatus,
 } from '../store.js';
 import { el, formatTime, printDocument, showConfirm, showEditVitalsModal, showToast, statusBadgeClass } from '../ui.js';
+import { getLiveClient, isCloudSessionActive, mapAppointmentRow, mapVisitRow } from '../supabase-sync.js';
 
 export function initReceptionPage({ registerDirty, registerRefresher }) {
     const queueBody = document.getElementById('queue-body');
@@ -24,7 +25,7 @@ export function initReceptionPage({ registerDirty, registerRefresher }) {
     const clearApptDirty = registerDirty(apptForm);
     const saveOpts = { onError: (m) => showToast(m, 'error') };
 
-    const checkInPatient = ({
+    const checkInPatient = async ({
         name,
         phone,
         type = 'general',
@@ -35,6 +36,46 @@ export function initReceptionPage({ registerDirty, registerRefresher }) {
         bp = 'Pending triage',
         spo2 = 'Pending triage',
     }) => {
+        if (isCloudSessionActive()) {
+            try {
+                const sb = getLiveClient();
+                const row = await sb.createVisit({
+                    patient_name: name,
+                    patient_phone: phone,
+                    consultation_type: type === 'specialist' ? 'specialist' : 'general',
+                    age_sex: age,
+                    allergies,
+                    complaint: complaint || 'Not recorded',
+                    temp,
+                    bp,
+                    spo2,
+                });
+                const mapped = mapVisitRow(row);
+                const recQ = getDB(STORAGE_KEYS.receptionQ, []);
+                const docQ = getDB(STORAGE_KEYS.doctorQ, []);
+                recQ.push(mapped);
+                docQ.push({
+                    id: mapped.id,
+                    token: mapped.token,
+                    name: mapped.name,
+                    type: mapped.type,
+                    age: mapped.age,
+                    allergies: mapped.allergies,
+                    complaint: mapped.complaint,
+                    history: `Phone: ${mapped.phone} | Type: ${mapped.type === 'specialist' ? 'Specialist' : 'General Checkup'}`,
+                    temp: mapped.temp,
+                    bp: mapped.bp,
+                    spo2: mapped.spo2,
+                });
+                setDB(STORAGE_KEYS.receptionQ, recQ, saveOpts);
+                setDB(STORAGE_KEYS.doctorQ, docQ, saveOpts);
+                return { token: mapped.token, visitId: mapped.id };
+            } catch (err) {
+                showToast(err?.message || 'Unable to register patient in Supabase.', 'error');
+                return null;
+            }
+        }
+
         const recQ = getDB(STORAGE_KEYS.receptionQ, []);
         const docQ = getDB(STORAGE_KEYS.doctorQ, []);
         const token = allocateNextToken(recQ);
@@ -127,9 +168,25 @@ export function initReceptionPage({ registerDirty, registerRefresher }) {
                                 click: async () => {
                                     const updates = await showEditVitalsModal(p);
                                     if (!updates) return;
+                                    const visitId = getRecordId(p);
+                                    if (isCloudSessionActive()) {
+                                        try {
+                                            await getLiveClient().updateVisit(visitId, {
+                                                age_sex: updates.age,
+                                                temp: updates.temp,
+                                                bp: updates.bp,
+                                                spo2: updates.spo2,
+                                                allergies: updates.allergies,
+                                                complaint: updates.complaint || 'Not recorded',
+                                            });
+                                        } catch (err) {
+                                            showToast(err?.message || 'Unable to update vitals in Supabase.', 'error');
+                                            return;
+                                        }
+                                    }
                                     const latestRec = getDB(STORAGE_KEYS.receptionQ, []);
                                     const latestDoc = getDB(STORAGE_KEYS.doctorQ, []);
-                                    updatePatientVitals(latestRec, latestDoc, getRecordId(p), p.token, updates);
+                                    updatePatientVitals(latestRec, latestDoc, visitId, p.token, updates);
                                     if (setDB(STORAGE_KEYS.receptionQ, latestRec, saveOpts) && setDB(STORAGE_KEYS.doctorQ, latestDoc, saveOpts)) {
                                         showToast(`Updated triage vitals for ${p.token}.`, 'success');
                                         renderReception();
@@ -180,9 +237,18 @@ export function initReceptionPage({ registerDirty, registerRefresher }) {
 
                                     const latestRec = getDB(STORAGE_KEYS.receptionQ, []);
                                     const visitId = getRecordId(p);
+                                    const cancelledAt = new Date().toISOString();
+                                    if (isCloudSessionActive()) {
+                                        try {
+                                            await getLiveClient().updateVisit(visitId, { status: 'Cancelled', cancelled_at: cancelledAt });
+                                        } catch (err) {
+                                            showToast(err?.message || 'Unable to cancel visit in Supabase.', 'error');
+                                            return;
+                                        }
+                                    }
                                     const docQ = getDB(STORAGE_KEYS.doctorQ, []).filter((d) => getRecordId(d) !== visitId && d.token !== p.token);
                                     const pharQ = getDB(STORAGE_KEYS.pharmacyQ, []).filter((o) => getRecordId(o) !== visitId && o.token !== p.token);
-                                    updateReceptionStatus(latestRec, visitId, p.token, 'Cancelled', { cancelledAt: new Date().toISOString() });
+                                    updateReceptionStatus(latestRec, visitId, p.token, 'Cancelled', { cancelledAt });
                                     if (
                                         setDB(STORAGE_KEYS.receptionQ, latestRec, saveOpts) &&
                                         setDB(STORAGE_KEYS.doctorQ, docQ, saveOpts) &&
@@ -237,14 +303,21 @@ export function initReceptionPage({ registerDirty, registerRefresher }) {
                             className: 'btn-small compact-btn',
                             text: 'Check In',
                             on: {
-                                click: () => {
-                                    const res = checkInPatient({
+                                click: async () => {
+                                    const res = await checkInPatient({
                                         name: a.name,
                                         phone: a.phone,
                                         type: a.type || 'general',
                                         complaint: a.reason || '',
                                     });
                                     if (!res) return;
+                                    if (isCloudSessionActive()) {
+                                        try {
+                                            await getLiveClient().updateAppointment(a.id, { status: 'Checked In', checked_in_visit_id: res.visitId });
+                                        } catch (err) {
+                                            showToast(err?.message || 'Visit created, but appointment status sync failed.', 'warning');
+                                        }
+                                    }
                                     const latest = getDB(STORAGE_KEYS.appointments, []);
                                     const idx = latest.findIndex((item) => item.id === a.id);
                                     if (idx > -1) {
@@ -263,16 +336,26 @@ export function initReceptionPage({ registerDirty, registerRefresher }) {
                             type: 'button',
                             className: 'btn-small btn-secondary compact-btn',
                             text: 'Cancel',
-                            on: () => {
-                                const latest = getDB(STORAGE_KEYS.appointments, []);
+                            on: {
+                                click: async () => {
+                                    if (isCloudSessionActive()) {
+                                        try {
+                                            await getLiveClient().updateAppointment(a.id, { status: 'Cancelled' });
+                                        } catch (err) {
+                                            showToast(err?.message || 'Unable to cancel appointment in Supabase.', 'error');
+                                            return;
+                                        }
+                                    }
+                                    const latest = getDB(STORAGE_KEYS.appointments, []);
                                 const idx = latest.findIndex((item) => item.id === a.id);
                                 if (idx > -1) {
                                     latest[idx] = { ...latest[idx], status: 'Cancelled' };
-                                    if (setDB(STORAGE_KEYS.appointments, latest, saveOpts)) {
-                                        showToast(`Appointment for ${a.name} cancelled.`, 'info');
-                                        renderAppointments();
+                                        if (setDB(STORAGE_KEYS.appointments, latest, saveOpts)) {
+                                            showToast(`Appointment for ${a.name} cancelled.`, 'info');
+                                            renderAppointments();
+                                        }
                                     }
-                                }
+                                },
                             },
                         })
                     );
@@ -309,7 +392,7 @@ export function initReceptionPage({ registerDirty, registerRefresher }) {
     searchInput?.addEventListener('input', renderReception);
     statusFilter?.addEventListener('change', renderReception);
 
-    regForm?.addEventListener('submit', (e) => {
+    regForm?.addEventListener('submit', async (e) => {
         e.preventDefault();
 
         const name = document.getElementById('patient-name').value.trim();
@@ -361,7 +444,7 @@ export function initReceptionPage({ registerDirty, registerRefresher }) {
         if (ageRaw !== '') ageSexParts.push(ageRaw);
         if (sex) ageSexParts.push(sex);
 
-        const res = checkInPatient({
+        const res = await checkInPatient({
             name,
             phone,
             type,
@@ -380,7 +463,7 @@ export function initReceptionPage({ registerDirty, registerRefresher }) {
         showToast(`${name} registered and sent to Doctor queue. Token: ${res.token}`, 'success');
     });
 
-    apptForm?.addEventListener('submit', (e) => {
+    apptForm?.addEventListener('submit', async (e) => {
         e.preventDefault();
         const name = document.getElementById('appt-name').value.trim();
         const phone = document.getElementById('appt-phone').value.trim();
@@ -403,17 +486,35 @@ export function initReceptionPage({ registerDirty, registerRefresher }) {
         }
 
         const appts = getDB(STORAGE_KEYS.appointments, []);
-        appts.push({
-            id: createUniqueId('appt'),
-            name,
-            phone,
-            date,
-            time,
-            type,
-            reason,
-            status: 'Scheduled',
-            createdAt: new Date().toISOString(),
-        });
+        if (isCloudSessionActive()) {
+            try {
+                const row = await getLiveClient().createAppointment({
+                    patient_name: name,
+                    patient_phone: phone,
+                    appointment_date: date,
+                    appointment_time: time,
+                    consultation_type: type === 'specialist' ? 'specialist' : 'general',
+                    reason,
+                    status: 'Scheduled',
+                });
+                appts.push(mapAppointmentRow(row));
+            } catch (err) {
+                showToast(err?.message || 'Unable to book appointment in Supabase.', 'error');
+                return;
+            }
+        } else {
+            appts.push({
+                id: createUniqueId('appt'),
+                name,
+                phone,
+                date,
+                time,
+                type,
+                reason,
+                status: 'Scheduled',
+                createdAt: new Date().toISOString(),
+            });
+        }
         if (!setDB(STORAGE_KEYS.appointments, appts, saveOpts)) return;
 
         apptForm.reset();
