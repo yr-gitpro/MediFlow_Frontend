@@ -7,7 +7,7 @@
   <a href="https://github.com/yr-gitpro/MediFlow_Frontend/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/yr-gitpro/MediFlow_Frontend/ci.yml?branch=main&style=for-the-badge&label=CI" alt="CI Status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-141413?style=for-the-badge" alt="MIT License"></a>
   <img src="https://img.shields.io/badge/Build_Step-Zero-18A957?style=for-the-badge" alt="Zero Build Step">
-  <img src="https://img.shields.io/badge/Tests-11%2F11_Passing-18A957?style=for-the-badge" alt="11 of 11 Tests Passing">
+  <img src="https://img.shields.io/badge/Tests-17%2F17_Passing-18A957?style=for-the-badge" alt="17 of 17 Tests Passing">
 </p>
 
 <p align="center">
@@ -22,12 +22,12 @@
 | :--- | :---: | :--- |
 | **Connected Portals** | `5` + Sign-In | Complete clinic loop from arrival to paid receipt |
 | **Runtime Dependencies** | `0` | Pure HTML5, CSS3 & native ES Modules (works anywhere) |
-| **Automated Checks** | `11` unit tests + static audit | Runs on every PR & push to `main` via GitHub Actions |
+| **Automated Checks** | `17` unit/API tests + static audit | Runs on every PR & push to `main` via GitHub Actions |
 | **Cross-Tab Sync** | Real-time (`storage` event) | Open each role in a separate browser tab and watch queues update |
 | **Themes** | Light Paper & Matte Dark | Respects system preference with instant persistent toggle |
 | **Print Output** | Rx · Slip · Invoice · Receipt | Popup-free `@media print` layouts (always clean white paper) |
 
-> **Prototype Disclaimer:** MediFlow stores demo data in your browser's `localStorage` and does **not** include backend authentication, server-side encryption, or role-based access control. Do **not** enter real patient or personal health information (PHI).
+> **Prototype Disclaimer:** The live GitHub Pages demo stores data in your browser's `localStorage` so it runs without backend hosting. An optional zero-dependency authenticated Node.js REST API is included in [`backend/`](backend/README.md) for local development and integration testing. Do **not** enter real patient or personal health information (PHI) in demo mode.
 
 ---
 
@@ -111,7 +111,7 @@ Every pull request and push to `main` automatically runs [`.github/workflows/ci.
 
 ```bash
 npm run check   # JS syntax, forbidden unsafe APIs, HTML labels/ARIA & print CSS
-npm test        # 11 unit tests via built-in node:test runner
+npm test        # 17 unit & backend API tests via built-in node:test runner
 ```
 
 Built-in safeguards enforced by `scripts/verify.mjs` and `tests/`:
@@ -144,11 +144,15 @@ Built-in safeguards enforced by `scripts/verify.mjs` and `tests/`:
 ├── js/
 │   ├── constants.js               # Fees, catalog, storage keys, statuses & version
 │   ├── store.js                   # localStorage adapter, backup & CSV helpers
+│   ├── api-client.js              # Optional zero-dependency REST API adapter
 │   ├── ui.js                      # Safe DOM builder, toasts, modal, print & theme toggle
 │   ├── main.js                    # App bootstrapper & cross-tab storage sync
 │   └── pages/                     # auth.js, reception.js, doctor.js, pharmacy.js, billing.js, patient.js
+├── backend/
+│   ├── server.mjs                 # Optional zero-dependency Node.js REST API (scrypt + RBAC)
+│   └── README.md                  # Backend setup, endpoints & production checklist
 ├── scripts/verify.mjs             # Zero-dependency static, security & a11y verifier
-├── tests/                         # node:test suites (store.test.mjs, workflow.test.mjs)
+├── tests/                         # node:test suites (store, workflow & backend)
 ├── .github/workflows/ci.yml       # GitHub Actions CI
 └── LICENSE                        # MIT License
 ```
@@ -156,12 +160,15 @@ Built-in safeguards enforced by `scripts/verify.mjs` and `tests/`:
 </details>
 
 <details>
-<summary><strong>Backend Integration Roadmap</strong> (click to expand)</summary>
+<summary><strong>Optional Backend API & Production Roadmap</strong> (click to expand)</summary>
 
-To graduate this frontend into a production clinical system, implement a separate backend behind [`js/store.js`](js/store.js) with:
-- Real authentication, hashed passwords (Argon2/bcrypt), HTTP-only sessions/JWTs, and server-side RBAC.
-- Encrypted database persistence (e.g., PostgreSQL) and immutable audit logging compliant with local privacy regulations (HIPAA / DPDP).
-- Server-side validation of consultation pricing, prescriptions, and inventory transactions.
+Run the optional zero-dependency REST API locally with Node.js 20+:
+
+```bash
+MEDIFLOW_DEMO_PASS="ChangeMe123!" node backend/server.mjs
+```
+
+It implements `scrypt` password hashing, `HttpOnly` session cookies, server-side RBAC, server-recomputed pricing, atomic JSON persistence, and append-only audit logs, paired with [`js/api-client.js`](js/api-client.js). See [`backend/README.md`](backend/README.md) for the full endpoint reference and production checklist (PostgreSQL, TLS reverse proxy, MFA/rate limiting, and HIPAA/DPDP compliance).
 
 </details>
 
