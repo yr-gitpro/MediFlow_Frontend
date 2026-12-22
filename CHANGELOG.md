@@ -4,7 +4,18 @@ All notable changes to **MediFlow Frontend** are documented in this file with ti
 
 ---
 
-## [Unreleased] — PR #10: Visual README Banner, Mermaid Diagrams & Feature Matrix
+## [Unreleased] — PR #11: SVG Banner Text Alignment Fix
+
+**Date:** `2026-12-22` (IST, `UTC+05:30`)  
+**Branch:** `fix/readme-banner-text-wrap` (branched from `main` at `bbe705b`)
+
+| Timestamp (IST) | Area / Category | Files Changed | What Changed | Why It Was Needed |
+| :--- | :--- | :--- | :--- | :--- |
+| `2026-12-22 11:48` | Visual QA Fix | `assets/readme-banner.svg` | Wrapped hero subtitle into two shorter lines clear of the right-hand workflow card (`x=720`) and tightened/centered the Patient Portal pill text inside its `376px` container. | Caught during GitHub README visual inspection where both lines slightly overflowed their visual containers. |
+
+---
+
+## [Merged] — PR #10: Visual README Banner, Mermaid Diagrams & Feature Matrix
 
 **Date:** `2026-12-22` (IST, `UTC+05:30`)  
 **Branch:** `docs/visual-readme-diagrams` (branched from `main` at `8e60ef2`)
