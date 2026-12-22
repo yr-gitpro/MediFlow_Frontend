@@ -31,6 +31,10 @@
             <div class="dashboard-grid">
                 <div class="card queue-list-card">
                     <h3>Pending Prescriptions</h3>
+                    <div class="form-group compact-field">
+                        <label for="ph-search" class="sr-only">Search pending orders</label>
+                        <input type="search" id="ph-search" class="toolbar-input" placeholder="Search token or patient...">
+                    </div>
                     <div id="pharmacy-queue" class="queue-list"></div>
                 </div>
 
@@ -67,6 +71,57 @@
                         <button type="button" class="btn-primary" id="btn-dispense" disabled>Confirm &amp; Dispense Medicines</button>
                         <button type="button" class="btn-outline" id="btn-print-slip" disabled>Print Slip</button>
                     </div>
+                </div>
+
+                <!-- Full Width: Inventory & Stock Control -->
+                <div class="card full-span-card">
+                    <div class="card-header-flex">
+                        <h3>Medicine Inventory &amp; Stock Alerts</h3>
+                        <span id="low-stock-badge" class="badge consulting">All Stocked</span>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Medicine</th>
+                                    <th>Unit Price</th>
+                                    <th>In Stock</th>
+                                    <th>Status</th>
+                                    <th>Quick Restock</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inventory-body">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="form-section-title">Add New Catalog Medicine</div>
+                    <form id="inv-form" class="inv-add-grid">
+                        <div class="form-group">
+                            <label for="inv-name">Medicine Name</label>
+                            <input type="text" id="inv-name" placeholder="e.g. Vitamin C 500mg" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="inv-dose">Default Dose</label>
+                            <input type="text" id="inv-dose" placeholder="e.g. 500mg">
+                        </div>
+                        <div class="form-group">
+                            <label for="inv-price">Unit Price ($)</label>
+                            <input type="number" id="inv-price" min="0" step="0.01" placeholder="1.00" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="inv-stock">Opening Stock</label>
+                            <input type="number" id="inv-stock" min="0" step="1" placeholder="50" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="inv-threshold">Low Alert At</label>
+                            <input type="number" id="inv-threshold" min="0" step="1" placeholder="15" value="15" required>
+                        </div>
+                        <div class="form-group inv-submit-wrap">
+                            <button type="submit" class="btn-small">+ Add Medicine</button>
+                        </div>
+                    </form>
                 </div>
             </div>
         </main>

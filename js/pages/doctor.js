@@ -16,10 +16,12 @@ import {
     el,
     formatAllergyBanner,
     formatDateTime,
+    formatMedSchedule,
     formatMoney,
     printDocument,
     roundMoney,
     showToast,
+    statusBadgeClass,
 } from '../ui.js';
 
 export function initDoctorPage({ registerDirty, registerRefresher }) {
@@ -30,6 +32,7 @@ export function initDoctorPage({ registerDirty, registerRefresher }) {
     let rxRowsDisabled = true;
     const saveOpts = { onError: (m) => showToast(m, 'error') };
 
+    const docSearchInput = document.getElementById('doc-search');
     const prescriptionForm = document.getElementById('prescription-form');
     const medItemsContainer = document.getElementById('med-items-container');
     const addMedRowBtn = document.getElementById('add-med-row');
@@ -249,12 +252,19 @@ export function initDoctorPage({ registerDirty, registerRefresher }) {
 
     const renderDoctorQueue = () => {
         const docQ = getDB(STORAGE_KEYS.doctorQ, []);
-        const fragment = document.createDocumentFragment();
+        const query = (docSearchInput?.value || '').trim().toLowerCase();
+        const filtered = query
+            ? docQ.filter((p) => [p.token, p.name, p.complaint].some((v) => String(v || '').toLowerCase().includes(query)))
+            : docQ;
 
-        if (docQ.length === 0) {
-            fragment.appendChild(el('p', { className: 'empty-state', text: 'No patients waiting.' }));
+        const fragment = document.createDocumentFragment();
+        if (filtered.length === 0) {
+            fragment.appendChild(el('p', {
+                className: 'empty-state',
+                text: docQ.length === 0 ? 'No patients waiting.' : 'No waiting patients match search.',
+            }));
         } else {
-            docQ.forEach((p) => {
+            filtered.forEach((p) => {
                 const visitId = getRecordId(p);
                 const isSelected = activeVisitId === visitId;
                 fragment.appendChild(
@@ -302,17 +312,21 @@ export function initDoctorPage({ registerDirty, registerRefresher }) {
                 const severityLabel = PAIN_LABELS[severity] || severity;
                 const toggleBtn = el('button', {
                     type: 'button',
-                    className: `btn-small${r.reviewed ? ' btn-secondary' : ''}`,
-                    text: r.reviewed ? 'Reviewed' : 'Mark Reviewed',
-                    disabled: Boolean(r.reviewed),
+                    className: `btn-small compact-btn${r.reviewed ? ' btn-secondary' : ''}`,
+                    text: r.reviewed ? 'Reopen' : 'Mark Reviewed',
                     on: {
                         click: () => {
                             const latest = getDB(STORAGE_KEYS.patientReports, []);
                             const idx = latest.findIndex((item) => item.id === r.id);
                             if (idx > -1) {
-                                latest[idx] = { ...latest[idx], reviewed: true, reviewedAt: new Date().toISOString() };
+                                const nextReviewed = !latest[idx].reviewed;
+                                latest[idx] = {
+                                    ...latest[idx],
+                                    reviewed: nextReviewed,
+                                    reviewedAt: nextReviewed ? new Date().toISOString() : null,
+                                };
                                 if (setDB(STORAGE_KEYS.patientReports, latest, saveOpts)) {
-                                    showToast('Report marked as reviewed.', 'success');
+                                    showToast(nextReviewed ? 'Report marked as reviewed.' : 'Report reopened for follow-up.', 'info');
                                     renderDoctorReports();
                                 }
                             }
@@ -331,7 +345,7 @@ export function initDoctorPage({ registerDirty, registerRefresher }) {
                             toggleBtn
                         ),
                         el('p', { className: 'report-body', text: r.symptoms || '' }),
-                        el('span', { className: 'report-meta', text: `Submitted ${formatDateTime(r.createdAt)}` })
+                        el('span', { className: 'report-meta', text: `Submitted ${formatDateTime(r.createdAt)}${r.reviewed ? ' · Reviewed' : ''}` })
                     )
                 );
             });
@@ -339,15 +353,88 @@ export function initDoctorPage({ registerDirty, registerRefresher }) {
         reportsEl.replaceChildren(fragment);
     };
 
+    const printVisitRx = (visit, notesText, meds) => {
+        const total = roundMoney(meds.reduce((sum, m) => sum + roundMoney(Number(m.lineTotal ?? (Number(m.qty || 1) * Number(m.unitPrice || 0)))), 0));
+        printDocument({
+            docType: 'Prescription',
+            statusText: visit.token,
+            metaRows: [
+                ['Patient', visit.name || 'Unnamed'],
+                ['Token', visit.token],
+                ['Age / Sex', visit.age || 'Not recorded'],
+                ['Doctor', 'Dr. Smith'],
+                ['Complaint', visit.complaint || 'Not recorded'],
+                ['Vitals', `${visit.temp || '—'} | BP: ${visit.bp || '—'} | SpO₂: ${visit.spo2 || '—'}`],
+            ],
+            allergies: visit.allergies || '',
+            notes: notesText || '—',
+            columns: ['Medicine', 'Dosage', 'Frequency', 'Days', 'Qty', 'Est. Total'],
+            rows: meds.length > 0
+                ? meds.map((m) => [m.name, m.dose || '—', m.frequency || '—', m.days ?? '—', m.qty ?? 1, formatMoney(m.lineTotal ?? (Number(m.qty || 1) * Number(m.unitPrice || 0)))])
+                : [['No medicines listed', '—', '—', '—', '—', '—']],
+            totalLabel: 'Estimated Pharmacy Total',
+            totalAmount: meds.length > 0 ? total : null,
+            footerNote: 'Dr. Smith · MediFlow Clinic (Demo Prototype Prescription)',
+        });
+    };
+
+    const renderConsultationHistory = () => {
+        const historyEl = document.getElementById('doc-history-list');
+        const countEl = document.getElementById('doc-history-count');
+        if (!historyEl) return;
+
+        const consulted = getDB(STORAGE_KEYS.receptionQ, []).filter((v) => v.clinicalNotes || (Array.isArray(v.prescribedMeds) && v.prescribedMeds.length > 0));
+        if (countEl) countEl.textContent = `${consulted.length} Consulted`;
+
+        const fragment = document.createDocumentFragment();
+        if (consulted.length === 0) {
+            fragment.appendChild(el('p', { className: 'empty-state', text: 'Completed consultations will appear here.' }));
+        } else {
+            consulted.slice().reverse().forEach((v) => {
+                const meds = Array.isArray(v.prescribedMeds) ? v.prescribedMeds : [];
+                fragment.appendChild(
+                    el(
+                        'div',
+                        { className: 'report-item' },
+                        el(
+                            'div',
+                            { className: 'report-header' },
+                            el('strong', { text: `${v.token} · ${v.name}` }),
+                            el(
+                                'div',
+                                { className: 'billing-actions' },
+                                el('span', { className: `badge ${statusBadgeClass(v.status)}`, text: v.status }),
+                                el('button', {
+                                    type: 'button',
+                                    className: 'btn-small btn-secondary compact-btn',
+                                    text: 'Re-print Rx',
+                                    on: { click: () => printVisitRx(v, v.clinicalNotes, meds) },
+                                })
+                            )
+                        ),
+                        el('p', { className: 'report-body', text: v.clinicalNotes || '—' }),
+                        meds.length > 0
+                            ? el('ul', { className: 'invoice-item-list' }, meds.map((m) => el('li', { text: `${m.name} — ${formatMedSchedule(m)}` })))
+                            : null,
+                        el('span', { className: 'report-meta', text: `Consulted ${formatDateTime(v.consultedAt || v.createdAt)} · Vitals: ${v.temp || '—'}, ${v.bp || '—'}, ${v.spo2 || '—'}` })
+                    )
+                );
+            });
+        }
+        historyEl.replaceChildren(fragment);
+    };
+
     const refreshDoctor = () => {
         populateCatalogDatalist();
         updateDoctorUI();
         renderDoctorQueue();
         renderDoctorReports();
+        renderConsultationHistory();
     };
 
     refreshDoctor();
     registerRefresher(refreshDoctor);
+    docSearchInput?.addEventListener('input', renderDoctorQueue);
 
     printRxBtn?.addEventListener('click', () => {
         const docQ = getDB(STORAGE_KEYS.doctorQ, []);
@@ -358,28 +445,7 @@ export function initDoctorPage({ registerDirty, registerRefresher }) {
         }
         const notesText = document.getElementById('clinical-notes').value.trim();
         const meds = getMedRowsData().filter((m) => m.name);
-        const total = roundMoney(meds.reduce((sum, m) => sum + m.lineTotal, 0));
-        printDocument({
-            docType: 'Prescription',
-            statusText: patient.token,
-            metaRows: [
-                ['Patient', patient.name || 'Unnamed'],
-                ['Token', patient.token],
-                ['Age / Sex', patient.age || 'Not recorded'],
-                ['Doctor', 'Dr. Smith'],
-                ['Complaint', patient.complaint || 'Not recorded'],
-                ['Vitals', `${patient.temp || '—'} | BP: ${patient.bp || '—'} | SpO₂: ${patient.spo2 || '—'}`],
-            ],
-            allergies: patient.allergies || '',
-            notes: notesText || '—',
-            columns: ['Medicine', 'Dosage', 'Frequency', 'Days', 'Qty', 'Est. Total'],
-            rows: meds.length > 0
-                ? meds.map((m) => [m.name, m.dose || '—', m.frequency, m.days, m.qty, formatMoney(m.lineTotal)])
-                : [['No medicines added yet', '—', '—', '—', '—', '—']],
-            totalLabel: 'Estimated Pharmacy Total',
-            totalAmount: meds.length > 0 ? total : null,
-            footerNote: 'Dr. Smith · MediFlow Clinic (Demo Prototype Prescription)',
-        });
+        printVisitRx(patient, notesText, meds);
     });
 
     prescriptionForm?.addEventListener('submit', (e) => {
@@ -424,9 +490,7 @@ export function initDoctorPage({ registerDirty, registerRefresher }) {
         const recQ = getDB(STORAGE_KEYS.receptionQ, []);
         const consultationType = patient.type === 'specialist' ? 'specialist' : 'general';
         const consultationFee = CONSULTATION_FEES[consultationType];
-        const consultationDesc = consultationType === 'specialist'
-            ? 'Specialist Consultation'
-            : 'General Consultation';
+        const consultationDesc = consultationType === 'specialist' ? 'Specialist Consultation' : 'General Consultation';
         const nowIso = new Date().toISOString();
 
         updateReceptionStatus(recQ, visitId, patient.token, 'Consulted', {

@@ -4,7 +4,23 @@ All notable changes to **MediFlow Frontend** are documented in this file with ti
 
 ---
 
-## [Unreleased] — PR #3: Modular ES Architecture & Storage Adapter
+## [Unreleased] — PR #4: Complete Clinic Operations Features
+
+**Date:** `2026-12-22` (IST, `UTC+05:30`)  
+**Branch:** `feat/clinic-operations` (branched from `main` at `f8d6cb4`)
+
+| Timestamp (IST) | Area / Category | Files Changed | What Changed | Why It Was Needed |
+| :--- | :--- | :--- | :--- | :--- |
+| `2026-12-22 11:00` | Reception Operations | `reception.html`, `js/pages/reception.js` | Added queue search (`#rec-search`) + status filter (`#rec-status-filter`), **Cancel Visit** with confirmation modal (removes from Doctor/Pharmacy queues and marks `Cancelled`), and full **Appointment Scheduling** (`#appt-form`, `#appt-list`) with 1-click **Check In** → live token and **Cancel**. | Clinics need appointment booking, queue search/filtering, and safe cancellations—not just linear intake. |
+| `2026-12-22 11:00` | Doctor Operations | `doctor.html`, `js/pages/doctor.js` | Added waiting queue search (`#doc-search`), **Reopen** toggle on reviewed discomfort reports, and **Consultation History** (`#doc-history-list`) displaying saved notes, vitals, prescribed meds, and **Re-print Rx**. | Doctors need to review prior consultations, re-print past prescriptions, and reopen follow-up reports. |
+| `2026-12-22 11:00` | Pharmacy Inventory | `pharmacy.html`, `js/pages/pharmacy.js` | Added pending order search (`#ph-search`), **Medicine Inventory & Stock Alerts** (`#inventory-body`, `#low-stock-badge`), quick `+10`/`+25` restock buttons, **Add New Catalog Medicine** (`#inv-form`), and auto-stock decrement on dispense with shortage warnings. | Tracks stock levels realistically, prevents silent shortages, and dynamically feeds Doctor's prescription catalog. |
+| `2026-12-22 11:00` | Billing & Data Portability | `billing.html`, `js/pages/billing.js` | Added invoice search + status filter, **Payment Method** selector (`Cash`, `Card`, `UPI / Bank Transfer`, `Insurance`) saved on receipts & CSV, formula-injection-safe **Export CSV**, **Backup JSON**, and schema-validated **Restore JSON**. | Enables real day-to-day billing filtering, payment tracking, safe reporting exports, and browser backup/restore. |
+| `2026-12-22 11:00` | Patient Portal | `patient.html`, `js/pages/patient.js` | Added reminder filter (`All`/`Pending`/`Taken`) + **Remove**, **Visit & Prescription History** (`#patient-visits`) with **Print Rx**, and **My Invoices & Receipts** (`#patient-invoices`) with **Invoice/Receipt** print buttons. | Completes the Patient Portal with full visibility into visits, prescriptions, and billing status. |
+| `2026-12-22 11:00` | Styles | `styles.css` | Added `.sr-only`, `.toolbar-row`, `.toolbar-input`, `.toolbar-select`, `.compact-btn`, `.billing-utility-bar`, and responsive `.inv-add-grid` layout. | Keeps new toolbars, inventory controls, and screen-reader labels polished across screen sizes. |
+
+---
+
+## [Merged] — PR #3: Modular ES Architecture & Storage Adapter
 
 **Date:** `2026-12-22` (IST, `UTC+05:30`)  
 **Branch:** `refactor/modular-es-modules` (branched from `main` at `babc2bd`)

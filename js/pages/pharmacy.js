@@ -1,5 +1,6 @@
 import { PHARMACY_DEFAULT_FEE, STORAGE_KEYS } from '../constants.js';
 import {
+    createDefaultInventory,
     createUniqueId,
     getDB,
     getRecordId,
@@ -17,7 +18,7 @@ import {
     showToast,
 } from '../ui.js';
 
-export function initPharmacyPage({ registerRefresher }) {
+export function initPharmacyPage({ registerDirty, registerRefresher }) {
     const pharmacyQueueEl = document.getElementById('pharmacy-queue');
     if (!pharmacyQueueEl) return;
 
@@ -25,6 +26,10 @@ export function initPharmacyPage({ registerRefresher }) {
     let selectedOrderTokenId = null;
     let selectedMedIndices = new Set();
     const saveOpts = { onError: (m) => showToast(m, 'error') };
+
+    const phSearchInput = document.getElementById('ph-search');
+    const invForm = document.getElementById('inv-form');
+    const clearInvDirty = registerDirty(invForm);
 
     const computePharmacyTotal = (order) => {
         if (!order) return 0;
@@ -141,12 +146,19 @@ export function initPharmacyPage({ registerRefresher }) {
 
     const renderPharmacyQueue = () => {
         const pharQ = getDB(STORAGE_KEYS.pharmacyQ, []);
-        const fragment = document.createDocumentFragment();
+        const query = (phSearchInput?.value || '').trim().toLowerCase();
+        const filtered = query
+            ? pharQ.filter((o) => [o.token, o.name].some((v) => String(v || '').toLowerCase().includes(query)))
+            : pharQ;
 
-        if (pharQ.length === 0) {
-            fragment.appendChild(el('p', { className: 'empty-state', text: 'No pending orders.' }));
+        const fragment = document.createDocumentFragment();
+        if (filtered.length === 0) {
+            fragment.appendChild(el('p', {
+                className: 'empty-state',
+                text: pharQ.length === 0 ? 'No pending orders.' : 'No orders match search.',
+            }));
         } else {
-            pharQ.forEach((o) => {
+            filtered.forEach((o) => {
                 const orderId = getRecordId(o);
                 const isSelected = activeOrderId === orderId;
                 fragment.appendChild(
@@ -173,13 +185,112 @@ export function initPharmacyPage({ registerRefresher }) {
         pharmacyQueueEl.replaceChildren(fragment);
     };
 
+    const renderInventory = () => {
+        const invBody = document.getElementById('inventory-body');
+        const lowBadge = document.getElementById('low-stock-badge');
+        if (!invBody) return;
+
+        const inventory = getDB(STORAGE_KEYS.inventory, createDefaultInventory());
+        const lowCount = inventory.filter((item) => Number(item.stock || 0) <= Number(item.lowStockThreshold || 0)).length;
+        if (lowBadge) {
+            lowBadge.textContent = lowCount > 0 ? `${lowCount} Low / Out` : 'All Stocked';
+            lowBadge.className = `badge ${lowCount > 0 ? 'severe' : 'consulting'}`;
+        }
+
+        const fragment = document.createDocumentFragment();
+        if (inventory.length === 0) {
+            fragment.appendChild(el('tr', {}, el('td', { className: 'empty-state', text: 'No catalog medicines configured.', attrs: { colspan: '5' } })));
+        } else {
+            inventory.forEach((item) => {
+                const stock = Number(item.stock || 0);
+                const threshold = Number(item.lowStockThreshold || 0);
+                const statusText = stock <= 0 ? 'Out of Stock' : (stock <= threshold ? 'Low Stock' : 'In Stock');
+                const badgeClass = stock <= 0 ? 'severe' : (stock <= threshold ? 'waiting' : 'consulting');
+
+                const restockBy = (delta) => {
+                    const latest = getDB(STORAGE_KEYS.inventory, createDefaultInventory());
+                    const idx = latest.findIndex((x) => (item.id && x.id === item.id) || x.name.toLowerCase() === item.name.toLowerCase());
+                    if (idx === -1) return;
+                    latest[idx] = { ...latest[idx], stock: Math.max(0, Number(latest[idx].stock || 0) + delta) };
+                    if (setDB(STORAGE_KEYS.inventory, latest, saveOpts)) {
+                        showToast(`Restocked ${item.name} (+${delta}).`, 'success');
+                        renderInventory();
+                    }
+                };
+
+                fragment.appendChild(
+                    el(
+                        'tr',
+                        {},
+                        el('td', {}, el('strong', { text: item.name }), el('span', { className: 'sub-text', text: item.dose || 'Standard' })),
+                        el('td', { text: formatMoney(item.unitPrice) }),
+                        el('td', {}, el('strong', { text: String(stock) })),
+                        el('td', {}, el('span', { className: `badge ${badgeClass}`, text: statusText })),
+                        el(
+                            'td',
+                            {},
+                            el(
+                                'div',
+                                { className: 'billing-actions' },
+                                el('button', { type: 'button', className: 'btn-small btn-secondary compact-btn', text: '+10', on: { click: () => restockBy(10) } }),
+                                el('button', { type: 'button', className: 'btn-small btn-secondary compact-btn', text: '+25', on: { click: () => restockBy(25) } })
+                            )
+                        )
+                    )
+                );
+            });
+        }
+        invBody.replaceChildren(fragment);
+    };
+
     const refreshPharmacy = () => {
         updatePharmacyUI();
         renderPharmacyQueue();
+        renderInventory();
     };
 
     refreshPharmacy();
     registerRefresher(refreshPharmacy);
+    phSearchInput?.addEventListener('input', renderPharmacyQueue);
+
+    invForm?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('inv-name').value.trim();
+        const dose = document.getElementById('inv-dose').value.trim();
+        const unitPrice = roundMoney(Number(document.getElementById('inv-price').value));
+        const stock = Number.parseInt(document.getElementById('inv-stock').value, 10);
+        const lowStockThreshold = Number.parseInt(document.getElementById('inv-threshold').value, 10);
+
+        if (name.length < 2) {
+            showToast('Please enter a medicine name.', 'error');
+            return;
+        }
+        if (!Number.isFinite(unitPrice) || unitPrice < 0 || !Number.isFinite(stock) || stock < 0 || !Number.isFinite(lowStockThreshold) || lowStockThreshold < 0) {
+            showToast('Price, stock, and threshold must be non-negative numbers.', 'error');
+            return;
+        }
+
+        const inventory = getDB(STORAGE_KEYS.inventory, createDefaultInventory());
+        if (inventory.some((i) => i.name.toLowerCase() === name.toLowerCase())) {
+            showToast(`"${name}" already exists in the inventory catalog.`, 'warning');
+            return;
+        }
+
+        inventory.push({
+            id: createUniqueId('med'),
+            name,
+            dose: dose || 'Standard',
+            unitPrice,
+            stock,
+            lowStockThreshold,
+        });
+        if (!setDB(STORAGE_KEYS.inventory, inventory, saveOpts)) return;
+
+        invForm.reset();
+        clearInvDirty();
+        renderInventory();
+        showToast(`Added "${name}" to catalog inventory.`, 'success');
+    });
 
     document.getElementById('btn-print-slip')?.addEventListener('click', () => {
         const pharQ = getDB(STORAGE_KEYS.pharmacyQ, []);
@@ -244,7 +355,22 @@ export function initPharmacyPage({ registerRefresher }) {
         const billQ = getDB(STORAGE_KEYS.billingQ, []);
         const recQ = getDB(STORAGE_KEYS.receptionQ, []);
         const reminders = getDB(STORAGE_KEYS.medReminders, []);
+        const inventory = getDB(STORAGE_KEYS.inventory, createDefaultInventory());
         const nowIso = new Date().toISOString();
+
+        // Auto-decrement matching inventory items (clamping at 0 and warning on shortage)
+        const lowWarnings = [];
+        chosenMeds.forEach((m) => {
+            const idx = inventory.findIndex((item) => item.name.toLowerCase() === String(m.name || '').toLowerCase());
+            if (idx > -1) {
+                const qty = Number(m.qty || 1);
+                const prevStock = Number(inventory[idx].stock || 0);
+                const nextStock = Math.max(0, prevStock - qty);
+                inventory[idx] = { ...inventory[idx], stock: nextStock };
+                if (prevStock < qty) lowWarnings.push(`${m.name} (shortage, clamped to 0)`);
+                else if (nextStock <= Number(inventory[idx].lowStockThreshold || 0)) lowWarnings.push(`${m.name} (${nextStock} left)`);
+            }
+        });
 
         const hasPricing = chosenMeds.some(isPricedMed);
         const lineItems = hasPricing
@@ -297,12 +423,16 @@ export function initPharmacyPage({ registerRefresher }) {
             !setDB(STORAGE_KEYS.pharmacyQ, pharQ, saveOpts) ||
             !setDB(STORAGE_KEYS.billingQ, billQ, saveOpts) ||
             !setDB(STORAGE_KEYS.receptionQ, recQ, saveOpts) ||
-            !setDB(STORAGE_KEYS.medReminders, reminders, saveOpts)
+            !setDB(STORAGE_KEYS.medReminders, reminders, saveOpts) ||
+            !setDB(STORAGE_KEYS.inventory, inventory, saveOpts)
         ) {
             return;
         }
 
         refreshPharmacy();
         showToast(`Dispensed ${chosenMeds.length} item${chosenMeds.length === 1 ? '' : 's'} for ${order.name}. Bill (${formatMoney(pharmacyTotal)}) sent to Billing.`, 'success');
+        if (lowWarnings.length > 0) {
+            showToast(`Stock alert: ${lowWarnings.join(', ')}`, 'warning');
+        }
     });
 }

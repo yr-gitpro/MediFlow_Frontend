@@ -1,10 +1,14 @@
 import { STORAGE_KEYS } from '../constants.js';
 import {
+    buildInvoicesCsv,
+    exportBackupPayload,
     getDB,
     getInvoiceKey,
+    importBackupPayload,
     resetMediFlowDB,
     setDB,
     updateReceptionStatus,
+    validateBackupPayload,
 } from '../store.js';
 import {
     el,
@@ -14,12 +18,17 @@ import {
     roundMoney,
     showConfirm,
     showToast,
+    triggerFileDownload,
 } from '../ui.js';
 
 export function initBillingPage({ registerRefresher }) {
     const billingBody = document.getElementById('billing-body');
     if (!billingBody) return;
 
+    const searchInput = document.getElementById('bill-search');
+    const statusFilter = document.getElementById('bill-status-filter');
+    const paymentMethodSelect = document.getElementById('payment-method');
+    const importInput = document.getElementById('import-backup-input');
     const saveOpts = { onError: (m) => showToast(m, 'error') };
 
     const renderBilling = () => {
@@ -32,14 +41,28 @@ export function initBillingPage({ registerRefresher }) {
         document.getElementById('total-revenue').textContent = formatMoney(totalRevenue);
         document.getElementById('processed-count').textContent = String(paidInvoices.length);
 
+        const query = (searchInput?.value || '').trim().toLowerCase();
+        const statusVal = statusFilter?.value || 'All';
+        const filtered = billQ
+            .map((b, originalIdx) => ({ b, originalIdx }))
+            .filter(({ b }) => {
+                if (statusVal !== 'All' && (b.status || 'Pending') !== statusVal) return false;
+                if (!query) return true;
+                return [b.token, b.name, b.desc, b.paymentMethod].some((v) => String(v || '').toLowerCase().includes(query));
+            });
+
         const fragment = document.createDocumentFragment();
-        if (billQ.length === 0) {
+        if (filtered.length === 0) {
             fragment.appendChild(
-                el('tr', {}, el('td', { className: 'empty-state', text: 'No invoices generated yet.', attrs: { colspan: '4' } }))
+                el('tr', {}, el('td', {
+                    className: 'empty-state',
+                    text: billQ.length === 0 ? 'No invoices generated yet.' : 'No invoices match the current search/filter.',
+                    attrs: { colspan: '4' },
+                }))
             );
         } else {
-            billQ.forEach((b, i) => {
-                const invoiceKey = getInvoiceKey(b, i);
+            filtered.forEach(({ b, originalIdx }) => {
+                const invoiceKey = getInvoiceKey(b, originalIdx);
                 const amount = roundMoney(b.amt || 0);
                 const lineItems = Array.isArray(b.lineItems) && b.lineItems.length > 0
                     ? b.lineItems
@@ -57,22 +80,28 @@ export function initBillingPage({ registerRefresher }) {
                         )
                     );
                 }
+                if (b.paymentMethod) {
+                    descCell.appendChild(el('span', { className: 'sub-text', text: `Paid via ${b.paymentMethod}` }));
+                }
 
                 const printBtn = el('button', {
                     type: 'button',
-                    className: 'btn-small btn-secondary',
+                    className: 'btn-small btn-secondary compact-btn',
                     text: b.status === 'Paid' ? 'Print Receipt' : 'Print Invoice',
                     on: {
                         click: () => {
+                            const metaRows = [
+                                ['Patient', b.name || 'Unnamed'],
+                                ['Token', b.token || '—'],
+                                ['Reference ID', b.id || b.token || '—'],
+                                [b.status === 'Paid' ? 'Paid At' : 'Issued At', formatDateTime(b.paidAt || b.createdAt || new Date())],
+                            ];
+                            if (b.paymentMethod) metaRows.push(['Payment Method', b.paymentMethod]);
+
                             printDocument({
                                 docType: b.status === 'Paid' ? 'Payment Receipt' : 'Invoice',
                                 statusText: (b.status || 'Pending').toUpperCase(),
-                                metaRows: [
-                                    ['Patient', b.name || 'Unnamed'],
-                                    ['Token', b.token || '—'],
-                                    ['Reference ID', b.id || b.token || '—'],
-                                    [b.status === 'Paid' ? 'Paid At' : 'Issued At', formatDateTime(b.paidAt || b.createdAt || new Date())],
-                                ],
+                                metaRows,
                                 columns: ['Item / Service', 'Qty', 'Unit Price', 'Amount'],
                                 rows: lineItems.map((li) => [
                                     li.label || b.desc || 'Service',
@@ -93,7 +122,7 @@ export function initBillingPage({ registerRefresher }) {
                     actions.appendChild(
                         el('button', {
                             type: 'button',
-                            className: 'btn-small',
+                            className: 'btn-small compact-btn',
                             text: 'Process Payment',
                             on: {
                                 click: () => {
@@ -105,10 +134,12 @@ export function initBillingPage({ registerRefresher }) {
                                         return;
                                     }
 
+                                    const method = paymentMethodSelect?.value || 'Cash';
                                     const inv = latestBillQ[targetIdx];
                                     latestBillQ[targetIdx] = {
                                         ...inv,
                                         status: 'Paid',
+                                        paymentMethod: method,
                                         paidAt: new Date().toISOString(),
                                     };
                                     if (!setDB(STORAGE_KEYS.billingQ, latestBillQ, saveOpts)) return;
@@ -127,7 +158,7 @@ export function initBillingPage({ registerRefresher }) {
                                         }
                                     }
 
-                                    showToast(`Payment of ${formatMoney(inv.amt)} processed for ${inv.name}.`, 'success');
+                                    showToast(`Payment of ${formatMoney(inv.amt)} (${method}) processed for ${inv.name}.`, 'success');
                                     renderBilling();
                                 },
                             },
@@ -155,6 +186,67 @@ export function initBillingPage({ registerRefresher }) {
 
     renderBilling();
     registerRefresher(renderBilling);
+    searchInput?.addEventListener('input', renderBilling);
+    statusFilter?.addEventListener('change', renderBilling);
+
+    document.getElementById('export-csv-btn')?.addEventListener('click', () => {
+        const invoices = getDB(STORAGE_KEYS.billingQ, []);
+        if (invoices.length === 0) {
+            showToast('No invoices available to export.', 'warning');
+            return;
+        }
+        const csv = buildInvoicesCsv(invoices);
+        triggerFileDownload(`mediflow-invoices-${new Date().toISOString().slice(0, 10)}.csv`, csv, 'text/csv;charset=utf-8');
+        showToast(`Exported ${invoices.length} invoice${invoices.length === 1 ? '' : 's'} to CSV.`, 'success');
+    });
+
+    document.getElementById('export-backup-btn')?.addEventListener('click', () => {
+        const backup = exportBackupPayload();
+        triggerFileDownload(
+            `mediflow-backup-${new Date().toISOString().slice(0, 10)}.json`,
+            JSON.stringify(backup, null, 2),
+            'application/json;charset=utf-8'
+        );
+        showToast('MediFlow JSON backup downloaded.', 'success');
+    });
+
+    document.getElementById('import-backup-btn')?.addEventListener('click', () => {
+        importInput?.click();
+    });
+
+    importInput?.addEventListener('change', async () => {
+        const file = importInput.files?.[0];
+        importInput.value = '';
+        if (!file) return;
+
+        try {
+            const text = await file.text();
+            const parsed = JSON.parse(text);
+            const validation = validateBackupPayload(parsed);
+            if (!validation.ok) {
+                showToast(validation.error, 'error');
+                return;
+            }
+            const confirmed = await showConfirm({
+                title: 'Restore MediFlow Backup?',
+                message: `Restore data from "${file.name}" (exported ${formatDateTime(parsed.exportedAt)})? This replaces current MediFlow demo records in this browser.`,
+                confirmLabel: 'Restore Backup',
+                cancelLabel: 'Cancel',
+                danger: true,
+            });
+            if (!confirmed) return;
+
+            const result = importBackupPayload(parsed);
+            if (!result.ok) {
+                showToast(result.error, 'error');
+                return;
+            }
+            renderBilling();
+            showToast('Backup restored successfully.', 'success');
+        } catch {
+            showToast('Unable to read backup file: invalid JSON.', 'error');
+        }
+    });
 
     document.getElementById('reset-db-btn')?.addEventListener('click', async () => {
         const confirmed = await showConfirm({

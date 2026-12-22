@@ -31,7 +31,17 @@
             <div class="dashboard-grid">
                 <!-- Reminders & Medications -->
                 <div class="card active-patient-card">
-                    <h3>Today's Medication Reminders</h3>
+                    <div class="card-header-flex">
+                        <h3>Today's Medication Reminders</h3>
+                        <div class="toolbar-row">
+                            <label for="reminder-filter" class="sr-only">Filter reminders</label>
+                            <select id="reminder-filter" class="toolbar-select">
+                                <option value="All">All</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Taken">Taken</option>
+                            </select>
+                        </div>
+                    </div>
                     <div id="patient-reminders" class="medicine-list">
                         <!-- Populated by JS -->
                     </div>
@@ -59,6 +69,40 @@
                     <h4 class="section-subheading">Submitted Reports</h4>
                     <div id="patient-report-history" class="report-list">
                         <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Visit & Prescription History -->
+                <div class="card full-span-card">
+                    <div class="card-header-flex">
+                        <h3>Visit &amp; Prescription History</h3>
+                        <span id="patient-visit-count" class="badge paid">0 Visits</span>
+                    </div>
+                    <div id="patient-visits" class="report-list">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Patient Invoices -->
+                <div class="card full-span-card">
+                    <div class="card-header-flex">
+                        <h3>My Invoices &amp; Receipts</h3>
+                        <span id="patient-invoice-count" class="badge waiting">0 Pending</span>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Token</th>
+                                    <th>Service</th>
+                                    <th>Amount</th>
+                                    <th>Status &amp; Print</th>
+                                </tr>
+                            </thead>
+                            <tbody id="patient-invoices">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
                     </div>
                 </div>
             </div>
