@@ -4,7 +4,18 @@ All notable changes to **MediFlow Frontend** are documented in this file with ti
 
 ---
 
-## [Unreleased] — PR #17: Nano Banana Illustrated README Diagrams
+## [Unreleased] — PR #18: 2× Upscaled README Assets (4:4:4 Chroma)
+
+**Date:** `2026-12-22` (IST, `UTC+05:30`)  
+**Branch:** `docs/upscale-readme-images` (branched from `main` at `9b7790e`)
+
+| Timestamp (IST) | Area / Category | Files Changed | What Changed | Why It Was Needed |
+| :--- | :--- | :--- | :--- | :--- |
+| `2026-12-22 12:25` | Image Resolution | `assets/readme-banner.jpg`, `assets/diagram-workflow.jpg`, `assets/diagram-lifecycle.jpg`, `assets/diagram-sequence.jpg`, `assets/diagram-architecture.jpg` | 2× upscaled all 5 visuals with Pillow `LANCZOS` resampling + gentle `UnsharpMask(radius=1.0, percent=60, threshold=4)` and progressive `4:4:4` chroma JPEG (`subsampling=0, quality=90, optimize=True`): banner `1344×469 → 2688×938` (249 KB), diagrams `1344×756 → 2688×1512` (408–537 KB). | Improves Retina/high-DPI crispness and eliminates 4:2:0 color bleeding around thin colored text and borders without risking AI text distortion. |
+
+---
+
+## [Merged] — PR #17: Nano Banana Illustrated README Diagrams
 
 **Date:** `2026-12-22` (IST, `UTC+05:30`)  
 **Branch:** `docs/nano-banana-diagrams` (branched from `main` at `7c4da7b`)
