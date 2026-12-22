@@ -5,6 +5,7 @@
 <p align="center">
   <a href="https://yr-gitpro.github.io/MediFlow_Frontend/"><img src="https://img.shields.io/badge/Live_Demo-GitHub_Pages-FF4D1C?style=for-the-badge" alt="Live Demo"></a>
   <a href="https://github.com/yr-gitpro/MediFlow_Frontend/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/yr-gitpro/MediFlow_Frontend/ci.yml?branch=main&style=for-the-badge&label=CI" alt="CI Status"></a>
+  <a href="https://github.com/yr-gitpro/MediFlow_Frontend/actions/workflows/e2e.yml"><img src="https://img.shields.io/github/actions/workflow/status/yr-gitpro/MediFlow_Frontend/e2e.yml?branch=main&style=for-the-badge&label=E2E" alt="E2E Status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-141413?style=for-the-badge" alt="MIT License"></a>
   <img src="https://img.shields.io/badge/Build_Step-Zero-18A957?style=for-the-badge" alt="Zero Build Step">
   <img src="https://img.shields.io/badge/Tests-17%2F17_Passing-18A957?style=for-the-badge" alt="17 of 17 Tests Passing">
@@ -28,6 +29,25 @@
 | **Print Output** | Rx · Slip · Invoice · Receipt | Popup-free `@media print` layouts (always clean white paper) |
 
 > **Prototype Disclaimer:** The live GitHub Pages demo stores data in your browser's `localStorage` so it runs without backend hosting. An optional zero-dependency authenticated Node.js REST API is included in [`backend/`](backend/README.md) for local development and integration testing. Do **not** enter real patient or personal health information (PHI) in demo mode.
+
+---
+
+## Live App Screenshots
+
+**Landscape Sign-In & Registration (Light Paper Theme)**
+<p align="center">
+  <img src="assets/screenshots/login-light.jpg" alt="MediFlow landscape sign-in screen in light theme" width="92%">
+</p>
+
+**Doctor Consultation, Allergy Alert Banner & Itemized Rx Builder**
+<p align="center">
+  <img src="assets/screenshots/doctor-light.jpg" alt="MediFlow doctor dashboard showing allergy alert banner, vitals, and itemized prescription builder" width="92%">
+</p>
+
+**Reception Queue, KPIs & Triage Actions (Matte Obsidian Dark Theme)**
+<p align="center">
+  <img src="assets/screenshots/reception-dark.jpg" alt="MediFlow reception dashboard in dark theme showing waiting queue, KPIs, vitals, and token ticket actions" width="92%">
+</p>
 
 ---
 
@@ -107,7 +127,7 @@ Then visit **`http://localhost:8000`**, pick any portal on the landscape login s
 
 ## 7. Security, Verification & CI
 
-Every pull request and push to `main` automatically runs [`.github/workflows/ci.yml`](.github/workflows/ci.yml) using **Node.js 20+** (zero `npm install` needed):
+Every pull request and push to `main` automatically runs [`.github/workflows/ci.yml`](.github/workflows/ci.yml) and [`.github/workflows/e2e.yml`](.github/workflows/e2e.yml) using **Node.js 20+**:
 
 ```bash
 npm run check   # JS syntax, forbidden unsafe APIs, HTML labels/ARIA & print CSS
@@ -128,6 +148,7 @@ Built-in safeguards enforced by `scripts/verify.mjs` and `tests/`:
 ├── assets/
 │   ├── readme-banner.jpg          # README hero banner
 │   ├── login-illustration.jpg     # Desktop login panel illustration
+│   ├── screenshots/               # Live UI captures (login, doctor & reception dark)
 │   ├── diagram-workflow.jpg       # End-to-end clinic workflow diagram
 │   ├── diagram-lifecycle.jpg      # Patient visit lifecycle diagram
 │   ├── diagram-sequence.jpg       # Cross-role handoff sequence diagram
@@ -152,8 +173,14 @@ Built-in safeguards enforced by `scripts/verify.mjs` and `tests/`:
 │   ├── server.mjs                 # Optional zero-dependency Node.js REST API (scrypt + RBAC)
 │   └── README.md                  # Backend setup, endpoints & production checklist
 ├── scripts/verify.mjs             # Zero-dependency static, security & a11y verifier
-├── tests/                         # node:test suites (store, workflow & backend)
-├── .github/workflows/ci.yml       # GitHub Actions CI
+├── tests/
+│   ├── store.test.mjs             # Storage, tokens, backup & CSV unit tests
+│   ├── workflow.test.mjs          # Clinical helpers, vitals & allergy cross-check tests
+│   ├── backend.test.mjs           # Ephemeral-port API, auth, RBAC & audit tests
+│   └── e2e/clinic-flow.spec.mjs   # Playwright Chromium end-to-end clinic flow suite
+├── .github/workflows/
+│   ├── ci.yml                     # Static checks + unit & API tests
+│   └── e2e.yml                    # Playwright Chromium E2E workflow
 └── LICENSE                        # MIT License
 ```
 
