@@ -1,65 +1,93 @@
 # MediFlow Frontend
 
-A lightweight, zero-build healthcare workflow prototype covering **Reception → Doctor → Pharmacy → Billing**, plus a **Patient Portal** for medication reminders and discomfort reporting.
+[![CI](https://github.com/yr-gitpro/MediFlow_Frontend/actions/workflows/ci.yml/badge.svg)](https://github.com/yr-gitpro/MediFlow_Frontend/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-008080.svg)](LICENSE)
 
-> **Prototype Disclaimer:** MediFlow stores all demo data strictly in the browser's `localStorage` and does **not** include backend authentication, encryption, or server-side access control. Do **not** enter real patient or sensitive personal health information (PHI).
+A zero-build, modular healthcare clinic workflow web application covering **Reception → Doctor → Pharmacy → Billing**, plus a connected **Patient Portal**.
 
-## Workflow
+- **Live Demo (GitHub Pages):** https://yr-gitpro.github.io/MediFlow_Frontend/
+
+> **Prototype Disclaimer:** MediFlow stores all demo data strictly in the browser's `localStorage` and does **not** include backend authentication, server-side encryption, or role-based access control (RBAC). Do **not** enter real patient or sensitive personal health information (PHI). To turn this into a production clinical app, swap the adapter inside [`js/store.js`](js/store.js) for a secured backend API with real authentication and compliance controls.
+
+## End-to-End Clinic Workflow
 
 ```text
-Reception (register & issue token)
-   └─► Doctor (review queue, record clinical notes & prescription)
-          ├─► Pharmacy (review clinical notes & prescription, dispense)
-          │      ├─► Billing (pharmacy medication invoice)
+Appointment Scheduling ──► Check In ──┐
+                                      ▼
+Reception (intake, vitals, allergies, token) ──► Cancel Visit (modal)
+   └─► Doctor (search, allergy alert, clinical notes, itemized Rx, consultation history)
+          ├─► Pharmacy (search, allergy alert, selective dispense, stock decrement, restock)
+          │      ├─► Billing (exact itemized medication invoice)
           │      └─► Patient Portal (medication reminder added)
           └─► Billing (consultation fee invoice: General $125 / Specialist $200)
 
-Patient Portal (submit discomfort report)
-   └─► Doctor Dashboard (view & mark report as reviewed)
+Billing (search/filter, Cash/Card/UPI/Insurance, CSV export, JSON backup/restore, receipts)
+Patient Portal (reminders + filter/remove, visit & Rx history, invoices/receipts, discomfort reports)
+   └─► Doctor Dashboard (review & reopen discomfort reports)
 ```
 
 ## Features
 
-- **Five Role Dashboards:** Login/registration switcher (`index.html`), Reception (`reception.html`), Doctor (`doctor.html`), Pharmacy (`pharmacy.html`), Billing (`billing.html`), and Patient (`patient.html`).
-- **Demographics, Allergies & Triage Vitals:** Reception captures optional age, sex, allergies, chief complaint, temperature, BP, and SpO₂—surfacing allergy alert banners in both Doctor and Pharmacy views.
-- **Structured Prescriptions & Itemized Billing:** Doctor builds multi-row prescriptions with a demo medication catalog, dosage, frequency, duration, quantity, and unit price; Pharmacy supports selective dispensing (e.g., out-of-stock toggles) and generates exact itemized bills (no hardcoded pharmacy fee).
-- **Printable Clinical Sheets:** Safe `@media print` layouts (built via `textContent`, zero popups) for **Prescriptions** (Doctor), **Dispensing Slips** (Pharmacy), and **Itemized Invoices/Receipts** (Billing).
-- **Live Cross-Tab Sync:** Open multiple role portals in separate browser tabs—updates propagate automatically via the `storage` event.
-- **Dynamic Metrics:** Reception KPI cards (`Registered Today`, `Current Token`, `Waiting Patients`) and Billing stats (`Today's Revenue`, `Pending Bills`, `Processed Invoices`) are computed live from stored records.
-- **Safe Client-Side Rendering:** All dynamic text is rendered with `textContent` and `DocumentFragment` builders (no raw `innerHTML` interpolation).
-- **Accessible UX:** Keyboard-operable queue buttons, proper form labels, `aria-live` status badges, focus-visible styles, responsive mobile navigation, non-blocking toast notifications, and an in-page confirmation modal for resetting demo data.
+- **5 Connected Role Portals:** `index.html`, `reception.html`, `doctor.html`, `pharmacy.html`, `billing.html`, and `patient.html`.
+- **Demographics, Allergies & Triage Vitals:** Optional Age, Sex, Known Allergies (highlighted warning banners in Doctor & Pharmacy), Chief Complaint, Temperature (°F), BP (`systolic/diastolic`), and SpO₂ (%).
+- **Appointment Scheduling & Queue Management:** Book appointments, 1-click **Check In** to issue a live token, search/filter queues, and safely cancel waiting visits.
+- **Structured Prescriptions & History:** Dynamic multi-row Rx builder with demo medication catalog auto-fill, dosage, frequency, days, quantity, unit price, live estimate, Consultation History, and **Re-print Rx**.
+- **Pharmacy Inventory & Selective Dispensing:** Medicine catalog with opening stock, low/out-of-stock alerts, `+10`/`+25` restock buttons, Add Medicine form, automatic stock decrement on dispense, and selective item checkboxes.
+- **Itemized Billing, Exports & Backup:** Live derived revenue stats, payment method recording (`Cash`, `Card`, `UPI / Bank Transfer`, `Insurance`), formula-injection-safe **CSV export**, schema-validated **JSON backup export/restore**, and scoped **Reset Demo Data**.
+- **Popup-Free Printable Clinical Sheets:** `@media print` layouts (always printed light-on-white) for **Prescriptions**, **Dispensing Slips**, **Invoices (`PENDING`)**, and **Receipts (`PAID`)**.
+- **Security, Accessibility & Polish:** Zero `innerHTML` / `eval` / `document.write` / blocking `alert()` or `confirm()`, keyboard-operable buttons, complete `<label for>` associations, `aria-live` status regions, inline SVG icons, `favicon.svg`, `manifest.webmanifest`, persisted **Light/Dark theme toggle**, `@media (prefers-reduced-motion: reduce)`, and live cross-tab `storage` sync.
 
 ## Running Locally
 
-No build step or package installation is required:
+Because MediFlow uses native browser **ES Modules** (`type="module"`), serve it over HTTP rather than opening `index.html` via `file://`:
 
-1. Open `index.html` directly in a browser, **or** serve the directory with any static server (recommended so `localStorage` behaves consistently across tabs):
-   ```bash
-   npx serve .
-   # or with Python
-   python -m http.server 8000
-   ```
-2. Visit `http://localhost:8000` and select a portal role.
+```bash
+npx serve .
+# or with Python
+python -m http.server 8000
+```
 
-### Deploying to GitHub Pages
+Then open `http://localhost:8000`.
 
-Since this is a static site, you can enable **Settings → Pages → Deploy from a branch (`main` / root)** for an instant live demo URL.
+## Verification & Testing
+
+Requires **Node.js 20+** (zero npm packages to install):
+
+```bash
+npm run check   # JS syntax, security/forbidden APIs, HTML label/ARIA & print CSS checks
+npm test        # Unit tests (node:test) for store, CSV safety, backup validation & UI helpers
+```
+
+Every pull request and push to `main` automatically runs both checks via [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
 
 ## Project Structure
 
-- `index.html` — Sign-in and patient registration demo view
-- `reception.html` — Patient intake, token generation, live KPIs, and visit status tracking
-- `doctor.html` — Waiting queue, clinical notes, digital prescription form, and patient discomfort reports
-- `pharmacy.html` — Pending orders, clinical notes view, and dispensing
-- `billing.html` — Derived revenue metrics, invoice payment processing, and scoped demo data reset
-- `patient.html` — Persisted medication reminders and discomfort reporting
-- `styles.css` — Shared design tokens, responsive layout, toasts, and modal styles
-- `app.js` — Application logic, safe `localStorage` persistence, and cross-tab sync
-- `CHANGELOG.md` — Detailed timestamped record of changes and rationale
+```text
+├── index.html                  # Sign-in & patient registration demo
+├── reception.html              # Intake, vitals, waiting queue & appointments
+├── doctor.html                 # Queue, allergy alert, Rx builder, reports & history
+├── pharmacy.html               # Selective dispensing, inventory & stock alerts
+├── billing.html                # Itemized invoices, payments, CSV/JSON & reset
+├── patient.html                # Reminders, visits, prescriptions, invoices & reports
+├── styles.css                  # Design tokens, light/dark themes, responsive & print CSS
+├── favicon.svg                 # Vector brand favicon
+├── manifest.webmanifest        # PWA metadata
+├── js/
+│   ├── constants.js            # Fees, catalog, storage keys, statuses & version
+│   ├── store.js                # localStorage adapter, backup & CSV helpers
+│   ├── ui.js                   # Safe DOM builder, toasts, modal, print & theme toggle
+│   ├── main.js                 # App bootstrapper & cross-tab storage sync
+│   └── pages/                  # auth.js, reception.js, doctor.js, pharmacy.js, billing.js, patient.js
+├── scripts/verify.mjs          # Zero-dependency static, security & a11y verifier
+├── tests/                      # node:test unit suites (store.test.mjs, workflow.test.mjs)
+├── .github/workflows/ci.yml    # GitHub Actions CI
+├── CHANGELOG.md                # Timestamped audit log of every PR & rationale
+└── LICENSE                     # MIT License
+```
 
-## Known Limitations / Roadmap
+## Backend Integration Boundary
 
-- Add real backend API, authentication, hashed passwords, and role-based access control (RBAC).
-- Capture patient demographics, allergies, and actual triage vitals during intake.
-- Support structured medication line items with unit pricing and printable receipts/prescriptions.
-- Add automated end-to-end tests (e.g., Playwright) and modularize `app.js` into ES modules.
+All persistence flows through [`js/store.js`](js/store.js). For a production deployment, implement a separate backend service with:
+- Real authentication, hashed passwords (Argon2/bcrypt), HTTP-only sessions/JWTs, and server-side RBAC.
+- Encrypted database storage (e.g., PostgreSQL) and audit logging compliant with local healthcare privacy regulations (HIPAA / DPDP).
+- Server-side validation of pricing, prescriptions, and inventory transactions.
