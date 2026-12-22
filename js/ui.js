@@ -365,15 +365,14 @@ export function initThemeToggle(themeKey, appVersion) {
             wrap.appendChild(toggleBtn);
             wrap.appendChild(topHeader);
         } else {
-            const loginContainer = document.querySelector?.('.login-container');
-            if (loginContainer) {
-                const eyebrow = el(
-                    'span',
-                    { className: 'login-eyebrow' },
-                    el('span', { className: 'led-dot', attrs: { 'aria-hidden': 'true' } }),
-                    `MEDIFLOW // V${appVersion}`
-                );
-                loginContainer.insertBefore(el('div', { className: 'login-theme-row' }, eyebrow, toggleBtn), loginContainer.firstChild);
+            const loginSlot = document.getElementById('login-controls-slot');
+            if (loginSlot) {
+                loginSlot.appendChild(toggleBtn);
+            } else {
+                const loginContainer = document.querySelector?.('.login-container');
+                if (loginContainer) {
+                    loginContainer.insertBefore(el('div', { className: 'login-theme-row' }, toggleBtn), loginContainer.firstChild);
+                }
             }
         }
     }
