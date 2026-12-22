@@ -41,7 +41,7 @@
 
   <!-- Arrow 0 -> 1 -->
   <line x1="208" y1="150" x2="250" y2="150" stroke="#5C5A54" stroke-width="2.2" marker-end="url(#arr-ink)"/>
-  <text x="229" y="138" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#5C5A54">Check In</text>
+  <text x="229" y="131" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#5C5A54">Check In</text>
 
   <!-- Node 1: Reception (Amber) -->
   <g transform="translate(256, 100)">
@@ -59,7 +59,7 @@
 
   <!-- Arrow 1 -> 2 -->
   <line x1="432" y1="150" x2="478" y2="150" stroke="#FF4D1C" stroke-width="2.4" marker-end="url(#arr-orange)"/>
-  <text x="455" y="138" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#FF4D1C">Token</text>
+  <text x="455" y="131" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#FF4D1C">Token</text>
 
   <!-- Node 2: Doctor (Safety Orange) -->
   <g transform="translate(484, 100)">
@@ -72,7 +72,7 @@
 
   <!-- Arrow 2 -> 3 -->
   <line x1="660" y1="150" x2="706" y2="150" stroke="#2563EB" stroke-width="2.4" marker-end="url(#arr-blue)"/>
-  <text x="683" y="138" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#2563EB">Rx Order</text>
+  <text x="683" y="131" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#2563EB">Rx Order</text>
 
   <!-- Node 3: Pharmacy (Clinical Blue) -->
   <g transform="translate(712, 100)">

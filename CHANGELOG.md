@@ -4,7 +4,18 @@ All notable changes to **MediFlow Frontend** are documented in this file with ti
 
 ---
 
-## [Unreleased] — PR #12: Full-Width Colored SVG Diagrams for README
+## [Unreleased] — PR #13: SVG Diagram Label Spacing & Layer Polish
+
+**Date:** `2026-12-22` (IST, `UTC+05:30`)  
+**Branch:** `fix/svg-diagram-spacing` (branched from `main` at `78841c7`)
+
+| Timestamp (IST) | Area / Category | Files Changed | What Changed | Why It Was Needed |
+| :--- | :--- | :--- | :--- | :--- |
+| `2026-12-22 11:58` | Visual QA Fix | `assets/diagram-workflow.svg`, `assets/diagram-lifecycle.svg`, `assets/diagram-sequence.svg`, `assets/diagram-architecture.svg` | Lifted horizontal arrow labels (`Check In`, `Token`, `Rx Order`, `Notes & Rx`, `Dispense`, `All Paid`) for crisp clearance above arrows; wrapped step `4` Pharmacy self-loop pill into 2 lines inside `x=606..760` clear of the Billing lifeline (`x=776`); added consistent `LAYER 2` and `LAYER 4` labels in architecture diagram. | Caught during GitHub visual inspection (`Dispense` descender touched arrow and step 4 pill crossed Billing lifeline). |
+
+---
+
+## [Merged] — PR #12: Full-Width Colored SVG Diagrams for README
 
 **Date:** `2026-12-22` (IST, `UTC+05:30`)  
 **Branch:** `docs/colored-svg-readme-diagrams` (branched from `main` at `aadfc54`)

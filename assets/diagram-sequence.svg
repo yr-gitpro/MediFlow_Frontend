@@ -68,10 +68,11 @@
   <rect x="444" y="222" width="232" height="20" rx="10" fill="#F9F7F2" stroke="rgba(255,77,28,0.35)"/>
   <text x="560" y="236" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#9A2506">3. Consult invoice ($125 / $200)</text>
 
-  <!-- Step 4: Pharmacy self -->
-  <path d="M560 278 H640 V298 H566" fill="none" stroke="#2563EB" stroke-width="2.2" marker-end="url(#s-blue)"/>
-  <rect x="646" y="276" width="230" height="24" rx="12" fill="#DBEAFE" stroke="#2563EB" stroke-width="1"/>
-  <text x="761" y="292" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#1E3A8A">4. Check allergy &amp; decrement stock</text>
+  <!-- Step 4: Pharmacy self (fits neatly inside Pharmacy–Billing span x=560..776) -->
+  <path d="M560 274 H600 V298 H566" fill="none" stroke="#2563EB" stroke-width="2.2" marker-end="url(#s-blue)"/>
+  <rect x="606" y="268" width="154" height="36" rx="12" fill="#DBEAFE" stroke="#2563EB" stroke-width="1"/>
+  <text x="683" y="283" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#1E3A8A">4. Check allergy &amp;</text>
+  <text x="683" y="297" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#1E3A8A">decrement stock</text>
 
   <!-- Step 5: Pharmacy -> Billing -->
   <line x1="560" y1="328" x2="770" y2="328" stroke="#2563EB" stroke-width="2.4" marker-end="url(#s-blue)"/>
