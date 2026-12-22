@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="MediFlow">
+  <rect width="64" height="64" rx="14" fill="#0B1C3D"/>
+  <rect x="26" y="13" width="12" height="38" rx="4" fill="#00A8A8"/>
+  <rect x="13" y="26" width="38" height="12" rx="4" fill="#00A8A8"/>
+  <polyline points="17,32 24,32 28,23 34,41 38,32 47,32" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
