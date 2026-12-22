@@ -12,20 +12,20 @@
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-header">
                 <div class="logo-container">
-                    <span class="logo-icon">⚕️</span><span class="logo-text">MediFlow</span>
+                    <span class="logo-icon" aria-hidden="true">⚕️</span><span class="logo-text">MediFlow</span>
                 </div>
-                <button id="toggle-sidebar" class="icon-btn">☰</button>
+                <button id="toggle-sidebar" type="button" class="icon-btn" aria-label="Toggle navigation sidebar" aria-expanded="true" aria-controls="sidebar">☰</button>
             </div>
-            <nav class="sidebar-nav">
-                <a href="billing.html" class="active"><span class="nav-icon">💳</span> <span class="nav-text">Billing</span></a>
-                <a href="index.html"><span class="nav-icon">🚪</span> <span class="nav-text">Sign Out</span></a>
+            <nav class="sidebar-nav" aria-label="Primary navigation">
+                <a href="billing.html" class="active" aria-current="page"><span class="nav-icon" aria-hidden="true">💳</span> <span class="nav-text">Billing</span></a>
+                <a href="index.html"><span class="nav-icon" aria-hidden="true">🚪</span> <span class="nav-text">Sign Out</span></a>
             </nav>
         </aside>
 
         <main class="main-content">
             <header class="top-header">
                 <h1>Clinic Billing</h1>
-                <div class="user-profile"><div class="avatar">BL</div><span>Billing Dept</span></div>
+                <div class="user-profile"><div class="avatar" aria-hidden="true">BL</div><span>Billing Dept</span></div>
             </header>
 
             <div class="dashboard-grid">
@@ -42,9 +42,10 @@
                     <p class="stat-number" id="processed-count">0</p>
                 </div>
 
-                <div class="card queue-card">
+                <div class="card full-span-card">
                     <div class="card-header-flex">
                         <h3>Patient Invoices</h3>
+                        <button type="button" id="reset-db-btn" class="btn-small btn-danger">Reset Demo Data</button>
                     </div>
                     <div class="table-container">
                         <table>

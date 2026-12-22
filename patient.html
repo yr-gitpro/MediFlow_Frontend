@@ -12,27 +12,27 @@
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-header">
                 <div class="logo-container">
-                    <span class="logo-icon">⚕️</span><span class="logo-text">MediFlow</span>
+                    <span class="logo-icon" aria-hidden="true">⚕️</span><span class="logo-text">MediFlow</span>
                 </div>
-                <button id="toggle-sidebar" class="icon-btn">☰</button>
+                <button id="toggle-sidebar" type="button" class="icon-btn" aria-label="Toggle navigation sidebar" aria-expanded="true" aria-controls="sidebar">☰</button>
             </div>
-            <nav class="sidebar-nav">
-                <a href="patient.html" class="active"><span class="nav-icon">👤</span> <span class="nav-text">My Health</span></a>
-                <a href="index.html"><span class="nav-icon">🚪</span> <span class="nav-text">Sign Out</span></a>
+            <nav class="sidebar-nav" aria-label="Primary navigation">
+                <a href="patient.html" class="active" aria-current="page"><span class="nav-icon" aria-hidden="true">👤</span> <span class="nav-text">My Health</span></a>
+                <a href="index.html"><span class="nav-icon" aria-hidden="true">🚪</span> <span class="nav-text">Sign Out</span></a>
             </nav>
         </aside>
 
         <main class="main-content">
             <header class="top-header">
                 <h1>My Health Dashboard</h1>
-                <div class="user-profile"><div class="avatar">RJ</div><span>Robert Johnson</span></div>
+                <div class="user-profile"><div class="avatar" aria-hidden="true">RJ</div><span id="patient-profile-name">Robert Johnson</span></div>
             </header>
 
             <div class="dashboard-grid">
                 <!-- Reminders & Medications -->
                 <div class="card active-patient-card">
                     <h3>Today's Medication Reminders</h3>
-                    <div id="patient-reminders" class="medicine-list" style="margin-top: 16px;">
+                    <div id="patient-reminders" class="medicine-list">
                         <!-- Populated by JS -->
                     </div>
                 </div>
@@ -40,9 +40,9 @@
                 <!-- Discomfort Report -->
                 <div class="card queue-list-card">
                     <h3>Report Discomfort</h3>
-                    <form id="discomfort-form" style="margin-top: 16px;">
+                    <form id="discomfort-form" class="spaced-form-sm">
                         <div class="form-group">
-                            <label>How are you feeling?</label>
+                            <label for="pain-level">How are you feeling?</label>
                             <select id="pain-level" required>
                                 <option value="mild">Mild Discomfort</option>
                                 <option value="moderate">Moderate Pain</option>
@@ -50,11 +50,16 @@
                             </select>
                         </div>
                         <div class="form-group">
-                            <label>Describe your symptoms</label>
+                            <label for="symptom-desc">Describe your symptoms</label>
                             <textarea id="symptom-desc" rows="3" placeholder="I am experiencing..." required></textarea>
                         </div>
                         <button type="submit" class="btn-primary">Send to Doctor</button>
                     </form>
+
+                    <h4 class="section-subheading">Submitted Reports</h4>
+                    <div id="patient-report-history" class="report-list">
+                        <!-- Populated by JS -->
+                    </div>
                 </div>
             </div>
         </main>
