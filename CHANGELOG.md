@@ -4,7 +4,18 @@ All notable changes to **MediFlow Frontend** are documented in this file with ti
 
 ---
 
-## [Unreleased] — PR #15: Center Consult Fee Pill in Workflow Diagram
+## [Unreleased] — PR #16: Custom Editorial Hero Banner
+
+**Date:** `2026-12-22` (IST, `UTC+05:30`)  
+**Branch:** `docs/nano-banana-hero-banner` (branched from `main` at `918cc6b`)
+
+| Timestamp (IST) | Area / Category | Files Changed | What Changed | Why It Was Needed |
+| :--- | :--- | :--- | :--- | :--- |
+| `2026-12-22 12:14` | Visual Branding | `assets/readme-banner.jpg` *(new)*, `assets/readme-banner.svg` *(removed)*, `README.md` | Replaced flat SVG hero banner with a custom Nano Banana editorial illustration cropped to panoramic `1344×469` (`#F4F1EA` drafting paper, matte-black cross/ECG badge matching `favicon.svg`, `MediFlow` serif wordmark with `#FF4D1C` underline, flat-isometric tablet/prescription/vial/receipt objects, and vernier ruler). Kept the 4 large 1:1 colored SVG diagrams below for sharpness and accuracy. | Gives the repository an expressive, handcrafted hero visual while preserving razor-sharp editable diagrams. |
+
+---
+
+## [Merged] — PR #15: Center Consult Fee Pill in Workflow Diagram
 
 **Date:** `2026-12-22` (IST, `UTC+05:30`)  
 **Branch:** `fix/workflow-svg-fee-pill` (branched from `main` at `09aa1ec`)

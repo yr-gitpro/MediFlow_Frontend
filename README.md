@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/readme-banner.svg" alt="MediFlow — Connected Healthcare Clinic Workflow" width="100%">
+  <img src="assets/readme-banner.jpg" alt="MediFlow — Connected Healthcare Clinic Workflow" width="100%">
 </p>
 
 <p align="center">
@@ -126,7 +126,7 @@ Built-in safeguards enforced by `scripts/verify.mjs` and `tests/`:
 
 ```text
 ├── assets/
-│   ├── readme-banner.svg          # Custom theme-matched vector hero banner
+│   ├── readme-banner.jpg          # Custom Nano Banana editorial hero banner
 │   ├── diagram-workflow.svg       # Color-coded end-to-end clinic workflow
 │   ├── diagram-lifecycle.svg      # Visit status lifecycle diagram
 │   ├── diagram-sequence.svg       # Cross-role step-by-step sequence
