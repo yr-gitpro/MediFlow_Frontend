@@ -1,0 +1,317 @@
+export const roundMoney = (n) => Math.round((Number(n) || 0) * 100) / 100;
+export const formatMoney = (n) => `$${roundMoney(n).toFixed(2)}`;
+
+export function formatTime(isoOrDate = new Date()) {
+    const date = isoOrDate instanceof Date ? isoOrDate : new Date(isoOrDate);
+    if (Number.isNaN(date.getTime())) return '—';
+    return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+}
+
+export function formatDateTime(isoOrDate) {
+    const date = isoOrDate instanceof Date ? isoOrDate : new Date(isoOrDate);
+    if (Number.isNaN(date.getTime())) return '—';
+    return date.toLocaleString([], {
+        month: 'short',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+    });
+}
+
+export function statusBadgeClass(status) {
+    switch (status) {
+        case 'Waiting': return 'waiting';
+        case 'Consulted': return 'consulting';
+        case 'Dispensed': return 'dispensed';
+        case 'Completed':
+        case 'Paid':
+            return 'paid';
+        case 'Cancelled':
+            return 'severe';
+        default:
+            return 'waiting';
+    }
+}
+
+export function formatMedSchedule(m) {
+    if (!m) return 'As directed';
+    const parts = [];
+    if (m.dose) parts.push(m.dose);
+    if (m.frequency) parts.push(m.frequency);
+    if (m.days) parts.push(`${m.days} day${Number(m.days) === 1 ? '' : 's'}`);
+    if (m.qty) parts.push(`Qty: ${m.qty}`);
+    return parts.length > 0 ? parts.join(' · ') : 'As directed';
+}
+
+export function isPricedMed(m) {
+    return Boolean(m && m.unitPrice !== undefined && m.unitPrice !== null && Number.isFinite(Number(m.unitPrice)));
+}
+
+export function el(tag, options = {}, ...children) {
+    const node = document.createElement(tag);
+    if (options.className) node.className = options.className;
+    if (options.text !== undefined) node.textContent = String(options.text);
+    if (options.type) node.type = options.type;
+    if (options.id) node.id = options.id;
+    if (options.value !== undefined) node.value = String(options.value);
+    if (options.checked !== undefined) node.checked = Boolean(options.checked);
+    if (options.disabled !== undefined) node.disabled = Boolean(options.disabled);
+    if (options.dataset) {
+        Object.entries(options.dataset).forEach(([k, v]) => {
+            if (v !== undefined && v !== null && node.dataset) node.dataset[k] = String(v);
+        });
+    }
+    if (options.attrs) {
+        Object.entries(options.attrs).forEach(([k, v]) => {
+            if (v !== undefined && v !== null) node.setAttribute(k, String(v));
+        });
+    }
+    if (options.on) {
+        Object.entries(options.on).forEach(([evt, handler]) => {
+            node.addEventListener(evt, handler);
+        });
+    }
+    children.flat().forEach((child) => {
+        if (child === null || child === undefined || child === false) return;
+        node.appendChild(
+            typeof child === 'string' || typeof child === 'number'
+                ? document.createTextNode(String(child))
+                : child
+        );
+    });
+    return node;
+}
+
+function getToastContainer() {
+    let container = document.getElementById('toast-container');
+    if (!container) {
+        container = el('div', {
+            id: 'toast-container',
+            className: 'toast-container',
+            attrs: { role: 'status', 'aria-live': 'polite', 'aria-atomic': 'false' },
+        });
+        document.body.appendChild(container);
+    }
+    return container;
+}
+
+export function showToast(message, type = 'info') {
+    const container = getToastContainer();
+    const closeBtn = el('button', {
+        type: 'button',
+        className: 'toast-close',
+        text: '×',
+        attrs: { 'aria-label': 'Dismiss notification' },
+    });
+    const toast = el('div', { className: `toast toast-${type}` }, el('span', { text: message }), closeBtn);
+
+    let removed = false;
+    const remove = () => {
+        if (removed) return;
+        removed = true;
+        toast.remove();
+    };
+
+    closeBtn.addEventListener('click', remove);
+    container.appendChild(toast);
+    window.setTimeout(remove, 4000);
+}
+
+export function showConfirm({
+    title = 'Confirm Action',
+    message = 'Are you sure you want to continue?',
+    confirmLabel = 'Confirm',
+    cancelLabel = 'Cancel',
+    danger = false,
+} = {}) {
+    return new Promise((resolve) => {
+        const prevFocus = document.activeElement;
+        const titleId = `modal-title-${Date.now()}`;
+        const descId = `modal-desc-${Date.now()}`;
+
+        const cancelBtn = el('button', {
+            type: 'button',
+            className: 'btn-small btn-secondary',
+            text: cancelLabel,
+        });
+        const confirmBtn = el('button', {
+            type: 'button',
+            className: `btn-small${danger ? ' btn-danger' : ''}`,
+            text: confirmLabel,
+        });
+
+        const backdrop = el(
+            'div',
+            { className: 'modal-backdrop', attrs: { role: 'presentation' } },
+            el(
+                'div',
+                {
+                    className: 'modal-card',
+                    attrs: {
+                        role: 'alertdialog',
+                        'aria-modal': 'true',
+                        'aria-labelledby': titleId,
+                        'aria-describedby': descId,
+                    },
+                },
+                el('h2', { id: titleId, text: title }),
+                el('p', { id: descId, text: message }),
+                el('div', { className: 'modal-actions' }, cancelBtn, confirmBtn)
+            )
+        );
+
+        let settled = false;
+        const cleanup = (result) => {
+            if (settled) return;
+            settled = true;
+            document.removeEventListener('keydown', onKeyDown);
+            backdrop.remove();
+            if (prevFocus && typeof prevFocus.focus === 'function') prevFocus.focus();
+            resolve(result);
+        };
+
+        const onKeyDown = (e) => {
+            if (e.key === 'Escape') cleanup(false);
+        };
+
+        cancelBtn.addEventListener('click', () => cleanup(false));
+        confirmBtn.addEventListener('click', () => cleanup(true));
+        backdrop.addEventListener('click', (e) => {
+            if (e.target === backdrop) cleanup(false);
+        });
+        document.addEventListener('keydown', onKeyDown);
+
+        document.body.appendChild(backdrop);
+        (danger ? cancelBtn : confirmBtn).focus();
+    });
+}
+
+export function formatAllergyBanner(bannerEl, allergies, hasPatient) {
+    if (!bannerEl) return;
+    const clean = typeof allergies === 'string' ? allergies.trim() : '';
+    if (!hasPatient) {
+        bannerEl.className = 'allergy-banner';
+        bannerEl.textContent = 'Allergies: None selected';
+        return;
+    }
+    if (clean) {
+        bannerEl.className = 'allergy-banner has-allergy';
+        bannerEl.textContent = `⚠ Allergy Alert: ${clean}`;
+    } else {
+        bannerEl.className = 'allergy-banner';
+        bannerEl.textContent = 'Allergies: None reported';
+    }
+}
+
+export function printDocument({
+    docType = 'Document',
+    statusText = '',
+    metaRows = [],
+    allergies = '',
+    notes = '',
+    columns = [],
+    rows = [],
+    totalLabel = '',
+    totalAmount = null,
+    footerNote = 'MediFlow Healthcare Management — Prototype Demo Printout',
+} = {}) {
+    document.getElementById('print-sheet')?.remove();
+
+    const headerRight = el(
+        'div',
+        { className: 'print-doc-meta' },
+        el('div', { className: 'print-doc-type', text: docType }),
+        statusText ? el('span', { className: 'print-stamp', text: statusText }) : null
+    );
+
+    const metaGrid = el(
+        'div',
+        { className: 'print-meta-grid' },
+        metaRows.map(([label, val]) => el('div', {}, el('strong', { text: `${label}: ` }), String(val ?? '—')))
+    );
+
+    const tableHead = el('thead', {}, el('tr', {}, columns.map((col) => el('th', { text: col }))));
+    const tableBody = el(
+        'tbody',
+        {},
+        rows.map((cells) => el('tr', {}, cells.map((cell) => el('td', { text: String(cell ?? '—') }))))
+    );
+
+    const sheet = el(
+        'section',
+        { id: 'print-sheet', className: 'print-sheet', attrs: { 'aria-hidden': 'true' } },
+        el(
+            'div',
+            { className: 'print-header' },
+            el(
+                'div',
+                {},
+                el('div', { className: 'print-brand', text: 'MediFlow Clinic' }),
+                el('div', { className: 'print-brand-sub', text: `Printed: ${formatDateTime(new Date())}` })
+            ),
+            headerRight
+        ),
+        metaGrid,
+        allergies && allergies.trim()
+            ? el('div', { className: 'print-allergy', text: `Allergy Alert: ${allergies.trim()}` })
+            : null,
+        notes && notes.trim()
+            ? el('div', { className: 'print-notes' }, el('strong', { text: 'Clinical Notes: ' }), notes.trim())
+            : null,
+        el('table', { className: 'print-table' }, tableHead, tableBody),
+        totalAmount !== null
+            ? el(
+                'div',
+                { className: 'print-total-row' },
+                el('span', { text: totalLabel || 'Total' }),
+                el('span', { text: formatMoney(totalAmount) })
+            )
+            : null,
+        el('div', { className: 'print-footer', text: footerNote })
+    );
+
+    document.body.appendChild(sheet);
+
+    const cleanup = () => {
+        sheet.remove();
+        window.removeEventListener('afterprint', cleanup);
+    };
+    window.addEventListener('afterprint', cleanup);
+
+    if (typeof window.print === 'function') {
+        window.print();
+    }
+}
+
+export function triggerFileDownload(filename, content, mimeType) {
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const link = el('a', { attrs: { href: url, download: filename } });
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+export function createDirtyTracker() {
+    const dirtyForms = new Set();
+
+    const register = (form) => {
+        if (!form) return () => {};
+        const markDirty = () => dirtyForms.add(form.id || form);
+        const clearDirty = () => dirtyForms.delete(form.id || form);
+        form.addEventListener('input', markDirty);
+        form.addEventListener('change', markDirty);
+        form.addEventListener('reset', clearDirty);
+        return clearDirty;
+    };
+
+    window.addEventListener('beforeunload', (e) => {
+        if (dirtyForms.size > 0) {
+            e.preventDefault();
+            e.returnValue = '';
+        }
+    });
+
+    return { register, hasDirty: () => dirtyForms.size > 0 };
+}
