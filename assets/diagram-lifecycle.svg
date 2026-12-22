@@ -1,96 +1,85 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 310" role="img" aria-label="Patient Visit Lifecycle State Diagram">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 510" role="img" aria-label="Patient Visit Lifecycle State Diagram">
   <defs>
-    <pattern id="g2" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M32 0H0V32" fill="none" stroke="rgba(20,20,19,0.045)" stroke-width="1"/>
+    <pattern id="lg" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="rgba(20,20,19,0.045)" stroke-width="1"/>
     </pattern>
-    <marker id="a2-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0 1.5L8.5 5L0 8.5z" fill="#D97706"/>
+    <marker id="l-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1.2L9 5L0 8.8z" fill="#FF4D1C"/>
     </marker>
-    <marker id="a2-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0 1.5L8.5 5L0 8.5z" fill="#FF4D1C"/>
+    <marker id="l-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1.2L9 5L0 8.8z" fill="#2563EB"/>
     </marker>
-    <marker id="a2-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0 1.5L8.5 5L0 8.5z" fill="#2563EB"/>
+    <marker id="l-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1.2L9 5L0 8.8z" fill="#18A957"/>
     </marker>
-    <marker id="a2-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0 1.5L8.5 5L0 8.5z" fill="#18A957"/>
-    </marker>
-    <marker id="a2-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0 1.5L8.5 5L0 8.5z" fill="#DC2626"/>
+    <marker id="l-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1.2L9 5L0 8.8z" fill="#DC2626"/>
     </marker>
   </defs>
 
-  <rect width="1120" height="310" rx="20" fill="#F4F1EA"/>
-  <rect width="1120" height="310" rx="20" fill="url(#g2)"/>
-  <rect x="1" y="1" width="1118" height="308" rx="19" fill="none" stroke="rgba(20,20,19,0.18)" stroke-width="2"/>
+  <rect width="820" height="510" rx="22" fill="#F4F1EA"/>
+  <rect width="820" height="510" rx="22" fill="url(#lg)"/>
+  <rect x="1.5" y="1.5" width="817" height="507" rx="20.5" fill="none" stroke="rgba(20,20,19,0.2)" stroke-width="2"/>
 
   <!-- Header -->
-  <circle cx="48" cy="42" r="5" fill="#18A957"/>
-  <text x="64" y="47" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#5C5A54" letter-spacing="1.4">PATIENT VISIT LIFECYCLE</text>
-  <text x="1076" y="47" text-anchor="end" font-family="Inter, sans-serif" font-size="12" fill="#8C8980">Token only closes when every pending step finishes</text>
-  <line x1="40" y1="64" x2="1080" y2="64" stroke="rgba(20,20,19,0.12)" stroke-width="1"/>
+  <circle cx="42" cy="40" r="6" fill="#18A957"/>
+  <text x="58" y="46" font-family="Inter, sans-serif" font-size="16" font-weight="700" fill="#141413" letter-spacing="0.8">PATIENT VISIT LIFECYCLE</text>
+  <line x1="32" y1="66" x2="788" y2="66" stroke="rgba(20,20,19,0.14)" stroke-width="1.5"/>
 
-  <!-- Start dot -->
-  <circle cx="64" cy="146" r="11" fill="#141413"/>
-  <line x1="75" y1="146" x2="112" y2="146" stroke="#D97706" stroke-width="2.5" marker-end="url(#a2-amber)"/>
-
-  <!-- Waiting -->
-  <g transform="translate(118, 98)">
-    <rect width="184" height="96" rx="16" fill="#FEF3C7" stroke="#D97706" stroke-width="2.2"/>
-    <circle cx="24" cy="24" r="6" fill="#D97706"/>
-    <text x="38" y="28" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#92400E">01</text>
-    <text x="92" y="57" text-anchor="middle" font-family="Inter, sans-serif" font-size="20" font-weight="700" fill="#78350F">Waiting</text>
-    <text x="92" y="79" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#92400E">Token issued at Reception</text>
+  <!-- ROW 1: 01 Waiting -->
+  <g transform="translate(40, 102)">
+    <rect width="318" height="114" rx="18" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
+    <circle cx="28" cy="30" r="8" fill="#D97706"/>
+    <text x="46" y="36" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#92400E">STAGE 01</text>
+    <text x="22" y="72" font-family="Inter, sans-serif" font-size="25" font-weight="700" fill="#78350F">Waiting</text>
+    <text x="22" y="96" font-family="Inter, sans-serif" font-size="14.5" fill="#92400E">Token issued at Reception</text>
   </g>
 
-  <!-- Waiting -> Cancelled -->
-  <path d="M210 194 L210 226" fill="none" stroke="#DC2626" stroke-width="2.2" stroke-dasharray="4 4" marker-end="url(#a2-red)"/>
-  <g transform="translate(118, 232)">
-    <rect width="184" height="54" rx="27" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
-    <text x="92" y="32" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#991B1B">Cancelled</text>
-  </g>
-  <text x="318" y="264" font-family="Inter, sans-serif" font-size="12" fill="#991B1B">Removed from Doctor &amp; Pharmacy queues</text>
+  <!-- Arrow 01 -> 02 -->
+  <line x1="358" y1="159" x2="454" y2="159" stroke="#FF4D1C" stroke-width="3.2" marker-end="url(#l-orange)"/>
+  <rect x="364" y="122" width="88" height="26" rx="13" fill="#F9F7F2" stroke="#FF4D1C" stroke-width="1.4"/>
+  <text x="408" y="140" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#B8310C">Notes &amp; Rx</text>
 
-  <!-- Waiting -> Consulted -->
-  <line x1="302" y1="146" x2="366" y2="146" stroke="#FF4D1C" stroke-width="2.5" marker-end="url(#a2-orange)"/>
-  <text x="334" y="124" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#B8310C">Notes &amp; Rx</text>
-
-  <!-- Consulted -->
-  <g transform="translate(372, 98)">
-    <rect width="184" height="96" rx="16" fill="rgba(255,77,28,0.12)" stroke="#FF4D1C" stroke-width="2.2"/>
-    <circle cx="24" cy="24" r="6" fill="#FF4D1C"/>
-    <text x="38" y="28" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#B8310C">02</text>
-    <text x="92" y="57" text-anchor="middle" font-family="Inter, sans-serif" font-size="20" font-weight="700" fill="#9A2506">Consulted</text>
-    <text x="92" y="79" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#B8310C">Sent to Pharmacy &amp; Billing</text>
+  <!-- ROW 1: 02 Consulted -->
+  <g transform="translate(462, 102)">
+    <rect width="318" height="114" rx="18" fill="#FFE8E1" stroke="#FF4D1C" stroke-width="2.5"/>
+    <circle cx="28" cy="30" r="8" fill="#FF4D1C"/>
+    <text x="46" y="36" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#B8310C">STAGE 02</text>
+    <text x="22" y="72" font-family="Inter, sans-serif" font-size="25" font-weight="700" fill="#9A2506">Consulted</text>
+    <text x="22" y="96" font-family="Inter, sans-serif" font-size="14.5" fill="#B8310C">Sent to Pharmacy &amp; Billing</text>
   </g>
 
-  <!-- Consulted -> Dispensed -->
-  <line x1="556" y1="146" x2="620" y2="146" stroke="#2563EB" stroke-width="2.5" marker-end="url(#a2-blue)"/>
-  <text x="588" y="124" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#1D4ED8">Dispense</text>
+  <!-- Connector 02 -> 03 -->
+  <path d="M621 216 L621 246 Q621 256 611 256 L209 256 Q199 256 199 266 L199 294" fill="none" stroke="#2563EB" stroke-width="3" marker-end="url(#l-blue)"/>
+  <rect x="342" y="240" width="136" height="30" rx="15" fill="#F9F7F2" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="410" y="260" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#1D4ED8">Meds Dispensed</text>
 
-  <!-- Dispensed -->
-  <g transform="translate(626, 98)">
-    <rect width="184" height="96" rx="16" fill="#DBEAFE" stroke="#2563EB" stroke-width="2.2"/>
-    <circle cx="24" cy="24" r="6" fill="#2563EB"/>
-    <text x="38" y="28" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1D4ED8">03</text>
-    <text x="92" y="57" text-anchor="middle" font-family="Inter, sans-serif" font-size="20" font-weight="700" fill="#1E3A8A">Dispensed</text>
-    <text x="92" y="79" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#1D4ED8">Stock updated · Meds ready</text>
+  <!-- ROW 2: 03 Dispensed -->
+  <g transform="translate(40, 302)">
+    <rect width="318" height="114" rx="18" fill="#DBEAFE" stroke="#2563EB" stroke-width="2.5"/>
+    <circle cx="28" cy="30" r="8" fill="#2563EB"/>
+    <text x="46" y="36" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#1D4ED8">STAGE 03</text>
+    <text x="22" y="72" font-family="Inter, sans-serif" font-size="25" font-weight="700" fill="#1E3A8A">Dispensed</text>
+    <text x="22" y="96" font-family="Inter, sans-serif" font-size="14.5" fill="#1D4ED8">Stock updated &amp; reminders sent</text>
   </g>
 
-  <!-- Dispensed -> Completed -->
-  <line x1="810" y1="146" x2="874" y2="146" stroke="#18A957" stroke-width="2.5" marker-end="url(#a2-green)"/>
-  <text x="842" y="124" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#166534">All Paid</text>
+  <!-- Arrow 03 -> 04 -->
+  <line x1="358" y1="359" x2="454" y2="359" stroke="#18A957" stroke-width="3.2" marker-end="url(#l-green)"/>
+  <rect x="366" y="322" width="84" height="26" rx="13" fill="#F9F7F2" stroke="#18A957" stroke-width="1.4"/>
+  <text x="408" y="340" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#166534">All Paid</text>
 
-  <!-- Completed -->
-  <g transform="translate(880, 98)">
-    <rect width="184" height="96" rx="16" fill="#DCFCE7" stroke="#18A957" stroke-width="2.2"/>
-    <circle cx="24" cy="24" r="6" fill="#18A957"/>
-    <text x="38" y="28" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#166534">04</text>
-    <text x="92" y="57" text-anchor="middle" font-family="Inter, sans-serif" font-size="20" font-weight="700" fill="#14532D">Completed</text>
-    <text x="92" y="79" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#166534">Receipts issued &amp; closed</text>
+  <!-- ROW 2: 04 Completed -->
+  <g transform="translate(462, 302)">
+    <rect width="318" height="114" rx="18" fill="#DCFCE7" stroke="#18A957" stroke-width="2.5"/>
+    <circle cx="28" cy="30" r="8" fill="#18A957"/>
+    <text x="46" y="36" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#166534">STAGE 04</text>
+    <text x="22" y="72" font-family="Inter, sans-serif" font-size="25" font-weight="700" fill="#14532D">Completed</text>
+    <text x="22" y="96" font-family="Inter, sans-serif" font-size="14.5" fill="#166534">All bills paid &amp; receipts issued</text>
   </g>
 
-  <!-- End ring -->
-  <circle cx="1084" cy="146" r="10" fill="none" stroke="#18A957" stroke-width="2.2"/>
-  <circle cx="1084" cy="146" r="5" fill="#18A957"/>
+  <!-- Cancel path footer strip -->
+  <rect x="40" y="438" width="740" height="48" rx="24" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.8"/>
+  <circle cx="70" cy="462" r="7" fill="#DC2626"/>
+  <text x="88" y="468" font-family="Inter, sans-serif" font-size="14.5" font-weight="700" fill="#991B1B">Cancelled (only from Waiting):</text>
+  <text x="328" y="468" font-family="Inter, sans-serif" font-size="14.5" fill="#991B1B">Removed cleanly from Doctor &amp; Pharmacy queues.</text>
 </svg>

@@ -1,133 +1,118 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 420" role="img" aria-label="End-to-End Clinic Workflow Diagram">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 710" role="img" aria-label="End-to-End Clinic Workflow Diagram">
   <defs>
-    <pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M32 0H0V32" fill="none" stroke="rgba(20,20,19,0.045)" stroke-width="1"/>
+    <pattern id="wg" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="rgba(20,20,19,0.045)" stroke-width="1"/>
     </pattern>
-    <marker id="arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 1.5L8.5 5L0 8.5z" fill="#5C5A54"/>
+    <marker id="w-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1.2L9 5L0 8.8z" fill="#5C5A54"/>
     </marker>
-    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 1.5L8.5 5L0 8.5z" fill="#FF4D1C"/>
+    <marker id="w-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1.2L9 5L0 8.8z" fill="#FF4D1C"/>
     </marker>
-    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 1.5L8.5 5L0 8.5z" fill="#2563EB"/>
+    <marker id="w-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1.2L9 5L0 8.8z" fill="#2563EB"/>
     </marker>
-    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 1.5L8.5 5L0 8.5z" fill="#18A957"/>
+    <marker id="w-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1.2L9 5L0 8.8z" fill="#18A957"/>
     </marker>
-    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 1.5L8.5 5L0 8.5z" fill="#DC2626"/>
+    <marker id="w-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1.2L9 5L0 8.8z" fill="#DC2626"/>
     </marker>
   </defs>
 
-  <!-- Warm paper background -->
-  <rect width="1120" height="420" rx="20" fill="#F4F1EA"/>
-  <rect width="1120" height="420" rx="20" fill="url(#g)"/>
-  <rect x="1" y="1" width="1118" height="418" rx="19" fill="none" stroke="rgba(20,20,19,0.18)" stroke-width="2"/>
+  <rect width="820" height="710" rx="22" fill="#F4F1EA"/>
+  <rect width="820" height="710" rx="22" fill="url(#wg)"/>
+  <rect x="1.5" y="1.5" width="817" height="707" rx="20.5" fill="none" stroke="rgba(20,20,19,0.2)" stroke-width="2"/>
 
   <!-- Header -->
-  <circle cx="48" cy="44" r="5" fill="#FF4D1C"/>
-  <text x="64" y="49" font-family="Inter, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#5C5A54" letter-spacing="1.4">END-TO-END CLINIC WORKFLOW</text>
-  <text x="1076" y="49" text-anchor="end" font-family="Inter, -apple-system, Segoe UI, sans-serif" font-size="12" fill="#8C8980">Real-time sync across open tabs</text>
-  <line x1="40" y1="68" x2="1080" y2="68" stroke="rgba(20,20,19,0.12)" stroke-width="1"/>
+  <circle cx="42" cy="40" r="6" fill="#FF4D1C"/>
+  <text x="58" y="46" font-family="Inter, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#141413" letter-spacing="0.8">END-TO-END CLINIC WORKFLOW</text>
+  <line x1="32" y1="66" x2="788" y2="66" stroke="rgba(20,20,19,0.14)" stroke-width="1.5"/>
 
-  <!-- Node 0: Appointment / Walk-In -->
-  <g transform="translate(42, 108)">
-    <rect width="166" height="84" rx="14" fill="#EAE5DA" stroke="rgba(20,20,19,0.28)" stroke-width="1.5"/>
-    <text x="83" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#141413">Arrival</text>
-    <text x="83" y="55" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#5C5A54">Walk-In or</text>
-    <text x="83" y="71" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#5C5A54">Booked Appointment</text>
+  <!-- Top Bar: Arrival -->
+  <rect x="36" y="88" width="440" height="58" rx="29" fill="#EAE5DA" stroke="rgba(20,20,19,0.28)" stroke-width="2"/>
+  <text x="256" y="123" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="700" fill="#141413">Walk-In Patient or Booked Appointment</text>
+
+  <!-- Cancel Pill on Right -->
+  <rect x="526" y="88" width="258" height="58" rx="29" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+  <text x="655" y="123" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="700" fill="#991B1B">Cancel Waiting Visit</text>
+
+  <!-- Down from Arrival to Reception -->
+  <line x1="202" y1="146" x2="202" y2="190" stroke="#5C5A54" stroke-width="3" marker-end="url(#w-ink)"/>
+  <rect x="218" y="156" width="96" height="24" rx="12" fill="#F9F7F2" stroke="rgba(20,20,19,0.2)"/>
+  <text x="266" y="173" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#141413">Check In</text>
+
+  <!-- Clean elbow dashed arrow from Reception to Cancel Waiting Visit -->
+  <path d="M342 198 L342 178 Q342 168 352 168 L645 168 Q655 168 655 158 L655 151" fill="none" stroke="#DC2626" stroke-width="2.4" stroke-dasharray="6 5" marker-end="url(#w-red)"/>
+
+  <!-- ROW 1: STEP 01 RECEPTION -->
+  <g transform="translate(36, 198)">
+    <rect width="332" height="124" rx="18" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
+    <rect x="20" y="18" width="84" height="26" rx="13" fill="#D97706"/>
+    <text x="62" y="36" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">STEP 01</text>
+    <text x="20" y="76" font-family="Inter, sans-serif" font-size="24" font-weight="700" fill="#78350F">Reception</text>
+    <text x="20" y="102" font-family="Inter, sans-serif" font-size="14.5" fill="#92400E">Token · Vitals · Allergies · Schedule</text>
   </g>
 
-  <!-- Arrow 0 -> 1 -->
-  <line x1="208" y1="150" x2="250" y2="150" stroke="#5C5A54" stroke-width="2.2" marker-end="url(#arr-ink)"/>
-  <text x="229" y="131" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#5C5A54">Check In</text>
+  <!-- Arrow 01 -> 02 -->
+  <line x1="368" y1="260" x2="444" y2="260" stroke="#FF4D1C" stroke-width="3.2" marker-end="url(#w-orange)"/>
+  <text x="406" y="244" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#B8310C">Token</text>
 
-  <!-- Node 1: Reception (Amber) -->
-  <g transform="translate(256, 100)">
-    <rect width="176" height="100" rx="14" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
-    <rect x="14" y="12" width="58" height="20" rx="10" fill="#D97706"/>
-    <text x="43" y="26" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">STEP 01</text>
-    <text x="88" y="56" text-anchor="middle" font-family="Inter, sans-serif" font-size="17" font-weight="700" fill="#78350F">Reception</text>
-    <text x="88" y="77" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#92400E">Token · Vitals · Allergies</text>
+  <!-- ROW 1: STEP 02 DOCTOR -->
+  <g transform="translate(452, 198)">
+    <rect width="332" height="124" rx="18" fill="#FFE8E1" stroke="#FF4D1C" stroke-width="2.5"/>
+    <rect x="20" y="18" width="84" height="26" rx="13" fill="#FF4D1C"/>
+    <text x="62" y="36" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">STEP 02</text>
+    <text x="20" y="76" font-family="Inter, sans-serif" font-size="24" font-weight="700" fill="#9A2506">Doctor</text>
+    <text x="20" y="102" font-family="Inter, sans-serif" font-size="14.5" fill="#B8310C">Notes · Allergy Alert · Itemized Rx</text>
   </g>
 
-  <!-- Cancel branch from Reception -->
-  <line x1="344" y1="200" x2="344" y2="236" stroke="#DC2626" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#arr-red)"/>
-  <rect x="278" y="242" width="132" height="44" rx="22" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.6"/>
-  <text x="344" y="269" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#991B1B">Cancelled</text>
+  <!-- Connector Row 1 -> Row 2 (Doctor -> Pharmacy via smooth U-path) -->
+  <path d="M618 322 L618 354 Q618 364 608 364 L212 364 Q202 364 202 374 L202 396" fill="none" stroke="#2563EB" stroke-width="3" marker-end="url(#w-blue)"/>
+  <rect x="330" y="348" width="160" height="30" rx="15" fill="#F9F7F2" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="410" y="368" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#1D4ED8">Rx Order Sent</text>
 
-  <!-- Arrow 1 -> 2 -->
-  <line x1="432" y1="150" x2="478" y2="150" stroke="#FF4D1C" stroke-width="2.4" marker-end="url(#arr-orange)"/>
-  <text x="455" y="131" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#FF4D1C">Token</text>
+  <!-- Consult Fee arrow directly Doctor -> Billing -->
+  <line x1="700" y1="322" x2="700" y2="396" stroke="#18A957" stroke-width="2.6" stroke-dasharray="6 5" marker-end="url(#w-green)"/>
+  <rect x="572" y="344" width="150" height="28" rx="14" fill="#F9F7F2" stroke="#18A957" stroke-width="1.5"/>
+  <text x="647" y="363" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#166534">$125 / $200 Fee</text>
 
-  <!-- Node 2: Doctor (Safety Orange) -->
-  <g transform="translate(484, 100)">
-    <rect width="176" height="100" rx="14" fill="rgba(255,77,28,0.12)" stroke="#FF4D1C" stroke-width="2"/>
-    <rect x="14" y="12" width="58" height="20" rx="10" fill="#FF4D1C"/>
-    <text x="43" y="26" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">STEP 02</text>
-    <text x="88" y="56" text-anchor="middle" font-family="Inter, sans-serif" font-size="17" font-weight="700" fill="#9A2506">Doctor</text>
-    <text x="88" y="77" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#B8310C">Notes · Itemized Rx</text>
+  <!-- ROW 2: STEP 03 PHARMACY -->
+  <g transform="translate(36, 404)">
+    <rect width="332" height="124" rx="18" fill="#DBEAFE" stroke="#2563EB" stroke-width="2.5"/>
+    <rect x="20" y="18" width="84" height="26" rx="13" fill="#2563EB"/>
+    <text x="62" y="36" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">STEP 03</text>
+    <text x="20" y="76" font-family="Inter, sans-serif" font-size="24" font-weight="700" fill="#1E3A8A">Pharmacy</text>
+    <text x="20" y="102" font-family="Inter, sans-serif" font-size="14.5" fill="#1D4ED8">Dispense · Stock Decrement · Slip</text>
   </g>
 
-  <!-- Arrow 2 -> 3 -->
-  <line x1="660" y1="150" x2="706" y2="150" stroke="#2563EB" stroke-width="2.4" marker-end="url(#arr-blue)"/>
-  <text x="683" y="131" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#2563EB">Rx Order</text>
+  <!-- Arrow 03 -> 04 -->
+  <line x1="368" y1="466" x2="444" y2="466" stroke="#18A957" stroke-width="3.2" marker-end="url(#w-green)"/>
+  <text x="406" y="450" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#166534">Rx Bill</text>
 
-  <!-- Node 3: Pharmacy (Clinical Blue) -->
-  <g transform="translate(712, 100)">
-    <rect width="176" height="100" rx="14" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
-    <rect x="14" y="12" width="58" height="20" rx="10" fill="#2563EB"/>
-    <text x="43" y="26" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">STEP 03</text>
-    <text x="88" y="56" text-anchor="middle" font-family="Inter, sans-serif" font-size="17" font-weight="700" fill="#1E3A8A">Pharmacy</text>
-    <text x="88" y="77" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#1D4ED8">Dispense · Stock Control</text>
+  <!-- ROW 2: STEP 04 BILLING -->
+  <g transform="translate(452, 404)">
+    <rect width="332" height="124" rx="18" fill="#DCFCE7" stroke="#18A957" stroke-width="2.5"/>
+    <rect x="20" y="18" width="84" height="26" rx="13" fill="#18A957"/>
+    <text x="62" y="36" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">STEP 04</text>
+    <text x="20" y="76" font-family="Inter, sans-serif" font-size="24" font-weight="700" fill="#14532D">Billing</text>
+    <text x="20" y="102" font-family="Inter, sans-serif" font-size="14.5" fill="#166534">Pay · Print Receipt · CSV &amp; Backup</text>
   </g>
 
-  <!-- Arrow 3 -> 4 -->
-  <line x1="888" y1="150" x2="914" y2="150" stroke="#18A957" stroke-width="2.4" marker-end="url(#arr-green)"/>
+  <!-- Arrows down into Patient Portal -->
+  <line x1="202" y1="528" x2="202" y2="574" stroke="#2563EB" stroke-width="2.6" marker-end="url(#w-blue)"/>
+  <rect x="114" y="538" width="176" height="26" rx="13" fill="#F9F7F2" stroke="#2563EB" stroke-width="1.3"/>
+  <text x="202" y="556" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#1D4ED8">Med Reminders</text>
 
-  <!-- Node 4: Billing (LED Green) -->
-  <g transform="translate(920, 100)">
-    <rect width="160" height="100" rx="14" fill="#DCFCE7" stroke="#18A957" stroke-width="2"/>
-    <rect x="14" y="12" width="58" height="20" rx="10" fill="#18A957"/>
-    <text x="43" y="26" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">STEP 04</text>
-    <text x="80" y="56" text-anchor="middle" font-family="Inter, sans-serif" font-size="17" font-weight="700" fill="#14532D">Billing</text>
-    <text x="80" y="77" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#166534">Pay · Receipt · CSV</text>
-  </g>
+  <line x1="618" y1="528" x2="618" y2="574" stroke="#18A957" stroke-width="2.6" marker-end="url(#w-green)"/>
+  <rect x="530" y="538" width="176" height="26" rx="13" fill="#F9F7F2" stroke="#18A957" stroke-width="1.3"/>
+  <text x="618" y="556" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#166534">Paid Receipts</text>
 
-  <!-- Overhead curve: Doctor -> Billing Consultation Invoice -->
-  <path d="M572 100 C572 78, 1000 78, 1000 98" fill="none" stroke="#18A957" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arr-green)"/>
-  <rect x="692" y="74" width="194" height="22" rx="11" fill="#F9F7F2" stroke="#18A957" stroke-width="1"/>
-  <text x="789" y="89" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#166534">Consult Fee ($125 / $200)</text>
-
-  <!-- Bottom Patient Portal Bar -->
-  <rect x="466" y="318" width="614" height="66" rx="33" fill="#141413"/>
-  <circle cx="502" cy="351" r="6" fill="#22C55E"/>
-  <text x="520" y="346" font-family="Inter, sans-serif" font-size="16" font-weight="700" fill="#F4F1EA">Patient Portal</text>
-  <text x="520" y="366" font-family="Inter, sans-serif" font-size="12.5" fill="#C8C4BC">Medication Reminders  ·  Visit &amp; Rx History  ·  Receipts  ·  Symptom Reports</text>
-
-  <!-- Patient Feedback Loop -> Doctor -->
-  <path d="M572 318 L572 206" fill="none" stroke="#FF4D1C" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr-orange)"/>
-  <rect x="500" y="250" width="144" height="24" rx="12" fill="#F9F7F2" stroke="#FF4D1C" stroke-width="1"/>
-  <text x="572" y="266" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#B8310C">Symptom Report</text>
-
-  <!-- Pharmacy -> Patient Reminders -->
-  <path d="M800 200 L800 312" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue)"/>
-  <rect x="730" y="250" width="140" height="24" rx="12" fill="#F9F7F2" stroke="#2563EB" stroke-width="1"/>
-  <text x="800" y="266" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#1D4ED8">Med Reminders</text>
-
-  <!-- Billing -> Patient Receipts -->
-  <path d="M1000 200 L1000 312" fill="none" stroke="#18A957" stroke-width="2" marker-end="url(#arr-green)"/>
-  <rect x="936" y="250" width="128" height="24" rx="12" fill="#F9F7F2" stroke="#18A957" stroke-width="1"/>
-  <text x="1000" y="266" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#166534">Paid Receipts</text>
-
-  <!-- Subtle legend bottom left -->
-  <g transform="translate(42, 328)">
-    <rect width="380" height="46" rx="12" fill="#F9F7F2" stroke="rgba(20,20,19,0.16)" stroke-width="1"/>
-    <circle cx="22" cy="23" r="5" fill="#D97706"/><text x="33" y="27" font-family="Inter, sans-serif" font-size="11.5" fill="#5C5A54">Intake</text>
-    <circle cx="94" cy="23" r="5" fill="#FF4D1C"/><text x="105" y="27" font-family="Inter, sans-serif" font-size="11.5" fill="#5C5A54">Clinical</text>
-    <circle cx="170" cy="23" r="5" fill="#2563EB"/><text x="181" y="27" font-family="Inter, sans-serif" font-size="11.5" fill="#5C5A54">Pharmacy</text>
-    <circle cx="258" cy="23" r="5" fill="#18A957"/><text x="269" y="27" font-family="Inter, sans-serif" font-size="11.5" fill="#5C5A54">Billing</text>
-    <circle cx="322" cy="23" r="5" fill="#DC2626"/><text x="333" y="27" font-family="Inter, sans-serif" font-size="11.5" fill="#5C5A54">Cancel</text>
-  </g>
+  <!-- Bottom Full-Width Patient Portal Pill -->
+  <rect x="36" y="582" width="748" height="92" rx="22" fill="#141413"/>
+  <circle cx="72" cy="616" r="7" fill="#22C55E"/>
+  <text x="92" y="623" font-family="Inter, sans-serif" font-size="22" font-weight="700" fill="#F4F1EA">Patient Portal</text>
+  <text x="92" y="651" font-family="Inter, sans-serif" font-size="14.5" fill="#D2CEC6">Reminders · Visit &amp; Rx History · Invoices · Symptom Reports back to Doctor</text>
+  <rect x="556" y="601" width="204" height="34" rx="17" fill="#FF4D1C"/>
+  <text x="658" y="623" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Connected via Sync</text>
 </svg>
