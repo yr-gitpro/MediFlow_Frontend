@@ -362,7 +362,9 @@ body::before {
     display: flex;
     flex-direction: column;
     border-right: 1px solid var(--line-strong);
-    transition: width 0.25s ease;
+}
+@media (min-width: 769px) {
+    .sidebar { transition: width 0.25s ease; }
 }
 .sidebar.collapsed { width: 72px; }
 .sidebar.collapsed .logo-text,
@@ -803,7 +805,7 @@ td strong { font-family: var(--font-mono); font-size: 12.5px; }
     min-width: 150px;
 }
 .toolbar-input:focus, .toolbar-select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-.toolbar-input { flex: 1 1 180px; }
+.toolbar-input { flex: 1 1 230px; min-width: 220px; }
 .compact-field { margin-bottom: 14px; }
 .compact-field .toolbar-input { width: 100%; }
 .billing-utility-bar {
