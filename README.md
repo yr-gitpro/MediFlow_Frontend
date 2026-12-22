@@ -8,7 +8,7 @@
   <a href="https://github.com/yr-gitpro/MediFlow_Frontend/actions/workflows/e2e.yml"><img src="https://img.shields.io/github/actions/workflow/status/yr-gitpro/MediFlow_Frontend/e2e.yml?branch=main&style=for-the-badge&label=E2E" alt="E2E Status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-141413?style=for-the-badge" alt="MIT License"></a>
   <img src="https://img.shields.io/badge/Build_Step-Zero-18A957?style=for-the-badge" alt="Zero Build Step">
-  <img src="https://img.shields.io/badge/Tests-17%2F17_Passing-18A957?style=for-the-badge" alt="17 of 17 Tests Passing">
+  <img src="https://img.shields.io/badge/Tests-21%2F21_Passing-18A957?style=for-the-badge" alt="21 of 21 Tests Passing">
 </p>
 
 <p align="center">
@@ -23,12 +23,12 @@
 | :--- | :---: | :--- |
 | **Connected Portals** | `5` + Sign-In | Complete clinic loop from arrival to paid receipt |
 | **Runtime Dependencies** | `0` | Pure HTML5, CSS3 & native ES Modules (works anywhere) |
-| **Automated Checks** | `17` unit/API tests + static audit | Runs on every PR & push to `main` via GitHub Actions |
+| **Automated Checks** | `21` unit/API tests + E2E + audit | Runs on every PR & push to `main` via GitHub Actions |
 | **Cross-Tab Sync** | Real-time (`storage` event) | Open each role in a separate browser tab and watch queues update |
 | **Themes** | Light Paper & Matte Dark | Respects system preference with instant persistent toggle |
 | **Print Output** | Rx · Slip · Invoice · Receipt | Popup-free `@media print` layouts (always clean white paper) |
 
-> **Prototype Disclaimer:** The live GitHub Pages demo stores data in your browser's `localStorage` so it runs without backend hosting. An optional zero-dependency authenticated Node.js REST API is included in [`backend/`](backend/README.md) for local development and integration testing. Do **not** enter real patient or personal health information (PHI) in demo mode.
+> **Prototype Disclaimer:** The live GitHub Pages demo stores data in your browser's `localStorage` so it runs without backend hosting. Two optional backend paths are included: a **Supabase** starter ([`supabase/`](supabase/README.md) — Managed Auth, PostgreSQL, RLS & RPCs) and a zero-dependency local **Node.js** REST API ([`backend/`](backend/README.md)). Do **not** enter real patient or personal health information (PHI) in demo mode.
 
 ---
 
@@ -131,7 +131,7 @@ Every pull request and push to `main` automatically runs [`.github/workflows/ci.
 
 ```bash
 npm run check   # JS syntax, forbidden unsafe APIs, HTML labels/ARIA & print CSS
-npm test        # 17 unit & backend API tests via built-in node:test runner
+npm test        # 21 unit, backend API & Supabase adapter tests via node:test
 ```
 
 Built-in safeguards enforced by `scripts/verify.mjs` and `tests/`:
@@ -166,17 +166,24 @@ Built-in safeguards enforced by `scripts/verify.mjs` and `tests/`:
 │   ├── constants.js               # Fees, catalog, storage keys, statuses & version
 │   ├── store.js                   # localStorage adapter, backup & CSV helpers
 │   ├── api-client.js              # Optional zero-dependency REST API adapter
+│   ├── supabase-client.js         # Optional zero-dependency Supabase Auth + PostgREST/RPC adapter
 │   ├── ui.js                      # Safe DOM builder, toasts, modal, print & theme toggle
 │   ├── main.js                    # App bootstrapper & cross-tab storage sync
 │   └── pages/                     # auth.js, reception.js, doctor.js, pharmacy.js, billing.js, patient.js
 ├── backend/
 │   ├── server.mjs                 # Optional zero-dependency Node.js REST API (scrypt + RBAC)
 │   └── README.md                  # Backend setup, endpoints & production checklist
+├── supabase/
+│   ├── migrations/001_initial_schema.sql  # PostgreSQL schema, triggers, RPCs & RLS policies
+│   ├── seed.sql                   # Medication catalog seed & staff role promotion template
+│   ├── config.toml                # Supabase CLI project configuration
+│   └── README.md                  # Supabase setup, Auth & compliance guide
 ├── scripts/verify.mjs             # Zero-dependency static, security & a11y verifier
 ├── tests/
 │   ├── store.test.mjs             # Storage, tokens, backup & CSV unit tests
 │   ├── workflow.test.mjs          # Clinical helpers, vitals & allergy cross-check tests
 │   ├── backend.test.mjs           # Ephemeral-port API, auth, RBAC & audit tests
+│   ├── supabase.test.mjs          # Supabase RLS schema, seed & client adapter tests
 │   └── e2e/clinic-flow.spec.mjs   # Playwright Chromium end-to-end clinic flow suite
 ├── .github/workflows/
 │   ├── ci.yml                     # Static checks + unit & API tests
@@ -187,15 +194,18 @@ Built-in safeguards enforced by `scripts/verify.mjs` and `tests/`:
 </details>
 
 <details>
-<summary><strong>Optional Backend API & Production Roadmap</strong> (click to expand)</summary>
+<summary><strong>Optional Backends (Supabase &amp; Node.js)</strong> (click to expand)</summary>
 
-Run the optional zero-dependency REST API locally with Node.js 20+:
+**Option A — Supabase (Managed Auth + PostgreSQL + RLS):**
+Apply [`supabase/migrations/001_initial_schema.sql`](supabase/migrations/001_initial_schema.sql) and [`supabase/seed.sql`](supabase/seed.sql), invite staff users, promote their `profiles.role`, and configure `mediflow-supabase-url` + publishable `anon` key with [`js/supabase-client.js`](js/supabase-client.js). See [`supabase/README.md`](supabase/README.md) for the full guide.
+
+**Option B — Local Zero-Dependency Node.js REST API:**
 
 ```bash
 MEDIFLOW_DEMO_PASS="ChangeMe123!" node backend/server.mjs
 ```
 
-It implements `scrypt` password hashing, `HttpOnly` session cookies, server-side RBAC, server-recomputed pricing, atomic JSON persistence, and append-only audit logs, paired with [`js/api-client.js`](js/api-client.js). See [`backend/README.md`](backend/README.md) for the full endpoint reference and production checklist (PostgreSQL, TLS reverse proxy, MFA/rate limiting, and HIPAA/DPDP compliance).
+Implements `scrypt` password hashing, `HttpOnly` session cookies, server-side RBAC, server-recomputed pricing, atomic JSON persistence, and append-only audit logs, paired with [`js/api-client.js`](js/api-client.js). See [`backend/README.md`](backend/README.md) for details.
 
 </details>
 
