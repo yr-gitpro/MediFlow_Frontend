@@ -4,7 +4,20 @@ All notable changes to **MediFlow Frontend** are documented in this file with ti
 
 ---
 
-## [Unreleased] — PR #8: Visual QA Micro-Polish
+## [Unreleased] — PR #9: Landscape Login, Readable Typography & Collapsed Sidebar Fix
+
+**Date:** `2026-12-22` (IST, `UTC+05:30`)  
+**Branch:** `fix/landscape-login-typography-sidebar` (branched from `main` at `94dfcc2`)
+
+| Timestamp (IST) | Area / Category | Files Changed | What Changed | Why It Was Needed |
+| :--- | :--- | :--- | :--- | :--- |
+| `2026-12-22 11:29` | Login Layout | `index.html`, `styles.css`, `js/ui.js` | Redesigned login & registration into a compact **landscape two-column split card** (`max-width: 980px`, stone brand/overview panel left + cream form panel right, 2-column password/portal & registration rows), collapsing cleanly to single column on mobile (`<=820px`). Mounted theme toggle neatly in `#login-controls-slot`. | Portrait login card required scrolling on standard laptops; landscape layout shows everything cleanly above the fold. |
+| `2026-12-22 11:29` | Typography | `styles.css`, all 6 `.html` files | Removed `JetBrains Mono` from Google Fonts and replaced monospace UI styling across labels, buttons, menus, tables, banners, badges, inputs, toasts, and footers with clean humanist **`Inter`** (`font-variant-numeric: tabular-nums` for numbers/tokens/prices), keeping **`Instrument Serif`** for display titles and KPI numerals. | Code-like monospace font across interactive UI controls felt uncomfortable and harder to scan for general users. |
+| `2026-12-22 11:29` | Sidebar Bug Fix | `styles.css`, 5 dashboard `.html` files | Fixed squished oval toggle button & misaligned icons when sidebar is collapsed: set `flex-shrink: 0; width: 36px; height: 36px` on `.icon-btn`, hid `.logo-container` in desktop `.sidebar.collapsed` so `.sidebar-header` stays `64px` high aligned with `.top-header`, centered `44×44` circular nav buttons with `margin: 0 auto`, and added `title` + `aria-label` tooltips on nav links. | Reported via screenshot: logo + `☰` button collided in `72px` header (squishing `☰` into an oval) and collapsed nav icons were misaligned. |
+
+---
+
+## [Merged] — PR #8: Visual QA Micro-Polish
 
 **Date:** `2026-12-22` (IST, `UTC+05:30`)  
 **Branch:** `fix/theme-qa-polish` (branched from `main` at `abc0236`)
