@@ -35,19 +35,9 @@
 
 How a patient moves through every department inside MediFlow:
 
-```mermaid
-flowchart LR
-    APPT["Appointment Booking"] -->|"1-Click Check In"| REC["Reception Portal"]
-    WALK["Walk-In Patient"] --> REC
-    REC -->|"Token + Vitals + Allergies"| DOC["Doctor Portal"]
-    REC -.->|"Cancel Waiting Visit"| CXL["Cancelled"]
-    DOC -->|"Clinical Notes + Itemized Rx"| PHAR["Pharmacy Portal"]
-    DOC -->|"Consultation Invoice ($125 / $200)"| BILL["Billing Portal"]
-    PHAR -->|"Selective Dispense + Stock Decrement"| BILL
-    PHAR -->|"Auto-Create Med Reminders"| PAT["Patient Portal"]
-    BILL -->|"Payment + Printable Receipt"| DONE["Visit Completed"]
-    PAT -->|"Discomfort / Symptom Report"| DOC
-```
+<p align="center">
+  <img src="assets/diagram-workflow.svg" alt="MediFlow End-to-End Clinic Workflow Diagram" width="100%">
+</p>
 
 ---
 
@@ -55,16 +45,9 @@ flowchart LR
 
 Every visit token (`A-41`, `A-42`, ...) tracks cleanly through validated statuses—and only reaches **`Completed`** once no doctor, pharmacy, or unpaid billing items remain:
 
-```mermaid
-stateDiagram-v2
-    [*] --> Waiting: Check-In / Token Issued
-    Waiting --> Cancelled: Cancelled at Reception
-    Waiting --> Consulted: Doctor Saves Notes & Rx
-    Consulted --> Dispensed: Pharmacy Dispenses Meds
-    Dispensed --> Completed: All Invoices Paid
-    Cancelled --> [*]
-    Completed --> [*]
-```
+<p align="center">
+  <img src="assets/diagram-lifecycle.svg" alt="MediFlow Patient Visit Lifecycle State Diagram" width="100%">
+</p>
 
 ---
 
@@ -72,69 +55,19 @@ stateDiagram-v2
 
 A typical visit across open tabs or portals:
 
-```mermaid
-sequenceDiagram
-    actor R as Reception
-    actor D as Doctor
-    actor P as Pharmacy
-    actor B as Billing
-    actor U as Patient
-
-    R->>D: Register patient, record vitals & allergies (Token A-41)
-    D->>P: Save clinical notes & itemized prescription
-    D->>B: Generate consultation invoice ($125 General / $200 Specialist)
-    P->>P: Check allergy alert, toggle available meds & decrement stock
-    P->>B: Generate exact itemized pharmacy invoice
-    P->>U: Push medication schedule to Today's Reminders
-    B->>B: Process payment (Cash / Card / UPI / Insurance) & print receipt
-    U->>D: Submit discomfort report (mild / moderate / severe)
-    D->>U: Mark report Reviewed (or Reopen for follow-up)
-```
+<p align="center">
+  <img src="assets/diagram-sequence.svg" alt="MediFlow Cross-Role Visit Sequence Diagram" width="100%">
+</p>
 
 ---
 
 ## 4. Modular Architecture
 
-All persistence flows through a single adapter module ([`js/store.js`](js/store.js)), making it straightforward to replace browser `localStorage` with a real REST API or database later:
+All persistence flows through a single adapter module ([`js/store.js`](js/store.js)), making it straightforward to swap browser `localStorage` for a real REST API or database later:
 
-```mermaid
-flowchart TD
-    subgraph PORTALS["HTML Role Portals (Zero Build Step)"]
-        H1["index.html"]
-        H2["reception.html"]
-        H3["doctor.html"]
-        H4["pharmacy.html"]
-        H5["billing.html"]
-        H6["patient.html"]
-    end
-
-    ENTRY["js/main.js (Bootstrap & Cross-Tab Sync)"]
-    PORTALS --> ENTRY
-
-    subgraph PAGES["Page Controllers (js/pages/)"]
-        P1["auth.js"]
-        P2["reception.js"]
-        P3["doctor.js"]
-        P4["pharmacy.js"]
-        P5["billing.js"]
-        P6["patient.js"]
-    end
-
-    ENTRY --> PAGES
-
-    subgraph CORE["Shared Core Modules (js/)"]
-        UI["ui.js (DOM Builder, Toasts, Modal, Print, Theme)"]
-        CONST["constants.js (Fees, Catalog, Keys, Version)"]
-        STORE["store.js (Storage Adapter, CSV & Backup)"]
-    end
-
-    PAGES --> UI
-    PAGES --> STORE
-    STORE --> CONST
-
-    STORE --> LS[("Browser localStorage")]
-    STORE -.->|"Future Drop-In Swap"| API[("Backend REST API + Encrypted DB")]
-```
+<p align="center">
+  <img src="assets/diagram-architecture.svg" alt="MediFlow Modular ES Architecture Diagram" width="100%">
+</p>
 
 ---
 
@@ -193,27 +126,31 @@ Built-in safeguards enforced by `scripts/verify.mjs` and `tests/`:
 
 ```text
 ├── assets/
-│   └── readme-banner.svg       # Custom theme-matched vector hero banner
-├── index.html                  # Landscape sign-in & patient registration view
-├── reception.html              # Intake, vitals, waiting queue & appointments
-├── doctor.html                 # Queue, allergy alert, Rx builder, reports & history
-├── pharmacy.html               # Selective dispensing, inventory & stock alerts
-├── billing.html                # Itemized invoices, payments, CSV/JSON & reset
-├── patient.html                # Reminders, visits, prescriptions, invoices & reports
-├── styles.css                  # Warm paper + dark obsidian themes, responsive & print CSS
-├── favicon.svg                 # Vector brand favicon
-├── manifest.webmanifest        # PWA metadata
+│   ├── readme-banner.svg          # Custom theme-matched vector hero banner
+│   ├── diagram-workflow.svg       # Color-coded end-to-end clinic workflow
+│   ├── diagram-lifecycle.svg      # Visit status lifecycle diagram
+│   ├── diagram-sequence.svg       # Cross-role step-by-step sequence
+│   └── diagram-architecture.svg   # Modular ES architecture layers
+├── index.html                     # Landscape sign-in & patient registration view
+├── reception.html                 # Intake, vitals, waiting queue & appointments
+├── doctor.html                    # Queue, allergy alert, Rx builder, reports & history
+├── pharmacy.html                  # Selective dispensing, inventory & stock alerts
+├── billing.html                   # Itemized invoices, payments, CSV/JSON & reset
+├── patient.html                   # Reminders, visits, prescriptions, invoices & reports
+├── styles.css                     # Warm paper + dark obsidian themes, responsive & print CSS
+├── favicon.svg                    # Vector brand favicon
+├── manifest.webmanifest           # PWA metadata
 ├── js/
-│   ├── constants.js            # Fees, catalog, storage keys, statuses & version
-│   ├── store.js                # localStorage adapter, backup & CSV helpers
-│   ├── ui.js                   # Safe DOM builder, toasts, modal, print & theme toggle
-│   ├── main.js                 # App bootstrapper & cross-tab storage sync
-│   └── pages/                  # auth.js, reception.js, doctor.js, pharmacy.js, billing.js, patient.js
-├── scripts/verify.mjs          # Zero-dependency static, security & a11y verifier
-├── tests/                      # node:test suites (store.test.mjs, workflow.test.mjs)
-├── .github/workflows/ci.yml    # GitHub Actions CI
-├── CHANGELOG.md                # Full timestamped PR history & rationale
-└── LICENSE                     # MIT License
+│   ├── constants.js               # Fees, catalog, storage keys, statuses & version
+│   ├── store.js                   # localStorage adapter, backup & CSV helpers
+│   ├── ui.js                      # Safe DOM builder, toasts, modal, print & theme toggle
+│   ├── main.js                    # App bootstrapper & cross-tab storage sync
+│   └── pages/                     # auth.js, reception.js, doctor.js, pharmacy.js, billing.js, patient.js
+├── scripts/verify.mjs             # Zero-dependency static, security & a11y verifier
+├── tests/                         # node:test suites (store.test.mjs, workflow.test.mjs)
+├── .github/workflows/ci.yml       # GitHub Actions CI
+├── CHANGELOG.md                   # Full timestamped PR history & rationale
+└── LICENSE                        # MIT License
 ```
 
 </details>
