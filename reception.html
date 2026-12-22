@@ -115,6 +115,19 @@
                 <div class="card queue-card">
                     <div class="card-header-flex">
                         <h3>Patient Waiting Queue</h3>
+                        <div class="toolbar-row">
+                            <label for="rec-search" class="sr-only">Search waiting queue</label>
+                            <input type="search" id="rec-search" class="toolbar-input" placeholder="Search token, name, phone...">
+                            <label for="rec-status-filter" class="sr-only">Filter by status</label>
+                            <select id="rec-status-filter" class="toolbar-select">
+                                <option value="All">All Statuses</option>
+                                <option value="Waiting">Waiting</option>
+                                <option value="Consulted">Consulted</option>
+                                <option value="Dispensed">Dispensed</option>
+                                <option value="Completed">Completed</option>
+                                <option value="Cancelled">Cancelled</option>
+                            </select>
+                        </div>
                     </div>
                     <div class="table-container">
                         <table>
@@ -123,13 +136,59 @@
                                     <th>Token</th>
                                     <th>Patient Details</th>
                                     <th>Arrival Time</th>
-                                    <th>Status</th>
+                                    <th>Status &amp; Action</th>
                                 </tr>
                             </thead>
                             <tbody id="queue-body">
                                 <!-- Populated by JavaScript -->
                             </tbody>
                         </table>
+                    </div>
+                </div>
+
+                <div class="card reg-card">
+                    <h3>Schedule Appointment</h3>
+                    <form id="appt-form">
+                        <div class="form-group">
+                            <label for="appt-name">Patient Name</label>
+                            <input type="text" id="appt-name" placeholder="Full Name" minlength="2" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="appt-phone">10-digit Mobile Number</label>
+                            <input type="tel" id="appt-phone" placeholder="10-digit Mobile Number" pattern="[0-9]{10}" maxlength="10" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="appt-date">Date</label>
+                                <input type="date" id="appt-date" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="appt-time">Time</label>
+                                <input type="time" id="appt-time" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="appt-type">Consultation Type</label>
+                            <select id="appt-type">
+                                <option value="general">General Checkup ($125)</option>
+                                <option value="specialist">Specialist ($200)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="appt-reason">Reason (Optional)</label>
+                            <input type="text" id="appt-reason" placeholder="e.g. Follow-up checkup">
+                        </div>
+                        <button type="submit" class="btn-primary">Book Appointment</button>
+                    </form>
+                </div>
+
+                <div class="card queue-card">
+                    <div class="card-header-flex">
+                        <h3>Scheduled Appointments</h3>
+                        <span id="appt-count" class="badge waiting">0 Upcoming</span>
+                    </div>
+                    <div id="appt-list" class="report-list">
+                        <!-- Populated by JavaScript -->
                     </div>
                 </div>
             </div>

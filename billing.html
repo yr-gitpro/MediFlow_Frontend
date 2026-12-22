@@ -45,6 +45,29 @@
                 <div class="card full-span-card">
                     <div class="card-header-flex">
                         <h3>Patient Invoices</h3>
+                        <div class="toolbar-row">
+                            <label for="bill-search" class="sr-only">Search invoices</label>
+                            <input type="search" id="bill-search" class="toolbar-input" placeholder="Search token, patient, service...">
+                            <label for="bill-status-filter" class="sr-only">Filter invoice status</label>
+                            <select id="bill-status-filter" class="toolbar-select">
+                                <option value="All">All Invoices</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Paid">Paid</option>
+                            </select>
+                            <label for="payment-method" class="sr-only">Default payment method</label>
+                            <select id="payment-method" class="toolbar-select" title="Payment method used when processing payment">
+                                <option value="Cash">Cash</option>
+                                <option value="Card">Card</option>
+                                <option value="UPI / Bank Transfer">UPI / Bank Transfer</option>
+                                <option value="Insurance">Insurance</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="toolbar-row billing-utility-bar">
+                        <button type="button" id="export-csv-btn" class="btn-small btn-secondary">Export CSV</button>
+                        <button type="button" id="export-backup-btn" class="btn-small btn-secondary">Backup JSON</button>
+                        <button type="button" id="import-backup-btn" class="btn-small btn-secondary">Restore JSON</button>
+                        <input type="file" id="import-backup-input" class="sr-only" accept="application/json,.json" aria-label="Import MediFlow JSON backup">
                         <button type="button" id="reset-db-btn" class="btn-small btn-danger">Reset Demo Data</button>
                     </div>
                     <div class="table-container">

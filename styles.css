@@ -376,6 +376,56 @@ tr:hover td { background-color: #F9FAFB; }
 /* Printable Clinical Sheet (hidden on screen, sole output in print) */
 .print-sheet { display: none; }
 
+/* Screen-reader only utility */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Search, Filter & Utility Toolbars */
+.toolbar-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.toolbar-input, .toolbar-select {
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-size: 13px;
+    color: var(--text-main);
+    background-color: var(--white);
+    min-width: 150px;
+}
+.toolbar-input { flex: 1 1 180px; }
+.compact-field { margin-bottom: 14px; }
+.compact-field .toolbar-input { width: 100%; }
+.compact-btn { padding: 6px 12px; font-size: 12px; }
+.billing-utility-bar {
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+    justify-content: flex-end;
+}
+
+/* Pharmacy Inventory Add Form */
+.inv-add-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 0.8fr 0.8fr 0.8fr auto;
+    gap: 10px;
+    align-items: end;
+}
+.inv-add-grid .form-group { margin-bottom: 0; }
+.inv-submit-wrap button { height: 42px; white-space: nowrap; }
+@media (max-width: 960px) {
+    .inv-add-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .inv-submit-wrap { grid-column: span 2; }
+    .inv-submit-wrap button { width: 100%; }
+}
+
 @media print {
     body { background: #FFFFFF !important; color: #111827 !important; }
     .app-layout, .toast-container, .modal-backdrop { display: none !important; }

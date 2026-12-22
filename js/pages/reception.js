@@ -1,14 +1,82 @@
 import { STORAGE_KEYS } from '../constants.js';
-import { allocateNextToken, createUniqueId, getDB, setDB } from '../store.js';
-import { el, formatTime, showToast, statusBadgeClass } from '../ui.js';
+import {
+    allocateNextToken,
+    createUniqueId,
+    getDB,
+    getRecordId,
+    setDB,
+    updateReceptionStatus,
+} from '../store.js';
+import { el, formatTime, showConfirm, showToast, statusBadgeClass } from '../ui.js';
 
 export function initReceptionPage({ registerDirty, registerRefresher }) {
     const queueBody = document.getElementById('queue-body');
     if (!queueBody) return;
 
     const regForm = document.getElementById('reg-form');
+    const apptForm = document.getElementById('appt-form');
+    const searchInput = document.getElementById('rec-search');
+    const statusFilter = document.getElementById('rec-status-filter');
+    const apptListEl = document.getElementById('appt-list');
+    const apptCountEl = document.getElementById('appt-count');
     const clearRegDirty = registerDirty(regForm);
+    const clearApptDirty = registerDirty(apptForm);
     const saveOpts = { onError: (m) => showToast(m, 'error') };
+
+    const checkInPatient = ({
+        name,
+        phone,
+        type = 'general',
+        age = 'Not recorded',
+        allergies = '',
+        complaint = '',
+        temp = 'Pending triage',
+        bp = 'Pending triage',
+        spo2 = 'Pending triage',
+    }) => {
+        const recQ = getDB(STORAGE_KEYS.receptionQ, []);
+        const docQ = getDB(STORAGE_KEYS.doctorQ, []);
+        const token = allocateNextToken(recQ);
+        const visitId = createUniqueId(token);
+        const now = new Date();
+        const typeLabel = type === 'specialist' ? 'Specialist' : 'General Checkup';
+
+        recQ.push({
+            id: visitId,
+            token,
+            name,
+            phone,
+            type,
+            age,
+            allergies,
+            complaint,
+            temp,
+            bp,
+            spo2,
+            time: formatTime(now),
+            createdAt: now.toISOString(),
+            status: 'Waiting',
+        });
+
+        docQ.push({
+            id: visitId,
+            token,
+            name,
+            type,
+            age,
+            allergies,
+            complaint: complaint || 'Not recorded',
+            history: `Phone: ${phone} | Type: ${typeLabel}`,
+            temp,
+            bp,
+            spo2,
+        });
+
+        if (!setDB(STORAGE_KEYS.receptionQ, recQ, saveOpts) || !setDB(STORAGE_KEYS.doctorQ, docQ, saveOpts)) {
+            return null;
+        }
+        return { token, visitId };
+    };
 
     const renderReception = () => {
         const recQ = getDB(STORAGE_KEYS.receptionQ, []);
@@ -16,22 +84,73 @@ export function initReceptionPage({ registerDirty, registerRefresher }) {
         const statCurrentToken = document.getElementById('stat-current-token');
         const statWaiting = document.getElementById('stat-waiting');
 
+        const activeVisits = recQ.filter((p) => p.status !== 'Cancelled');
         const waitingCount = recQ.filter((p) => p.status === 'Waiting').length;
-        const latestToken = recQ.length > 0 ? recQ[recQ.length - 1].token : '—';
+        const latestToken = activeVisits.length > 0 ? activeVisits[activeVisits.length - 1].token : '—';
 
-        if (statRegistered) statRegistered.textContent = String(recQ.length);
+        if (statRegistered) statRegistered.textContent = String(activeVisits.length);
         if (statCurrentToken) statCurrentToken.textContent = latestToken;
         if (statWaiting) statWaiting.textContent = String(waitingCount);
 
+        const query = (searchInput?.value || '').trim().toLowerCase();
+        const statusVal = statusFilter?.value || 'All';
+        const filtered = recQ.filter((p) => {
+            if (statusVal !== 'All' && (p.status || 'Waiting') !== statusVal) return false;
+            if (!query) return true;
+            return [p.token, p.name, p.phone].some((v) => String(v || '').toLowerCase().includes(query));
+        });
+
         const fragment = document.createDocumentFragment();
-        if (recQ.length === 0) {
+        if (filtered.length === 0) {
             fragment.appendChild(
-                el('tr', {}, el('td', { className: 'empty-state', text: 'No patients registered yet.', attrs: { colspan: '4' } }))
+                el('tr', {}, el('td', {
+                    className: 'empty-state',
+                    text: recQ.length === 0 ? 'No patients registered yet.' : 'No patients match the current search/filter.',
+                    attrs: { colspan: '4' },
+                }))
             );
         } else {
-            recQ.forEach((p) => {
+            filtered.forEach((p) => {
                 const statusText = p.status || 'Waiting';
                 const badgeClass = statusBadgeClass(statusText);
+                const actionWrap = el('div', { className: 'billing-actions' }, el('span', { className: `badge ${badgeClass}`, text: statusText }));
+
+                if (statusText === 'Waiting') {
+                    actionWrap.appendChild(
+                        el('button', {
+                            type: 'button',
+                            className: 'btn-small btn-secondary compact-btn',
+                            text: 'Cancel',
+                            on: {
+                                click: async () => {
+                                    const ok = await showConfirm({
+                                        title: `Cancel visit ${p.token}?`,
+                                        message: `Remove ${p.name} from the waiting queue and mark token ${p.token} as Cancelled?`,
+                                        confirmLabel: 'Cancel Visit',
+                                        cancelLabel: 'Keep Waiting',
+                                        danger: true,
+                                    });
+                                    if (!ok) return;
+
+                                    const latestRec = getDB(STORAGE_KEYS.receptionQ, []);
+                                    const visitId = getRecordId(p);
+                                    const docQ = getDB(STORAGE_KEYS.doctorQ, []).filter((d) => getRecordId(d) !== visitId && d.token !== p.token);
+                                    const pharQ = getDB(STORAGE_KEYS.pharmacyQ, []).filter((o) => getRecordId(o) !== visitId && o.token !== p.token);
+                                    updateReceptionStatus(latestRec, visitId, p.token, 'Cancelled', { cancelledAt: new Date().toISOString() });
+                                    if (
+                                        setDB(STORAGE_KEYS.receptionQ, latestRec, saveOpts) &&
+                                        setDB(STORAGE_KEYS.doctorQ, docQ, saveOpts) &&
+                                        setDB(STORAGE_KEYS.pharmacyQ, pharQ, saveOpts)
+                                    ) {
+                                        showToast(`Visit ${p.token} cancelled.`, 'info');
+                                        renderReception();
+                                    }
+                                },
+                            },
+                        })
+                    );
+                }
+
                 fragment.appendChild(
                     el(
                         'tr',
@@ -39,7 +158,7 @@ export function initReceptionPage({ registerDirty, registerRefresher }) {
                         el('td', {}, el('strong', { text: p.token || '—' })),
                         el('td', {}, p.name || 'Unnamed', el('span', { className: 'sub-text', text: p.phone || '—' })),
                         el('td', { text: p.time || '—' }),
-                        el('td', {}, el('span', { className: `badge ${badgeClass}`, text: statusText }))
+                        el('td', {}, actionWrap)
                     )
                 );
             });
@@ -47,8 +166,102 @@ export function initReceptionPage({ registerDirty, registerRefresher }) {
         queueBody.replaceChildren(fragment);
     };
 
-    renderReception();
-    registerRefresher(renderReception);
+    const renderAppointments = () => {
+        if (!apptListEl) return;
+        const appts = getDB(STORAGE_KEYS.appointments, []);
+        const upcoming = appts.filter((a) => a.status === 'Scheduled');
+        if (apptCountEl) {
+            apptCountEl.textContent = `${upcoming.length} Upcoming`;
+            apptCountEl.className = `badge ${upcoming.length > 0 ? 'waiting' : 'consulting'}`;
+        }
+
+        const fragment = document.createDocumentFragment();
+        if (appts.length === 0) {
+            fragment.appendChild(el('p', { className: 'empty-state', text: 'No appointments scheduled yet.' }));
+        } else {
+            appts.slice().sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`)).forEach((a) => {
+                const status = a.status || 'Scheduled';
+                const badgeClass = status === 'Scheduled' ? 'waiting' : (status === 'Checked In' ? 'consulting' : 'severe');
+                const buttons = el('div', { className: 'billing-actions' }, el('span', { className: `badge ${badgeClass}`, text: status }));
+
+                if (status === 'Scheduled') {
+                    buttons.appendChild(
+                        el('button', {
+                            type: 'button',
+                            className: 'btn-small compact-btn',
+                            text: 'Check In',
+                            on: {
+                                click: () => {
+                                    const res = checkInPatient({
+                                        name: a.name,
+                                        phone: a.phone,
+                                        type: a.type || 'general',
+                                        complaint: a.reason || '',
+                                    });
+                                    if (!res) return;
+                                    const latest = getDB(STORAGE_KEYS.appointments, []);
+                                    const idx = latest.findIndex((item) => item.id === a.id);
+                                    if (idx > -1) {
+                                        latest[idx] = { ...latest[idx], status: 'Checked In', token: res.token };
+                                        setDB(STORAGE_KEYS.appointments, latest, saveOpts);
+                                    }
+                                    showToast(`${a.name} checked in with token ${res.token}.`, 'success');
+                                    renderReception();
+                                    renderAppointments();
+                                },
+                            },
+                        })
+                    );
+                    buttons.appendChild(
+                        el('button', {
+                            type: 'button',
+                            className: 'btn-small btn-secondary compact-btn',
+                            text: 'Cancel',
+                            on: () => {
+                                const latest = getDB(STORAGE_KEYS.appointments, []);
+                                const idx = latest.findIndex((item) => item.id === a.id);
+                                if (idx > -1) {
+                                    latest[idx] = { ...latest[idx], status: 'Cancelled' };
+                                    if (setDB(STORAGE_KEYS.appointments, latest, saveOpts)) {
+                                        showToast(`Appointment for ${a.name} cancelled.`, 'info');
+                                        renderAppointments();
+                                    }
+                                }
+                            },
+                        })
+                    );
+                }
+
+                fragment.appendChild(
+                    el(
+                        'div',
+                        { className: 'report-item' },
+                        el(
+                            'div',
+                            { className: 'report-header' },
+                            el('strong', { text: `${a.name} · ${a.date} ${a.time}` }),
+                            buttons
+                        ),
+                        el('span', {
+                            className: 'report-meta',
+                            text: `${a.type === 'specialist' ? 'Specialist' : 'General Checkup'} · ${a.phone}${a.reason ? ` · ${a.reason}` : ''}${a.token ? ` · Token: ${a.token}` : ''}`,
+                        })
+                    )
+                );
+            });
+        }
+        apptListEl.replaceChildren(fragment);
+    };
+
+    const refreshAll = () => {
+        renderReception();
+        renderAppointments();
+    };
+
+    refreshAll();
+    registerRefresher(refreshAll);
+    searchInput?.addEventListener('input', renderReception);
+    statusFilter?.addEventListener('change', renderReception);
 
     regForm?.addEventListener('submit', (e) => {
         e.preventDefault();
@@ -101,54 +314,65 @@ export function initReceptionPage({ registerDirty, registerRefresher }) {
         const ageSexParts = [];
         if (ageRaw !== '') ageSexParts.push(ageRaw);
         if (sex) ageSexParts.push(sex);
-        const ageSexDisplay = ageSexParts.length > 0 ? ageSexParts.join(' / ') : 'Not recorded';
-        const tempDisplay = tempRaw !== '' ? `${Number(tempRaw).toFixed(1)}°F` : 'Pending triage';
-        const bpDisplay = bpRaw !== '' ? `${bpRaw} mmHg` : 'Pending triage';
-        const spo2Display = spo2Raw !== '' ? `${Math.round(Number(spo2Raw))}%` : 'Pending triage';
 
-        const recQ = getDB(STORAGE_KEYS.receptionQ, []);
-        const docQ = getDB(STORAGE_KEYS.doctorQ, []);
-        const token = allocateNextToken(recQ);
-        const visitId = createUniqueId(token);
-        const now = new Date();
-        const typeLabel = type === 'specialist' ? 'Specialist' : 'General Checkup';
-
-        recQ.push({
-            id: visitId,
-            token,
+        const res = checkInPatient({
             name,
             phone,
             type,
-            age: ageSexDisplay,
+            age: ageSexParts.length > 0 ? ageSexParts.join(' / ') : 'Not recorded',
             allergies,
             complaint,
-            temp: tempDisplay,
-            bp: bpDisplay,
-            spo2: spo2Display,
-            time: formatTime(now),
-            createdAt: now.toISOString(),
-            status: 'Waiting',
+            temp: tempRaw !== '' ? `${Number(tempRaw).toFixed(1)}°F` : 'Pending triage',
+            bp: bpRaw !== '' ? `${bpRaw} mmHg` : 'Pending triage',
+            spo2: spo2Raw !== '' ? `${Math.round(Number(spo2Raw))}%` : 'Pending triage',
         });
-
-        docQ.push({
-            id: visitId,
-            token,
-            name,
-            type,
-            age: ageSexDisplay,
-            allergies,
-            complaint: complaint || 'Not recorded',
-            history: `Phone: ${phone} | Type: ${typeLabel}`,
-            temp: tempDisplay,
-            bp: bpDisplay,
-            spo2: spo2Display,
-        });
-
-        if (!setDB(STORAGE_KEYS.receptionQ, recQ, saveOpts) || !setDB(STORAGE_KEYS.doctorQ, docQ, saveOpts)) return;
+        if (!res) return;
 
         regForm.reset();
         clearRegDirty();
         renderReception();
-        showToast(`${name} registered and sent to Doctor queue. Token: ${token}`, 'success');
+        showToast(`${name} registered and sent to Doctor queue. Token: ${res.token}`, 'success');
+    });
+
+    apptForm?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('appt-name').value.trim();
+        const phone = document.getElementById('appt-phone').value.trim();
+        const date = document.getElementById('appt-date').value;
+        const time = document.getElementById('appt-time').value;
+        const type = document.getElementById('appt-type').value;
+        const reason = document.getElementById('appt-reason').value.trim();
+
+        if (name.length < 2) {
+            showToast('Please enter a valid patient name.', 'error');
+            return;
+        }
+        if (!/^\d{10}$/.test(phone)) {
+            showToast('Please enter a valid 10-digit mobile number.', 'error');
+            return;
+        }
+        if (!date || !time) {
+            showToast('Please choose both date and time for the appointment.', 'error');
+            return;
+        }
+
+        const appts = getDB(STORAGE_KEYS.appointments, []);
+        appts.push({
+            id: createUniqueId('appt'),
+            name,
+            phone,
+            date,
+            time,
+            type,
+            reason,
+            status: 'Scheduled',
+            createdAt: new Date().toISOString(),
+        });
+        if (!setDB(STORAGE_KEYS.appointments, appts, saveOpts)) return;
+
+        apptForm.reset();
+        clearApptDirty();
+        renderAppointments();
+        showToast(`Appointment booked for ${name} on ${date} at ${time}.`, 'success');
     });
 }

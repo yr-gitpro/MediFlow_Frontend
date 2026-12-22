@@ -44,6 +44,10 @@
                 <!-- Left: Patient Queue -->
                 <div class="card queue-list-card">
                     <h3>Waiting Queue</h3>
+                    <div class="form-group compact-field">
+                        <label for="doc-search" class="sr-only">Search waiting queue</label>
+                        <input type="search" id="doc-search" class="toolbar-input" placeholder="Search token or patient...">
+                    </div>
                     <div id="doctor-queue" class="queue-list">
                         <!-- Populated by JS -->
                     </div>
@@ -112,6 +116,17 @@
                         <span id="report-count" class="badge waiting">0 Reports</span>
                     </div>
                     <div id="doctor-reports" class="report-list">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Full Width: Consultation History -->
+                <div class="card full-span-card">
+                    <div class="card-header-flex">
+                        <h3>Consultation History</h3>
+                        <span id="doc-history-count" class="badge paid">0 Consulted</span>
+                    </div>
+                    <div id="doc-history-list" class="report-list">
                         <!-- Populated by JS -->
                     </div>
                 </div>
