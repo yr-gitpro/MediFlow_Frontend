@@ -30,8 +30,8 @@ test.describe('MediFlow end-to-end clinic workflow', () => {
         await page.locator('#login-form button[type="submit"]').click();
         await page.waitForURL('**/reception.html');
 
-        // 2. Reception — verify seeded queue, '/' search shortcut, triage vitals modal & new patient registration
-        await expect(page.locator('#stat-registered')).toHaveText('6');
+        // 2. Reception — verify active visits KPI (5 active + 1 cancelled A-46), '/' search shortcut, triage vitals modal & new patient registration
+        await expect(page.locator('#stat-registered')).toHaveText('5');
         await page.keyboard.press('/');
         await expect(page.locator('#rec-search')).toBeFocused();
 
@@ -54,7 +54,7 @@ test.describe('MediFlow end-to-end clinic workflow', () => {
         await page.locator('#patient-complaint').fill('Persistent cough');
         await page.locator('#reg-form button[type="submit"]').click();
         await expect(page.locator('#queue-body')).toContainText('A-47');
-        await expect(page.locator('#stat-registered')).toHaveText('7');
+        await expect(page.locator('#stat-registered')).toHaveText('6');
 
         // 3. Doctor — trigger Penicillin <-> Amoxicillin cross-check modal on A-44
         await page.locator('#demo-switcher a[href="doctor.html"]').click();
