@@ -4,7 +4,19 @@ All notable changes to **MediFlow Frontend** are documented in this file with ti
 
 ---
 
-## [Unreleased] — PR #6: Automated Tests, GitHub Actions CI, MIT License & Final Docs
+## [Unreleased] — PR #7: Editorial Paper & Hardware Theme Restyle
+
+**Date:** `2026-12-22` (IST, `UTC+05:30`)  
+**Branch:** `feat/editorial-hardware-theme` (branched from `main` at `c828051`)
+
+| Timestamp (IST) | Area / Category | Files Changed | What Changed | Why It Was Needed |
+| :--- | :--- | :--- | :--- | :--- |
+| `2026-12-22 11:11` | Design System | `styles.css` | Restyled full UI to warm editorial paper (`#F4F1EA`), cream cards (`#F9F7F2`), stone sidebar chassis (`#EAE5DA`), carbon ink (`#141413`), safety-orange accent (`#FF4D1C`), LED green (`#18A957`), matte obsidian dark mode (`#111214` / `#1F2126` / `#FF5A2B`), 2.5% SVG paper-grain overlay, vernier tick-ruler header edge, `1px` hairline borders, `Instrument Serif` + `Inter` + `JetBrains Mono` typography, and pill-shaped tactile buttons/badges. Kept light-on-white `@media print` and `prefers-reduced-motion`. | Match the visual theme of the requested portfolio reference (`portfolio-omega-three-dem7zk7z7k.vercel.app`). |
+| `2026-12-22 11:12` | Branding & Fonts | `favicon.svg`, `manifest.webmanifest`, all 6 `.html` files, `js/ui.js` | Switched favicon/manifest colors to `#141413` / `#FF4D1C` / `#F4F1EA`; loaded `Instrument Serif` (normal + italic), `Inter`, and `JetBrains Mono` from Google Fonts; updated `theme-color` meta tags for light/dark; updated brand cross stroke to `#FF4D1C`; added italic orange-underlined headings on `index.html` and LED status eyebrow pill (`MEDIFLOW // V2.0.0`). | Ensures consistent editorial-hardware visual identity across browser tabs, PWA chrome, login, and all dashboards. |
+
+---
+
+## [Merged] — PR #6: Automated Tests, GitHub Actions CI, MIT License & Final Docs
 
 **Date:** `2026-12-22` (IST, `UTC+05:30`)  
 **Branch:** `chore/tests-ci-license-docs` (branched from `main` at `21c9c5a`)
