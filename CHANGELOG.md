@@ -4,7 +4,18 @@ All notable changes to **MediFlow Frontend** are documented in this file with ti
 
 ---
 
-## [Unreleased] — PR #7: Editorial Paper & Hardware Theme Restyle
+## [Unreleased] — PR #8: Visual QA Micro-Polish
+
+**Date:** `2026-12-22` (IST, `UTC+05:30`)  
+**Branch:** `fix/theme-qa-polish` (branched from `main` at `abc0236`)
+
+| Timestamp (IST) | Area / Category | Files Changed | What Changed | Why It Was Needed |
+| :--- | :--- | :--- | :--- | :--- |
+| `2026-12-22 11:22` | Visual QA Polish | `styles.css` | Widened `.toolbar-input` (`min-width: 220px; flex: 1 1 230px`) and scoped sidebar width transition to `@media (min-width: 769px)`. | Caught during live browser verification: stopped search placeholder clipping (`"Search token, name, ph"`) and eliminated transient sidebar width stretch when resizing from mobile to desktop. |
+
+---
+
+## [Merged] — PR #7: Editorial Paper & Hardware Theme Restyle
 
 **Date:** `2026-12-22` (IST, `UTC+05:30`)  
 **Branch:** `feat/editorial-hardware-theme` (branched from `main` at `c828051`)
