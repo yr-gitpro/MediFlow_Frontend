@@ -4,7 +4,21 @@ All notable changes to **MediFlow Frontend** are documented in this file with ti
 
 ---
 
-## [Unreleased] — PR #5: Visual Polish, Inline SVGs, Dark Mode & PWA Metadata
+## [Unreleased] — PR #6: Automated Tests, GitHub Actions CI, MIT License & Final Docs
+
+**Date:** `2026-12-22` (IST, `UTC+05:30`)  
+**Branch:** `chore/tests-ci-license-docs` (branched from `main` at `21c9c5a`)
+
+| Timestamp (IST) | Area / Category | Files Changed | What Changed | Why It Was Needed |
+| :--- | :--- | :--- | :--- | :--- |
+| `2026-12-22 11:04` | Automated Testing | `tests/store.test.mjs`, `tests/workflow.test.mjs` *(new)* | Added zero-dependency `node:test` suites covering DB initialization, corrupted JSON recovery, duplicate-token prevention, scoped reset, legacy/modern ID matching, CSV formula-injection neutralization (`CWE-1236`), backup export/validation/import, currency rounding, status badges, medication scheduling, allergy banners, and frozen catalog immutability. | Guards core security, data-integrity, and pricing rules against regressions. |
+| `2026-12-22 11:04` | CI Automation | `.github/workflows/ci.yml` *(new)* | Added GitHub Actions workflow running `npm run check` and `npm test` on every PR and push to `main` (read-only `contents: read` permission). | Automates quality verification directly on GitHub. |
+| `2026-12-22 11:04` | Licensing | `LICENSE` *(new)* | Added standard **MIT License** (`Copyright (c) 2026 Yuvaraj R`). | Repository had no license file. |
+| `2026-12-22 11:04` | Documentation | `README.md` | Updated with CI & MIT badges, GitHub Pages live demo URL, full feature list, workflow diagram, testing instructions, complete file tree, and backend integration boundary notes. | Keeps documentation 100% aligned with the finished frontend application. |
+
+---
+
+## [Merged] — PR #5: Visual Polish, Inline SVGs, Dark Mode & PWA Metadata
 
 **Date:** `2026-12-22` (IST, `UTC+05:30`)  
 **Branch:** `feat/svg-darkmode-pwa` (branched from `main` at `fc3bfab`)
