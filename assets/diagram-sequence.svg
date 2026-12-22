@@ -1,99 +1,84 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 500" role="img" aria-label="Cross-Role Visit Sequence Diagram">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 654" role="img" aria-label="Step-by-Step Cross-Role Visit Sequence">
   <defs>
-    <pattern id="g3" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M32 0H0V32" fill="none" stroke="rgba(20,20,19,0.04)" stroke-width="1"/>
+    <pattern id="sg" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="rgba(20,20,19,0.04)" stroke-width="1"/>
     </pattern>
-    <marker id="s-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0 1.5L8.5 5L0 8.5z" fill="#D97706"/>
-    </marker>
-    <marker id="s-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0 1.5L8.5 5L0 8.5z" fill="#FF4D1C"/>
-    </marker>
-    <marker id="s-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0 1.5L8.5 5L0 8.5z" fill="#2563EB"/>
-    </marker>
-    <marker id="s-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0 1.5L8.5 5L0 8.5z" fill="#18A957"/>
-    </marker>
-    <marker id="s-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0 1.5L8.5 5L0 8.5z" fill="#141413"/>
-    </marker>
   </defs>
 
-  <rect width="1120" height="500" rx="20" fill="#F4F1EA"/>
-  <rect width="1120" height="500" rx="20" fill="url(#g3)"/>
-  <rect x="1" y="1" width="1118" height="498" rx="19" fill="none" stroke="rgba(20,20,19,0.18)" stroke-width="2"/>
+  <rect width="820" height="654" rx="22" fill="#F4F1EA"/>
+  <rect width="820" height="654" rx="22" fill="url(#sg)"/>
+  <rect x="1.5" y="1.5" width="817" height="651" rx="20.5" fill="none" stroke="rgba(20,20,19,0.2)" stroke-width="2"/>
 
   <!-- Header -->
-  <circle cx="48" cy="40" r="5" fill="#2563EB"/>
-  <text x="64" y="45" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#5C5A54" letter-spacing="1.4">CROSS-ROLE VISIT SEQUENCE</text>
-  <text x="1076" y="45" text-anchor="end" font-family="Inter, sans-serif" font-size="12" fill="#8C8980">Step-by-step handoffs across portals</text>
-  <line x1="40" y1="62" x2="1080" y2="62" stroke="rgba(20,20,19,0.12)" stroke-width="1"/>
+  <circle cx="42" cy="40" r="6" fill="#2563EB"/>
+  <text x="58" y="46" font-family="Inter, sans-serif" font-size="16" font-weight="700" fill="#141413" letter-spacing="0.8">STEP-BY-STEP CROSS-ROLE HANDOFFS</text>
+  <line x1="32" y1="66" x2="788" y2="66" stroke="rgba(20,20,19,0.14)" stroke-width="1.5"/>
 
-  <!-- Lifelines (x = 128, 344, 560, 776, 992) -->
-  <line x1="128" y1="122" x2="128" y2="452" stroke="#D97706" stroke-width="1.6" stroke-dasharray="5 5" opacity="0.5"/>
-  <line x1="344" y1="122" x2="344" y2="452" stroke="#FF4D1C" stroke-width="1.6" stroke-dasharray="5 5" opacity="0.5"/>
-  <line x1="560" y1="122" x2="560" y2="452" stroke="#2563EB" stroke-width="1.6" stroke-dasharray="5 5" opacity="0.5"/>
-  <line x1="776" y1="122" x2="776" y2="452" stroke="#18A957" stroke-width="1.6" stroke-dasharray="5 5" opacity="0.5"/>
-  <line x1="992" y1="122" x2="992" y2="452" stroke="#141413" stroke-width="1.6" stroke-dasharray="5 5" opacity="0.35"/>
+  <!-- Vertical timeline rail -->
+  <line x1="58" y1="112" x2="58" y2="574" stroke="rgba(20,20,19,0.18)" stroke-width="2.5" stroke-dasharray="5 5"/>
 
-  <!-- Column Header Pills -->
-  <rect x="52" y="80" width="152" height="42" rx="21" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
-  <text x="128" y="106" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#78350F">Reception</text>
+  <!-- Helper style: each row height=58, gap=10, card x=88, w=698 -->
+  <!-- Step 1 -->
+  <circle cx="58" cy="116" r="18" fill="#D97706"/><text x="58" y="122" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">1</text>
+  <rect x="88" y="88" width="698" height="56" rx="14" fill="#F9F7F2" stroke="#D97706" stroke-width="1.8"/>
+  <rect x="102" y="100" width="98" height="32" rx="16" fill="#FEF3C7"/><text x="151" y="121" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#92400E">Reception</text>
+  <text x="216" y="121" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="700" fill="#D97706">→</text>
+  <rect x="232" y="100" width="84" height="32" rx="16" fill="#FFE8E1"/><text x="274" y="121" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#9A2506">Doctor</text>
+  <text x="336" y="121" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#141413">Register patient, record vitals &amp; allergies (A-41)</text>
 
-  <rect x="268" y="80" width="152" height="42" rx="21" fill="rgba(255,77,28,0.12)" stroke="#FF4D1C" stroke-width="2"/>
-  <text x="344" y="106" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#9A2506">Doctor</text>
+  <!-- Step 2 -->
+  <circle cx="58" cy="182" r="18" fill="#FF4D1C"/><text x="58" y="188" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">2</text>
+  <rect x="88" y="154" width="698" height="56" rx="14" fill="#F9F7F2" stroke="#FF4D1C" stroke-width="1.8"/>
+  <rect x="102" y="166" width="84" height="32" rx="16" fill="#FFE8E1"/><text x="144" y="187" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#9A2506">Doctor</text>
+  <text x="202" y="187" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="700" fill="#FF4D1C">→</text>
+  <rect x="218" y="166" width="98" height="32" rx="16" fill="#DBEAFE"/><text x="267" y="187" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#1E3A8A">Pharmacy</text>
+  <text x="336" y="187" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#141413">Send clinical notes &amp; itemized prescription</text>
 
-  <rect x="484" y="80" width="152" height="42" rx="21" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
-  <text x="560" y="106" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#1E3A8A">Pharmacy</text>
+  <!-- Step 3 -->
+  <circle cx="58" cy="248" r="18" fill="#FF4D1C"/><text x="58" y="254" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">3</text>
+  <rect x="88" y="220" width="698" height="56" rx="14" fill="#F9F7F2" stroke="#FF4D1C" stroke-width="1.8"/>
+  <rect x="102" y="232" width="84" height="32" rx="16" fill="#FFE8E1"/><text x="144" y="253" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#9A2506">Doctor</text>
+  <text x="202" y="253" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="700" fill="#FF4D1C">→</text>
+  <rect x="218" y="232" width="98" height="32" rx="16" fill="#DCFCE7"/><text x="267" y="253" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#14532D">Billing</text>
+  <text x="336" y="253" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#141413">Create consultation invoice ($125 / $200)</text>
 
-  <rect x="700" y="80" width="152" height="42" rx="21" fill="#DCFCE7" stroke="#18A957" stroke-width="2"/>
-  <text x="776" y="106" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#14532D">Billing</text>
+  <!-- Step 4 -->
+  <circle cx="58" cy="314" r="18" fill="#2563EB"/><text x="58" y="320" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">4</text>
+  <rect x="88" y="286" width="698" height="56" rx="14" fill="#F9F7F2" stroke="#2563EB" stroke-width="1.8"/>
+  <rect x="102" y="298" width="214" height="32" rx="16" fill="#DBEAFE"/><text x="209" y="319" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#1E3A8A">Pharmacy (Internal)</text>
+  <text x="336" y="319" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#141413">Verify allergy alert &amp; decrement stock</text>
 
-  <rect x="916" y="80" width="152" height="42" rx="21" fill="#141413" stroke="#141413" stroke-width="2"/>
-  <text x="992" y="106" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#F4F1EA">Patient</text>
+  <!-- Step 5 -->
+  <circle cx="58" cy="380" r="18" fill="#2563EB"/><text x="58" y="386" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">5</text>
+  <rect x="88" y="352" width="698" height="56" rx="14" fill="#F9F7F2" stroke="#2563EB" stroke-width="1.8"/>
+  <rect x="102" y="364" width="98" height="32" rx="16" fill="#DBEAFE"/><text x="151" y="385" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#1E3A8A">Pharmacy</text>
+  <text x="216" y="385" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="700" fill="#2563EB">→</text>
+  <rect x="232" y="364" width="84" height="32" rx="16" fill="#DCFCE7"/><text x="274" y="385" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#14532D">Billing</text>
+  <text x="336" y="385" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#141413">Generate exact itemized medication bill</text>
 
-  <!-- Step 1: Reception -> Doctor -->
-  <line x1="128" y1="162" x2="338" y2="162" stroke="#D97706" stroke-width="2.4" marker-end="url(#s-amber)"/>
-  <rect x="142" y="138" width="188" height="20" rx="10" fill="#F9F7F2" stroke="rgba(217,119,6,0.35)"/>
-  <text x="236" y="152" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#78350F">1. Token A-41, vitals &amp; allergies</text>
+  <!-- Step 6 -->
+  <circle cx="58" cy="446" r="18" fill="#2563EB"/><text x="58" y="452" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">6</text>
+  <rect x="88" y="418" width="698" height="56" rx="14" fill="#F9F7F2" stroke="#2563EB" stroke-width="1.8"/>
+  <rect x="102" y="430" width="98" height="32" rx="16" fill="#DBEAFE"/><text x="151" y="451" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#1E3A8A">Pharmacy</text>
+  <text x="216" y="451" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="700" fill="#2563EB">→</text>
+  <rect x="232" y="430" width="84" height="32" rx="16" fill="#141413"/><text x="274" y="451" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#F4F1EA">Patient</text>
+  <text x="336" y="451" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#141413">Push medication schedule to Reminders</text>
 
-  <!-- Step 2: Doctor -> Pharmacy -->
-  <line x1="344" y1="204" x2="554" y2="204" stroke="#FF4D1C" stroke-width="2.4" marker-end="url(#s-orange)"/>
-  <rect x="358" y="180" width="188" height="20" rx="10" fill="#F9F7F2" stroke="rgba(255,77,28,0.35)"/>
-  <text x="452" y="194" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#9A2506">2. Notes &amp; itemized Rx order</text>
+  <!-- Step 7 -->
+  <circle cx="58" cy="512" r="18" fill="#18A957"/><text x="58" y="518" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">7</text>
+  <rect x="88" y="484" width="698" height="56" rx="14" fill="#F9F7F2" stroke="#18A957" stroke-width="1.8"/>
+  <rect x="102" y="496" width="84" height="32" rx="16" fill="#DCFCE7"/><text x="144" y="517" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#14532D">Billing</text>
+  <text x="202" y="517" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="700" fill="#18A957">→</text>
+  <rect x="218" y="496" width="98" height="32" rx="16" fill="#141413"/><text x="267" y="517" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#F4F1EA">Patient</text>
+  <text x="336" y="517" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#141413">Record payment (Cash / Card / UPI) &amp; receipt</text>
 
-  <!-- Step 3: Doctor -> Billing -->
-  <line x1="344" y1="246" x2="770" y2="246" stroke="#FF4D1C" stroke-width="2.2" marker-end="url(#s-orange)"/>
-  <rect x="444" y="222" width="232" height="20" rx="10" fill="#F9F7F2" stroke="rgba(255,77,28,0.35)"/>
-  <text x="560" y="236" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#9A2506">3. Consult invoice ($125 / $200)</text>
+  <!-- Step 8 -->
+  <circle cx="58" cy="578" r="18" fill="#141413"/><text x="58" y="584" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#F4F1EA">8</text>
+  <rect x="88" y="550" width="698" height="56" rx="14" fill="#F9F7F2" stroke="#141413" stroke-width="1.8"/>
+  <rect x="102" y="562" width="84" height="32" rx="16" fill="#141413"/><text x="144" y="583" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#F4F1EA">Patient</text>
+  <text x="202" y="583" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="700" fill="#141413">→</text>
+  <rect x="218" y="562" width="98" height="32" rx="16" fill="#FFE8E1"/><text x="267" y="583" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#9A2506">Doctor</text>
+  <text x="336" y="583" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#141413">Submit symptom report (review or reopen)</text>
 
-  <!-- Step 4: Pharmacy self (fits neatly inside Pharmacy–Billing span x=560..776) -->
-  <path d="M560 274 H600 V298 H566" fill="none" stroke="#2563EB" stroke-width="2.2" marker-end="url(#s-blue)"/>
-  <rect x="606" y="268" width="154" height="36" rx="12" fill="#DBEAFE" stroke="#2563EB" stroke-width="1"/>
-  <text x="683" y="283" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#1E3A8A">4. Check allergy &amp;</text>
-  <text x="683" y="297" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#1E3A8A">decrement stock</text>
-
-  <!-- Step 5: Pharmacy -> Billing -->
-  <line x1="560" y1="328" x2="770" y2="328" stroke="#2563EB" stroke-width="2.4" marker-end="url(#s-blue)"/>
-  <rect x="576" y="304" width="184" height="20" rx="10" fill="#F9F7F2" stroke="rgba(37,99,235,0.35)"/>
-  <text x="668" y="318" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#1E3A8A">5. Exact itemized Rx bill</text>
-
-  <!-- Step 6: Pharmacy -> Patient -->
-  <line x1="560" y1="368" x2="986" y2="368" stroke="#2563EB" stroke-width="2.2" marker-end="url(#s-blue)"/>
-  <rect x="676" y="344" width="204" height="20" rx="10" fill="#F9F7F2" stroke="rgba(37,99,235,0.35)"/>
-  <text x="778" y="358" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#1E3A8A">6. Push medication reminders</text>
-
-  <!-- Step 7: Billing -> Patient -->
-  <line x1="776" y1="408" x2="986" y2="408" stroke="#18A957" stroke-width="2.4" marker-end="url(#s-green)"/>
-  <rect x="790" y="384" width="186" height="20" rx="10" fill="#F9F7F2" stroke="rgba(24,169,87,0.4)"/>
-  <text x="883" y="398" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#14532D">7. Payment &amp; printed receipt</text>
-
-  <!-- Step 8: Patient -> Doctor (dashed feedback) -->
-  <line x1="992" y1="444" x2="350" y2="444" stroke="#141413" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#s-ink)"/>
-  <rect x="546" y="420" width="256" height="20" rx="10" fill="#EAE5DA" stroke="rgba(20,20,19,0.28)"/>
-  <text x="674" y="434" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#141413">8. Symptom report (Doctor reviews)</text>
-
-  <!-- Bottom note -->
-  <text x="560" y="478" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#5C5A54">All steps synchronize automatically between browser tabs via the localStorage storage event.</text>
+  <text x="410" y="632" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" fill="#5C5A54">Synced live across browser tabs using the storage event.</text>
 </svg>

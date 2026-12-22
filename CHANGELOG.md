@@ -4,7 +4,18 @@ All notable changes to **MediFlow Frontend** are documented in this file with ti
 
 ---
 
-## [Unreleased] — PR #13: SVG Diagram Label Spacing & Layer Polish
+## [Unreleased] — PR #14: Large 1:1 Scale README Diagrams
+
+**Date:** `2026-12-22` (IST, `UTC+05:30`)  
+**Branch:** `fix/large-readable-diagrams` (branched from `main` at `13ba784`)
+
+| Timestamp (IST) | Area / Category | Files Changed | What Changed | Why It Was Needed |
+| :--- | :--- | :--- | :--- | :--- |
+| `2026-12-22 12:02` | README Readability | `assets/diagram-workflow.svg`, `assets/diagram-lifecycle.svg`, `assets/diagram-sequence.svg`, `assets/diagram-architecture.svg` | Redesigned all 4 diagrams to **1:1 GitHub column width (`viewBox="0 0 820 ..."`)** with 2-row serpentine/grid layouts, large numbered handoff timeline rows, and **13.5–25px** bold typography (~2× larger rendered text, zero shrinking). Kept full MediFlow color coding. | Previous `1120px` single-row wide diagrams still scaled down small inside GitHub's `~820px` README column. |
+
+---
+
+## [Merged] — PR #13: SVG Diagram Label Spacing & Layer Polish
 
 **Date:** `2026-12-22` (IST, `UTC+05:30`)  
 **Branch:** `fix/svg-diagram-spacing` (branched from `main` at `78841c7`)

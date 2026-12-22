@@ -1,87 +1,78 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 514" role="img" aria-label="Modular ES Architecture Diagram">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 676" role="img" aria-label="Modular ES Architecture Diagram">
   <defs>
-    <pattern id="g4" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M32 0H0V32" fill="none" stroke="rgba(20,20,19,0.04)" stroke-width="1"/>
+    <pattern id="ag" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="rgba(20,20,19,0.04)" stroke-width="1"/>
     </pattern>
-    <marker id="m4-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0 1.5L8.5 5L0 8.5z" fill="#5C5A54"/>
+    <marker id="a4-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1.2L9 5L0 8.8z" fill="#FF4D1C"/>
     </marker>
-    <marker id="m4-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0 1.5L8.5 5L0 8.5z" fill="#FF4D1C"/>
+    <marker id="a4-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1.2L9 5L0 8.8z" fill="#2563EB"/>
     </marker>
-    <marker id="m4-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0 1.5L8.5 5L0 8.5z" fill="#18A957"/>
+    <marker id="a4-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1.2L9 5L0 8.8z" fill="#18A957"/>
     </marker>
   </defs>
 
-  <rect width="1120" height="514" rx="20" fill="#F4F1EA"/>
-  <rect width="1120" height="514" rx="20" fill="url(#g4)"/>
-  <rect x="1" y="1" width="1118" height="512" rx="19" fill="none" stroke="rgba(20,20,19,0.18)" stroke-width="2"/>
+  <rect width="820" height="676" rx="22" fill="#F4F1EA"/>
+  <rect width="820" height="676" rx="22" fill="url(#ag)"/>
+  <rect x="1.5" y="1.5" width="817" height="673" rx="20.5" fill="none" stroke="rgba(20,20,19,0.2)" stroke-width="2"/>
 
   <!-- Header -->
-  <circle cx="48" cy="40" r="5" fill="#141413"/>
-  <text x="64" y="45" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#5C5A54" letter-spacing="1.4">MODULAR ES ARCHITECTURE</text>
-  <text x="1076" y="45" text-anchor="end" font-family="Inter, sans-serif" font-size="12" fill="#8C8980">Zero build step · Native browser modules</text>
-  <line x1="40" y1="62" x2="1080" y2="62" stroke="rgba(20,20,19,0.12)" stroke-width="1"/>
+  <circle cx="42" cy="40" r="6" fill="#141413"/>
+  <text x="58" y="46" font-family="Inter, sans-serif" font-size="16" font-weight="700" fill="#141413" letter-spacing="0.8">MODULAR ES ARCHITECTURE</text>
+  <text x="784" y="46" text-anchor="end" font-family="Inter, sans-serif" font-size="13.5" fill="#5C5A54">Zero build step</text>
+  <line x1="32" y1="66" x2="788" y2="66" stroke="rgba(20,20,19,0.14)" stroke-width="1.5"/>
 
-  <!-- Layer 1: HTML Portals (Warm Amber) -->
-  <rect x="44" y="80" width="1032" height="82" rx="14" fill="#FEF3C7" stroke="#D97706" stroke-width="1.6"/>
-  <text x="64" y="102" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#92400E" letter-spacing="1.1">LAYER 1 · HTML ROLE PORTALS</text>
-  <g transform="translate(64, 112)">
-    <rect x="0" width="154" height="36" rx="10" fill="#FFFFFF" stroke="rgba(217,119,6,0.45)"/><text x="77" y="23" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#78350F">index.html</text>
-    <rect x="167" width="154" height="36" rx="10" fill="#FFFFFF" stroke="rgba(217,119,6,0.45)"/><text x="244" y="23" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#78350F">reception.html</text>
-    <rect x="334" width="154" height="36" rx="10" fill="#FFFFFF" stroke="rgba(217,119,6,0.45)"/><text x="411" y="23" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#78350F">doctor.html</text>
-    <rect x="501" width="154" height="36" rx="10" fill="#FFFFFF" stroke="rgba(217,119,6,0.45)"/><text x="578" y="23" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#78350F">pharmacy.html</text>
-    <rect x="668" width="154" height="36" rx="10" fill="#FFFFFF" stroke="rgba(217,119,6,0.45)"/><text x="745" y="23" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#78350F">billing.html</text>
-    <rect x="835" width="154" height="36" rx="10" fill="#FFFFFF" stroke="rgba(217,119,6,0.45)"/><text x="912" y="23" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#78350F">patient.html</text>
+  <!-- LAYER 1: HTML ROLE PORTALS (3 x 2 Grid) -->
+  <rect x="36" y="86" width="748" height="156" rx="18" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+  <text x="58" y="114" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#92400E" letter-spacing="0.8">LAYER 1 · HTML ROLE PORTALS</text>
+  <g transform="translate(58, 128)">
+    <rect x="0" y="0" width="224" height="44" rx="12" fill="#FFFFFF" stroke="#D97706" stroke-width="1.4"/><text x="112" y="28" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#78350F">index.html</text>
+    <rect x="240" y="0" width="224" height="44" rx="12" fill="#FFFFFF" stroke="#D97706" stroke-width="1.4"/><text x="352" y="28" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#78350F">reception.html</text>
+    <rect x="480" y="0" width="224" height="44" rx="12" fill="#FFFFFF" stroke="#D97706" stroke-width="1.4"/><text x="592" y="28" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#78350F">doctor.html</text>
+
+    <rect x="0" y="56" width="224" height="44" rx="12" fill="#FFFFFF" stroke="#D97706" stroke-width="1.4"/><text x="112" y="84" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#78350F">pharmacy.html</text>
+    <rect x="240" y="56" width="224" height="44" rx="12" fill="#FFFFFF" stroke="#D97706" stroke-width="1.4"/><text x="352" y="84" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#78350F">billing.html</text>
+    <rect x="480" y="56" width="224" height="44" rx="12" fill="#FFFFFF" stroke="#D97706" stroke-width="1.4"/><text x="592" y="84" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#78350F">patient.html</text>
   </g>
 
-  <!-- Connector 1 -> 2 -->
-  <line x1="560" y1="162" x2="560" y2="184" stroke="#FF4D1C" stroke-width="2.4" marker-end="url(#m4-orange)"/>
+  <line x1="410" y1="242" x2="410" y2="274" stroke="#FF4D1C" stroke-width="3" marker-end="url(#a4-orange)"/>
 
-  <!-- Layer 2: Entry Point (Orange Pill) -->
-  <rect x="240" y="188" width="640" height="46" rx="23" fill="#FF4D1C"/>
-  <text x="560" y="216" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">LAYER 2  ·  js/main.js  —  Bootstrap, Theme Init &amp; Cross-Tab Sync</text>
+  <!-- LAYER 2: ENTRY POINT -->
+  <rect x="36" y="280" width="748" height="64" rx="32" fill="#FF4D1C"/>
+  <text x="410" y="318" text-anchor="middle" font-family="Inter, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">LAYER 2 · js/main.js — Bootstrap, Theme &amp; Cross-Tab Sync</text>
 
-  <!-- Connector 2 -> 3 -->
-  <line x1="560" y1="234" x2="560" y2="256" stroke="#5C5A54" stroke-width="2.2" marker-end="url(#m4-ink)"/>
+  <line x1="410" y1="344" x2="410" y2="376" stroke="#2563EB" stroke-width="3" marker-end="url(#a4-blue)"/>
 
-  <!-- Layer 3: Page Controllers (Clinical Blue) -->
-  <rect x="44" y="260" width="1032" height="82" rx="14" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6"/>
-  <text x="64" y="282" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#1E3A8A" letter-spacing="1.1">LAYER 3 · PAGE CONTROLLERS (js/pages/)</text>
-  <g transform="translate(64, 292)">
-    <rect x="0" width="154" height="36" rx="10" fill="#FFFFFF" stroke="rgba(37,99,235,0.45)"/><text x="77" y="23" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#1E3A8A">auth.js</text>
-    <rect x="167" width="154" height="36" rx="10" fill="#FFFFFF" stroke="rgba(37,99,235,0.45)"/><text x="244" y="23" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#1E3A8A">reception.js</text>
-    <rect x="334" width="154" height="36" rx="10" fill="#FFFFFF" stroke="rgba(37,99,235,0.45)"/><text x="411" y="23" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#1E3A8A">doctor.js</text>
-    <rect x="501" width="154" height="36" rx="10" fill="#FFFFFF" stroke="rgba(37,99,235,0.45)"/><text x="578" y="23" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#1E3A8A">pharmacy.js</text>
-    <rect x="668" width="154" height="36" rx="10" fill="#FFFFFF" stroke="rgba(37,99,235,0.45)"/><text x="745" y="23" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#1E3A8A">billing.js</text>
-    <rect x="835" width="154" height="36" rx="10" fill="#FFFFFF" stroke="rgba(37,99,235,0.45)"/><text x="912" y="23" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#1E3A8A">patient.js</text>
+  <!-- LAYER 3: PAGE CONTROLLERS (3 x 2 Grid) -->
+  <rect x="36" y="382" width="748" height="156" rx="18" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+  <text x="58" y="410" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#1E3A8A" letter-spacing="0.8">LAYER 3 · PAGE CONTROLLERS (js/pages/)</text>
+  <g transform="translate(58, 424)">
+    <rect x="0" y="0" width="224" height="44" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4"/><text x="112" y="28" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#1E3A8A">auth.js</text>
+    <rect x="240" y="0" width="224" height="44" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4"/><text x="352" y="28" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#1E3A8A">reception.js</text>
+    <rect x="480" y="0" width="224" height="44" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4"/><text x="592" y="28" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#1E3A8A">doctor.js</text>
+
+    <rect x="0" y="56" width="224" height="44" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4"/><text x="112" y="84" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#1E3A8A">pharmacy.js</text>
+    <rect x="240" y="56" width="224" height="44" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4"/><text x="352" y="84" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#1E3A8A">billing.js</text>
+    <rect x="480" y="56" width="224" height="44" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4"/><text x="592" y="84" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#1E3A8A">patient.js</text>
   </g>
 
-  <!-- Connectors 3 -> 4 -->
-  <line x1="250" y1="342" x2="250" y2="366" stroke="#5C5A54" stroke-width="2" marker-end="url(#m4-ink)"/>
-  <line x1="560" y1="342" x2="560" y2="366" stroke="#18A957" stroke-width="2.2" marker-end="url(#m4-green)"/>
-  <line x1="870" y1="342" x2="870" y2="366" stroke="#5C5A54" stroke-width="2" marker-end="url(#m4-ink)"/>
+  <line x1="410" y1="538" x2="410" y2="564" stroke="#18A957" stroke-width="3" marker-end="url(#a4-green)"/>
 
-  <!-- Layer 4: Core Modules & Persistence -->
-  <text x="64" y="384" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#5C5A54" letter-spacing="1.1">LAYER 4 · CORE MODULES &amp; PERSISTENCE ADAPTER</text>
-  <g transform="translate(44, 396)">
-    <!-- ui.js -->
-    <rect x="0" y="0" width="320" height="90" rx="14" fill="#F9F7F2" stroke="rgba(20,20,19,0.28)" stroke-width="1.6"/>
-    <text x="160" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#141413">js/ui.js</text>
-    <text x="160" y="56" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#5C5A54">Safe DOM Builder · Toasts · Modal</text>
-    <text x="160" y="74" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#5C5A54">Print Engine · Theme Toggle</text>
+  <!-- LAYER 4: CORE MODULES & PERSISTENCE -->
+  <text x="42" y="560" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#5C5A54" letter-spacing="0.8">LAYER 4 · CORE &amp; ADAPTER</text>
+  <g transform="translate(36, 570)">
+    <rect x="0" y="0" width="234" height="82" rx="14" fill="#F9F7F2" stroke="rgba(20,20,19,0.28)" stroke-width="1.8"/>
+    <text x="117" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="18" font-weight="700" fill="#141413">js/ui.js</text>
+    <text x="117" y="58" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" fill="#5C5A54">DOM · Toasts · Modal · Print</text>
 
-    <!-- store.js (Adapter - LED Green) -->
-    <rect x="348" y="0" width="336" height="90" rx="14" fill="#DCFCE7" stroke="#18A957" stroke-width="2.2"/>
-    <text x="516" y="32" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#14532D">js/store.js (Adapter)</text>
-    <text x="516" y="54" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#166534">Safe CRUD · Token Lock · CSV Export</text>
-    <text x="516" y="73" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#166534">localStorage today  ⇄  REST API later</text>
+    <rect x="256" y="0" width="236" height="82" rx="14" fill="#DCFCE7" stroke="#18A957" stroke-width="2.4"/>
+    <text x="374" y="33" text-anchor="middle" font-family="Inter, sans-serif" font-size="18" font-weight="700" fill="#14532D">js/store.js</text>
+    <text x="374" y="57" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#166534">localStorage ⇄ REST API</text>
 
-    <!-- constants.js -->
-    <rect x="712" y="0" width="320" height="90" rx="14" fill="#EAE5DA" stroke="rgba(20,20,19,0.28)" stroke-width="1.6"/>
-    <text x="872" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#141413">js/constants.js</text>
-    <text x="872" y="56" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#5C5A54">Fees · Medication Catalog · Keys</text>
-    <text x="872" y="74" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#5C5A54">Statuses · Payment Methods · v2.0</text>
+    <rect x="514" y="0" width="234" height="82" rx="14" fill="#EAE5DA" stroke="rgba(20,20,19,0.28)" stroke-width="1.8"/>
+    <text x="631" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="18" font-weight="700" fill="#141413">js/constants.js</text>
+    <text x="631" y="58" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" fill="#5C5A54">Fees · Catalog · Keys · v2.0</text>
   </g>
 </svg>
