@@ -9,21 +9,21 @@
 </head>
 <body class="dashboard-body">
     <div class="app-layout">
-        
+
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-header">
                 <div class="logo-container">
-                    <span class="logo-icon">⚕️</span>
+                    <span class="logo-icon" aria-hidden="true">⚕️</span>
                     <span class="logo-text">MediFlow</span>
                 </div>
-                <button id="toggle-sidebar" class="icon-btn">☰</button>
+                <button id="toggle-sidebar" type="button" class="icon-btn" aria-label="Toggle navigation sidebar" aria-expanded="true" aria-controls="sidebar">☰</button>
             </div>
-            <nav class="sidebar-nav">
-                <a href="reception.html" class="active">
-                    <span class="nav-icon">📋</span> <span class="nav-text">Reception</span>
+            <nav class="sidebar-nav" aria-label="Primary navigation">
+                <a href="reception.html" class="active" aria-current="page">
+                    <span class="nav-icon" aria-hidden="true">📋</span> <span class="nav-text">Reception</span>
                 </a>
                 <a href="index.html">
-                    <span class="nav-icon">🚪</span> <span class="nav-text">Sign Out</span>
+                    <span class="nav-icon" aria-hidden="true">🚪</span> <span class="nav-text">Sign Out</span>
                 </a>
             </nav>
         </aside>
@@ -32,7 +32,7 @@
             <header class="top-header">
                 <h1>Reception Dashboard</h1>
                 <div class="user-profile">
-                    <div class="avatar">JD</div>
+                    <div class="avatar" aria-hidden="true">JD</div>
                     <span>Jane Doe</span>
                 </div>
             </header>
@@ -40,33 +40,36 @@
             <div class="dashboard-grid">
                 <div class="card stats-card">
                     <h3>Registered Today</h3>
-                    <p class="stat-number">42</p>
+                    <p class="stat-number" id="stat-registered">0</p>
                 </div>
                 <div class="card stats-card">
                     <h3>Current Token</h3>
-                    <p class="stat-number highlight">A-42</p>
+                    <p class="stat-number highlight" id="stat-current-token">—</p>
                 </div>
                 <div class="card stats-card">
                     <h3>Waiting Patients</h3>
-                    <p class="stat-number alert">8</p>
+                    <p class="stat-number alert" id="stat-waiting">0</p>
                 </div>
 
                 <div class="card reg-card">
                     <h3>New Patient Registration</h3>
                     <form id="reg-form">
                         <div class="form-group">
-                            <input type="text" id="patient-name" placeholder="Full Name" required>
+                            <label for="patient-name">Full Name</label>
+                            <input type="text" id="patient-name" placeholder="Full Name" minlength="2" required>
                         </div>
                         <div class="form-group">
+                            <label for="patient-phone">10-digit Mobile Number</label>
                             <input type="tel" id="patient-phone" placeholder="10-digit Mobile Number" pattern="[0-9]{10}" maxlength="10" title="Please enter exactly 10 digits" required>
                         </div>
                         <div class="form-group">
+                            <label for="consultation-type">Consultation Type</label>
                             <select id="consultation-type">
-                                <option value="general">General Checkup</option>
-                                <option value="specialist">Specialist</option>
+                                <option value="general">General Checkup ($125)</option>
+                                <option value="specialist">Specialist ($200)</option>
                             </select>
                         </div>
-                        <button type="submit" class="btn-primary">Register & Generate Token</button>
+                        <button type="submit" class="btn-primary">Register &amp; Generate Token</button>
                     </form>
                 </div>
 
