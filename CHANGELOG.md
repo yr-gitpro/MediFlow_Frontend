@@ -4,7 +4,18 @@ All notable changes to **MediFlow Frontend** are documented in this file with ti
 
 ---
 
-## [Unreleased] — PR #9: Landscape Login, Readable Typography & Collapsed Sidebar Fix
+## [Unreleased] — PR #10: Visual README Banner, Mermaid Diagrams & Feature Matrix
+
+**Date:** `2026-12-22` (IST, `UTC+05:30`)  
+**Branch:** `docs/visual-readme-diagrams` (branched from `main` at `8e60ef2`)
+
+| Timestamp (IST) | Area / Category | Files Changed | What Changed | Why It Was Needed |
+| :--- | :--- | :--- | :--- | :--- |
+| `2026-12-22 11:44` | Documentation & Visuals | `assets/readme-banner.svg` *(new)*, `README.md` | Added custom theme-matched SVG hero banner (`#F4F1EA` paper, `#FF4D1C` accent, mini workflow visual), badges row, At-a-Glance metrics table, 4 native GitHub Mermaid diagrams (end-to-end flowchart, visit lifecycle state diagram, cross-role sequence diagram, modular architecture diagram), role-by-role feature matrix, and collapsible file tree / backend roadmap sections. | Helps visitors and reviewers immediately understand MediFlow's workflow, state lifecycle, architecture, and capabilities at a glance. |
+
+---
+
+## [Merged] — PR #9: Landscape Login, Readable Typography & Collapsed Sidebar Fix
 
 **Date:** `2026-12-22` (IST, `UTC+05:30`)  
 **Branch:** `fix/landscape-login-typography-sidebar` (branched from `main` at `94dfcc2`)
