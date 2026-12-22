@@ -5,9 +5,10 @@ import {
     getDB,
     getRecordId,
     setDB,
+    updatePatientVitals,
     updateReceptionStatus,
 } from '../store.js';
-import { el, formatTime, showConfirm, showToast, statusBadgeClass } from '../ui.js';
+import { el, formatTime, printDocument, showConfirm, showEditVitalsModal, showToast, statusBadgeClass } from '../ui.js';
 
 export function initReceptionPage({ registerDirty, registerRefresher }) {
     const queueBody = document.getElementById('queue-body');
@@ -116,6 +117,51 @@ export function initReceptionPage({ registerDirty, registerRefresher }) {
                 const actionWrap = el('div', { className: 'billing-actions' }, el('span', { className: `badge ${badgeClass}`, text: statusText }));
 
                 if (statusText === 'Waiting') {
+                    actionWrap.appendChild(
+                        el('button', {
+                            type: 'button',
+                            className: 'btn-small btn-secondary compact-btn',
+                            text: 'Vitals',
+                            attrs: { 'aria-label': `Edit triage vitals for ${p.name}` },
+                            on: {
+                                click: async () => {
+                                    const updates = await showEditVitalsModal(p);
+                                    if (!updates) return;
+                                    const latestRec = getDB(STORAGE_KEYS.receptionQ, []);
+                                    const latestDoc = getDB(STORAGE_KEYS.doctorQ, []);
+                                    updatePatientVitals(latestRec, latestDoc, getRecordId(p), p.token, updates);
+                                    if (setDB(STORAGE_KEYS.receptionQ, latestRec, saveOpts) && setDB(STORAGE_KEYS.doctorQ, latestDoc, saveOpts)) {
+                                        showToast(`Updated triage vitals for ${p.token}.`, 'success');
+                                        renderReception();
+                                    }
+                                },
+                            },
+                        })
+                    );
+                    actionWrap.appendChild(
+                        el('button', {
+                            type: 'button',
+                            className: 'btn-small btn-secondary compact-btn',
+                            text: 'Ticket',
+                            attrs: { 'aria-label': `Print token ticket for ${p.token}` },
+                            on: {
+                                click: () => printDocument({
+                                    docType: 'Queue Token Ticket',
+                                    statusText: p.token,
+                                    metaRows: [
+                                        ['Patient', p.name || 'Unnamed'],
+                                        ['Mobile', p.phone || '—'],
+                                        ['Visit Type', p.type === 'specialist' ? 'Specialist ($200)' : 'General Checkup ($125)'],
+                                        ['Arrival Time', p.time || '—'],
+                                    ],
+                                    allergies: p.allergies || '',
+                                    columns: ['Token Number', 'Current Status', 'Vitals Summary'],
+                                    rows: [[p.token, statusText, `${p.temp || '—'} · BP ${p.bp || '—'} · SpO₂ ${p.spo2 || '—'}`]],
+                                    footerNote: 'Please wait until your token is called by the Doctor.',
+                                }),
+                            },
+                        })
+                    );
                     actionWrap.appendChild(
                         el('button', {
                             type: 'button',

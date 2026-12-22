@@ -49,6 +49,16 @@
 
                 <div class="card full-span-card">
                     <div class="card-header-flex">
+                        <h3>Revenue Analytics</h3>
+                        <button type="button" id="print-summary-btn" class="btn-small btn-secondary compact-btn">Print Daily Summary</button>
+                    </div>
+                    <div id="revenue-analytics">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <div class="card full-span-card">
+                    <div class="card-header-flex">
                         <h3>Patient Invoices</h3>
                         <div class="toolbar-row">
                             <label for="bill-search" class="sr-only">Search invoices</label>
@@ -69,6 +79,7 @@
                         </div>
                     </div>
                     <div class="toolbar-row billing-utility-bar">
+                        <button type="button" id="load-sample-btn" class="btn-small btn-secondary">Load Sample Data</button>
                         <button type="button" id="export-csv-btn" class="btn-small btn-secondary">Export CSV</button>
                         <button type="button" id="export-backup-btn" class="btn-small btn-secondary">Backup JSON</button>
                         <button type="button" id="import-backup-btn" class="btn-small btn-secondary">Restore JSON</button>

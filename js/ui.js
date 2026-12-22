@@ -398,3 +398,174 @@ export function initThemeToggle(themeKey, appVersion) {
         );
     }
 }
+
+export function getInitials(name) {
+    const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+    if (parts.length === 0) return 'MF';
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+}
+
+export function showEditVitalsModal(patient) {
+    return new Promise((resolve) => {
+        const prevFocus = document.activeElement;
+        const parseAgeSex = (val) => {
+            const s = String(val || '').trim();
+            if (!s || s === 'Not recorded') return { age: '', sex: '' };
+            const [a, sx] = s.split('/').map((x) => x.trim());
+            if (/^\d+$/.test(a)) return { age: a, sex: sx || '' };
+            return { age: '', sex: ['F', 'M', 'O'].includes(a) ? a : '' };
+        };
+        const stripUnit = (val, regex) => {
+            const s = String(val || '').trim();
+            if (!s || s === 'Pending triage') return '';
+            const m = regex.exec(s);
+            return m ? m[1] : '';
+        };
+
+        const parsedAS = parseAgeSex(patient.age);
+        const ageInput = el('input', { type: 'number', value: parsedAS.age, attrs: { min: '0', max: '120', step: '1', placeholder: 'e.g. 34' } });
+        const sexSelect = el('select', {}, [
+            el('option', { value: '', text: 'Not specified' }),
+            el('option', { value: 'F', text: 'Female' }),
+            el('option', { value: 'M', text: 'Male' }),
+            el('option', { value: 'O', text: 'Other' }),
+        ]);
+        sexSelect.value = parsedAS.sex;
+        const tempInput = el('input', { type: 'number', value: stripUnit(patient.temp, /([\d.]+)/), attrs: { min: '90', max: '110', step: '0.1', placeholder: '98.6' } });
+        const bpInput = el('input', { type: 'text', value: stripUnit(patient.bp, /(\d{2,3}\/\d{2,3})/), attrs: { pattern: '\\d{2,3}/\\d{2,3}', placeholder: '120/80' } });
+        const spo2Input = el('input', { type: 'number', value: stripUnit(patient.spo2, /(\d+)/), attrs: { min: '50', max: '100', step: '1', placeholder: '98' } });
+        const allergiesInput = el('input', { type: 'text', value: patient.allergies || '', attrs: { placeholder: 'e.g. Penicillin (blank if none)' } });
+        const complaintInput = el('input', { type: 'text', value: (patient.complaint && patient.complaint !== 'Not recorded') ? patient.complaint : '', attrs: { placeholder: 'Chief complaint' } });
+
+        const uid = `vitals-${Date.now()}`;
+        const f = (lbl, input, key) => {
+            const id = `${uid}-${key}`;
+            input.id = id;
+            return el('div', { className: 'form-group' }, el('label', { text: lbl, attrs: { for: id } }), input);
+        };
+
+        const cancelBtn = el('button', { type: 'button', className: 'btn-small btn-secondary', text: 'Cancel' });
+        const saveBtn = el('button', { type: 'submit', className: 'btn-small', text: 'Save Vitals' });
+        const form = el(
+            'form',
+            {},
+            el('div', { className: 'form-row' }, f('Age', ageInput, 'age'), f('Sex', sexSelect, 'sex')),
+            el('div', { className: 'form-row form-row-3' }, f('Temp (°F)', tempInput, 'temp'), f('BP (mmHg)', bpInput, 'bp'), f('SpO₂ (%)', spo2Input, 'spo2')),
+            f('Known Allergies', allergiesInput, 'allergies'),
+            f('Chief Complaint', complaintInput, 'complaint'),
+            el('div', { className: 'modal-actions' }, cancelBtn, saveBtn)
+        );
+
+        const backdrop = el(
+            'div',
+            { className: 'modal-backdrop', attrs: { role: 'presentation' } },
+            el(
+                'div',
+                {
+                    className: 'modal-card modal-card-wide',
+                    attrs: { role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': `${uid}-title` },
+                },
+                el('h2', { id: `${uid}-title`, text: `Triage Vitals — ${patient.token}` }),
+                el('p', { text: `Update demographics, allergies, or vitals for ${patient.name}.` }),
+                form
+            )
+        );
+
+        let done = false;
+        const close = (result) => {
+            if (done) return;
+            done = true;
+            document.removeEventListener('keydown', onEsc);
+            backdrop.remove();
+            if (prevFocus && typeof prevFocus.focus === 'function') prevFocus.focus();
+            resolve(result);
+        };
+        const onEsc = (e) => { if (e.key === 'Escape') close(null); };
+
+        cancelBtn.addEventListener('click', () => close(null));
+        backdrop.addEventListener('click', (e) => { if (e.target === backdrop) close(null); });
+        document.addEventListener('keydown', onEsc);
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const ageRaw = ageInput.value.trim();
+            const tempRaw = tempInput.value.trim();
+            const bpRaw = bpInput.value.trim();
+            const spo2Raw = spo2Input.value.trim();
+
+            if (ageRaw !== '' && (!Number.isInteger(Number(ageRaw)) || Number(ageRaw) < 0 || Number(ageRaw) > 120)) {
+                showToast('Age must be a whole number between 0 and 120.', 'error');
+                return;
+            }
+            if (tempRaw !== '' && (!Number.isFinite(Number(tempRaw)) || Number(tempRaw) < 90 || Number(tempRaw) > 110)) {
+                showToast('Temperature must be between 90°F and 110°F.', 'error');
+                return;
+            }
+            if (bpRaw !== '' && !/^\d{2,3}\/\d{2,3}$/.test(bpRaw)) {
+                showToast('Blood pressure must look like 120/80.', 'error');
+                return;
+            }
+            if (spo2Raw !== '' && (!Number.isFinite(Number(spo2Raw)) || Number(spo2Raw) < 50 || Number(spo2Raw) > 100)) {
+                showToast('SpO₂ must be between 50% and 100%.', 'error');
+                return;
+            }
+
+            const ageSexParts = [];
+            if (ageRaw !== '') ageSexParts.push(ageRaw);
+            if (sexSelect.value) ageSexParts.push(sexSelect.value);
+
+            close({
+                age: ageSexParts.length > 0 ? ageSexParts.join(' / ') : 'Not recorded',
+                temp: tempRaw !== '' ? `${Number(tempRaw).toFixed(1)}°F` : 'Pending triage',
+                bp: bpRaw !== '' ? `${bpRaw} mmHg` : 'Pending triage',
+                spo2: spo2Raw !== '' ? `${Math.round(Number(spo2Raw))}%` : 'Pending triage',
+                allergies: allergiesInput.value.trim(),
+                complaint: complaintInput.value.trim(),
+            });
+        });
+
+        document.body.appendChild(backdrop);
+        tempInput.focus();
+    });
+}
+
+export function initDemoRoleSwitcher() {
+    const sidebar = document.getElementById('sidebar');
+    if (!sidebar || document.getElementById('demo-switcher')) return;
+
+    const currentPage = (window.location?.pathname || '').split('/').pop() || '';
+    const portals = [
+        ['reception.html', 'Reception'],
+        ['doctor.html', 'Doctor'],
+        ['pharmacy.html', 'Pharmacy'],
+        ['billing.html', 'Billing'],
+        ['patient.html', 'Patient'],
+    ];
+
+    const links = portals
+        .filter(([href]) => href !== currentPage)
+        .map(([href, label]) => el('a', { className: 'demo-switch-link', text: label, attrs: { href } }));
+
+    sidebar.appendChild(
+        el(
+            'div',
+            { id: 'demo-switcher', className: 'demo-switcher', attrs: { 'aria-label': 'Demo portal quick switcher' } },
+            el('span', { className: 'demo-switcher-label', text: 'Demo Switch' }),
+            el('div', { className: 'demo-switcher-links' }, links)
+        )
+    );
+}
+
+export function initSearchShortcut() {
+    document.addEventListener('keydown', (e) => {
+        if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+        const tag = (e.target?.tagName || '').toUpperCase();
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.target?.isContentEditable) return;
+        const searchEl = document.querySelector?.('.toolbar-input[type="search"]');
+        if (searchEl) {
+            e.preventDefault();
+            searchEl.focus();
+        }
+    });
+}

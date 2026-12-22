@@ -957,3 +957,88 @@ tr:hover td { background-color: var(--surface); }
         scroll-behavior: auto !important;
     }
 }
+
+/* Login Sample Data Button */
+.login-sample-btn {
+    margin-top: 12px;
+    min-height: 38px;
+    padding: 8px 18px;
+    font-size: 13px;
+}
+
+/* Demo Portal Quick Switcher (sidebar) */
+.demo-switcher {
+    margin-top: auto;
+    padding: 16px 14px;
+    border-top: 1px solid var(--line);
+}
+.demo-switcher-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+.demo-switcher-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.demo-switch-link {
+    padding: 5px 10px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--line-strong);
+    background-color: var(--card);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+.demo-switch-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background-color: var(--accent-soft);
+}
+.sidebar.collapsed .demo-switcher { display: none; }
+@media (max-width: 768px) {
+    .demo-switcher { padding: 10px 14px; border-top: 1px solid var(--line); }
+    .demo-switcher-label { display: none; }
+}
+
+/* Revenue Analytics Bar Chart */
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+@media (max-width: 768px) {
+    .analytics-grid { grid-template-columns: 1fr; }
+}
+.analytics-heading { margin-top: 0; border-bottom: none; padding-bottom: 0; }
+.bar-row { margin-bottom: 12px; }
+.bar-row:last-child { margin-bottom: 0; }
+.bar-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 5px;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+}
+.bar-track {
+    height: 10px;
+    border-radius: var(--radius-pill);
+    background-color: var(--bg);
+    border: 1px solid var(--line);
+    overflow: hidden;
+}
+.bar-fill { height: 100%; border-radius: var(--radius-pill); transition: width 0.25s ease; }
+.bar-orange { background-color: var(--accent); }
+.bar-blue { background-color: #2563EB; }
+.bar-green { background-color: var(--led); }
+
+/* Wide modal for editing triage vitals */
+.modal-card-wide { max-width: 520px; }

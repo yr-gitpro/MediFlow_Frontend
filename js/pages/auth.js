@@ -1,6 +1,6 @@
 import { ALLOWED_ROLES, STORAGE_KEYS } from '../constants.js';
-import { createUniqueId, getDB, setDB } from '../store.js';
-import { showToast } from '../ui.js';
+import { createUniqueId, getDB, seedSampleClinicDay, setDB, setSession } from '../store.js';
+import { showConfirm, showToast } from '../ui.js';
 
 export function initAuthPage() {
     const loginForm = document.getElementById('login-form');
@@ -9,6 +9,21 @@ export function initAuthPage() {
     const registerView = document.getElementById('register-view');
 
     if (!loginForm && !registerForm) return;
+
+    document.getElementById('load-sample-btn')?.addEventListener('click', async () => {
+        const existing = getDB(STORAGE_KEYS.receptionQ, []).length;
+        if (existing > 0) {
+            const ok = await showConfirm({
+                title: 'Load Sample Clinic Day?',
+                message: 'Replace current demo queues with 6 sample visits, 2 appointments, symptom reports, and billing records?',
+                confirmLabel: 'Load Sample Data',
+                cancelLabel: 'Cancel',
+            });
+            if (!ok) return;
+        }
+        seedSampleClinicDay();
+        showToast('Sample clinic day loaded! Pick any portal to explore.', 'success');
+    });
 
     document.getElementById('show-register')?.addEventListener('click', (e) => {
         e.preventDefault();
@@ -26,11 +41,21 @@ export function initAuthPage() {
         loginForm.addEventListener('submit', (e) => {
             e.preventDefault();
             const role = document.getElementById('role').value;
+            const email = document.getElementById('email').value.trim().toLowerCase();
             if (!ALLOWED_ROLES.has(role)) {
                 showToast('Please select a valid dashboard portal.', 'error');
                 return;
             }
-            // Prototype navigation only: real authentication requires a backend service.
+            const patients = getDB(STORAGE_KEYS.registeredPatients, []);
+            const matched = patients.find((p) => p.email === email);
+            setSession({
+                role,
+                email,
+                name: matched?.name || '',
+                phone: matched?.phone || '',
+                signedInAt: new Date().toISOString(),
+            });
+            // Prototype navigation only: real authentication requires backend server.
             window.location.href = `${role}.html`;
         });
     }

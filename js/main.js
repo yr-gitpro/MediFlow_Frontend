@@ -1,6 +1,6 @@
 import { APP_VERSION, MEDIFLOW_KEY_SET, STORAGE_KEYS } from './constants.js';
-import { initDatabase } from './store.js';
-import { createDirtyTracker, initThemeToggle } from './ui.js';
+import { clearSession, initDatabase } from './store.js';
+import { createDirtyTracker, initDemoRoleSwitcher, initSearchShortcut, initThemeToggle } from './ui.js';
 import { initAuthPage } from './pages/auth.js';
 import { initReceptionPage } from './pages/reception.js';
 import { initDoctorPage } from './pages/doctor.js';
@@ -11,6 +11,13 @@ import { initPatientPage } from './pages/patient.js';
 export function bootstrapApp() {
     initDatabase();
     initThemeToggle(STORAGE_KEYS.theme, APP_VERSION);
+    initDemoRoleSwitcher();
+    initSearchShortcut();
+
+    // Clear demo session when signing out
+    document.querySelectorAll?.('.sidebar-nav a[href="index.html"]').forEach((link) => {
+        link.addEventListener('click', () => clearSession());
+    });
 
     // Global sidebar collapse toggle
     const sidebarToggle = document.getElementById('toggle-sidebar');

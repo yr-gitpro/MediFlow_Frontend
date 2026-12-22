@@ -30,7 +30,7 @@
         <main class="main-content">
             <header class="top-header">
                 <h1>My Health Dashboard</h1>
-                <div class="user-profile"><div class="avatar" aria-hidden="true">RJ</div><span id="patient-profile-name">Robert Johnson</span></div>
+                <div class="user-profile"><div class="avatar" id="patient-profile-avatar" aria-hidden="true">RJ</div><span id="patient-profile-name">Robert Johnson</span></div>
             </header>
 
             <div class="dashboard-grid">
@@ -81,7 +81,10 @@
                 <div class="card full-span-card">
                     <div class="card-header-flex">
                         <h3>Visit &amp; Prescription History</h3>
-                        <span id="patient-visit-count" class="badge paid">0 Visits</span>
+                        <div class="toolbar-row">
+                            <button type="button" id="patient-scope-toggle" class="btn-small btn-secondary compact-btn" style="display: none;">Show All Demo Records</button>
+                            <span id="patient-visit-count" class="badge paid">0 Visits</span>
+                        </div>
                     </div>
                     <div id="patient-visits" class="report-list">
                         <!-- Populated by JS -->
