@@ -36,7 +36,7 @@
 How a patient moves through every department inside MediFlow:
 
 <p align="center">
-  <img src="assets/diagram-workflow.svg?v=2" alt="MediFlow End-to-End Clinic Workflow Diagram" width="100%">
+  <img src="assets/diagram-workflow.jpg" alt="MediFlow End-to-End Clinic Workflow Diagram" width="100%">
 </p>
 
 ---
@@ -46,7 +46,7 @@ How a patient moves through every department inside MediFlow:
 Every visit token (`A-41`, `A-42`, ...) tracks cleanly through validated statuses—and only reaches **`Completed`** once no doctor, pharmacy, or unpaid billing items remain:
 
 <p align="center">
-  <img src="assets/diagram-lifecycle.svg?v=2" alt="MediFlow Patient Visit Lifecycle State Diagram" width="100%">
+  <img src="assets/diagram-lifecycle.jpg" alt="MediFlow Patient Visit Lifecycle State Diagram" width="100%">
 </p>
 
 ---
@@ -56,7 +56,7 @@ Every visit token (`A-41`, `A-42`, ...) tracks cleanly through validated statuse
 A typical visit across open tabs or portals:
 
 <p align="center">
-  <img src="assets/diagram-sequence.svg?v=2" alt="MediFlow Cross-Role Visit Sequence Diagram" width="100%">
+  <img src="assets/diagram-sequence.jpg" alt="MediFlow Cross-Role Visit Sequence Diagram" width="100%">
 </p>
 
 ---
@@ -66,7 +66,7 @@ A typical visit across open tabs or portals:
 All persistence flows through a single adapter module ([`js/store.js`](js/store.js)), making it straightforward to swap browser `localStorage` for a real REST API or database later:
 
 <p align="center">
-  <img src="assets/diagram-architecture.svg?v=2" alt="MediFlow Modular ES Architecture Diagram" width="100%">
+  <img src="assets/diagram-architecture.jpg" alt="MediFlow Modular ES Architecture Diagram" width="100%">
 </p>
 
 ---
@@ -127,10 +127,10 @@ Built-in safeguards enforced by `scripts/verify.mjs` and `tests/`:
 ```text
 ├── assets/
 │   ├── readme-banner.jpg          # Custom Nano Banana editorial hero banner
-│   ├── diagram-workflow.svg       # Color-coded end-to-end clinic workflow
-│   ├── diagram-lifecycle.svg      # Visit status lifecycle diagram
-│   ├── diagram-sequence.svg       # Cross-role step-by-step sequence
-│   └── diagram-architecture.svg   # Modular ES architecture layers
+│   ├── diagram-workflow.jpg       # End-to-end clinic workflow infographic
+│   ├── diagram-lifecycle.jpg      # Patient visit lifecycle infographic
+│   ├── diagram-sequence.jpg       # Cross-role handoff sequence infographic
+│   └── diagram-architecture.jpg   # Modular ES architecture infographic
 ├── index.html                     # Landscape sign-in & patient registration view
 ├── reception.html                 # Intake, vitals, waiting queue & appointments
 ├── doctor.html                    # Queue, allergy alert, Rx builder, reports & history

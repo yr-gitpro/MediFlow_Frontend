@@ -4,7 +4,18 @@ All notable changes to **MediFlow Frontend** are documented in this file with ti
 
 ---
 
-## [Unreleased] — PR #16: Custom Editorial Hero Banner
+## [Unreleased] — PR #17: Nano Banana Illustrated README Diagrams
+
+**Date:** `2026-12-22` (IST, `UTC+05:30`)  
+**Branch:** `docs/nano-banana-diagrams` (branched from `main` at `7c4da7b`)
+
+| Timestamp (IST) | Area / Category | Files Changed | What Changed | Why It Was Needed |
+| :--- | :--- | :--- | :--- | :--- |
+| `2026-12-22 12:19` | Visual Diagrams | `assets/diagram-workflow.jpg`, `assets/diagram-lifecycle.jpg`, `assets/diagram-sequence.jpg`, `assets/diagram-architecture.jpg` *(new)*; `assets/diagram-*.svg` *(removed)*; `README.md` | Replaced all 4 SVG diagrams with custom Nano Banana 16:9 illustrated infographics matching `assets/readme-banner.jpg` (verified 100% spelling, arrow routing, and visual cohesion). Prior SVGs remain preserved in Git history at `918cc6b` if ever needed. | User requested trying Nano Banana illustrations for the diagrams to match the hero banner and maximize visual readability. |
+
+---
+
+## [Merged] — PR #16: Custom Editorial Hero Banner
 
 **Date:** `2026-12-22` (IST, `UTC+05:30`)  
 **Branch:** `docs/nano-banana-hero-banner` (branched from `main` at `918cc6b`)
