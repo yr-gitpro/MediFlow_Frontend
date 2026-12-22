@@ -27,10 +27,11 @@
   <circle cx="166" cy="98" r="4" fill="#18A957"/>
   <text x="178" y="102" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="600" fill="#5C5A54" letter-spacing="0.4">LIVE DEMO  ·  v2.0</text>
 
-  <!-- Title & subtitle -->
-  <text x="64" y="182" font-family="Georgia, 'Times New Roman', serif" font-size="54" fill="#141413" letter-spacing="-1">MediFlow</text>
-  <line x1="64" y1="194" x2="278" y2="194" stroke="#FF4D1C" stroke-width="3" stroke-linecap="round"/>
-  <text x="64" y="226" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="17" fill="#5C5A54">Connected clinic workflow prototype — Reception, Doctor, Pharmacy, Billing &amp; Patient Portal.</text>
+  <!-- Title & subtitle (wrapped safely clear of the right card at x=720) -->
+  <text x="64" y="178" font-family="Georgia, 'Times New Roman', serif" font-size="54" fill="#141413" letter-spacing="-1">MediFlow</text>
+  <line x1="64" y1="190" x2="278" y2="190" stroke="#FF4D1C" stroke-width="3" stroke-linecap="round"/>
+  <text x="64" y="218" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" fill="#5C5A54">Connected clinic workflow prototype across Reception,</text>
+  <text x="64" y="240" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" fill="#5C5A54">Doctor, Pharmacy, Billing &amp; the Patient Portal.</text>
 
   <!-- Right-side mini workflow diagram cards -->
   <g transform="translate(720, 62)">
@@ -62,7 +63,7 @@
     <!-- Patient portal bar -->
     <path d="M269 88v16 M166 104h103" fill="none" stroke="rgba(20,20,19,0.28)" stroke-width="1.5" stroke-dasharray="3 3"/>
     <rect x="20" y="106" width="376" height="36" rx="18" fill="#141413"/>
-    <circle cx="42" cy="124" r="4" fill="#18A957"/>
-    <text x="56" y="128" font-family="Inter, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#F4F1EA">Patient Portal  —  Reminders, History, Receipts &amp; Symptom Reports</text>
+    <circle cx="44" cy="124" r="4" fill="#18A957"/>
+    <text x="216" y="128" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#F4F1EA">Patient Portal · Reminders, History &amp; Receipts</text>
   </g>
 </svg>
