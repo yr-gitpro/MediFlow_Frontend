@@ -4,7 +4,20 @@ All notable changes to **MediFlow Frontend** are documented in this file with ti
 
 ---
 
-## [Unreleased] — PR #2: Vitals Intake, Structured Prescriptions, Itemized Billing & Printable Receipts
+## [Unreleased] — PR #3: Modular ES Architecture & Storage Adapter
+
+**Date:** `2026-12-22` (IST, `UTC+05:30`)  
+**Branch:** `refactor/modular-es-modules` (branched from `main` at `babc2bd`)
+
+| Timestamp (IST) | Area / Category | Files Changed | What Changed | Why It Was Needed |
+| :--- | :--- | :--- | :--- | :--- |
+| `2026-12-22 10:56` | Architecture | `js/constants.js`, `js/store.js`, `js/ui.js`, `js/main.js`, `js/pages/*.js` *(new)*; `app.js` *(removed)* | Split monolithic `app.js` (~1,750 lines) into focused ES modules (`constants`, `store` adapter with backup export/import + CSV escaping helpers, shared `ui` helpers, `main` bootstrapper, and 6 per-portal page controllers). | Improves maintainability, enables clean unit testing in Node.js, isolates the `localStorage` adapter boundary for future backend swaps, and prepares the schema (`appointments`, `pharmacyInventory`, `schemaVersion`) for upcoming features. |
+| `2026-12-22 10:57` | HTML Integration | `index.html`, `reception.html`, `doctor.html`, `pharmacy.html`, `billing.html`, `patient.html` | Switched from `<script src="app.js">` to `<script type="module" src="js/main.js">` and added `<noscript>` fallback messages. | Loads modular ES entry point natively with zero build tooling required. |
+| `2026-12-22 10:57` | Verification Tooling | `package.json`, `scripts/verify.mjs` *(new)* | Added zero-dependency `package.json` (`"type": "module"`) and `scripts/verify.mjs` checking syntax of all JS/MJS files, forbidden unsafe APIs (`innerHTML`, `eval`, `document.write`, `alert`, `confirm`, `localStorage.clear`, `pushState`), HTML `<label for>` bindings, inline handlers, and `@media print` rules. | Gives fast, repeatable quality gates locally and in CI with zero `node_modules` installs. |
+
+---
+
+## [Merged] — PR #2: Vitals Intake, Structured Prescriptions, Itemized Billing & Printable Receipts
 
 **Date:** `2026-12-22` (IST, `UTC+05:30`)  
 **Branch:** `feat/vitals-prescriptions-receipts` (stacked on `fix/security-and-core-bugs` at `647ff7f`)
@@ -22,7 +35,7 @@ All notable changes to **MediFlow Frontend** are documented in this file with ti
 
 ---
 
-## [Unreleased] — PR #1: Security, Core Bug Fixes, Accessibility & Documentation
+## [Merged] — PR #1: Security, Core Bug Fixes, Accessibility & Documentation
 
 **Date:** `2026-12-22` (IST, `UTC+05:30`)  
 **Branch:** `fix/security-and-core-bugs` (branched from `main` at `7822beb`)  

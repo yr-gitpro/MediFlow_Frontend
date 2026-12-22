@@ -1,0 +1,14 @@
+{
+  "name": "mediflow-frontend",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Zero-build healthcare clinic workflow prototype (Reception, Doctor, Pharmacy, Billing, Patient Portal)",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "check": "node scripts/verify.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
