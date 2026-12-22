@@ -126,11 +126,12 @@ Built-in safeguards enforced by `scripts/verify.mjs` and `tests/`:
 
 ```text
 ├── assets/
-│   ├── readme-banner.jpg          # Custom Nano Banana editorial hero banner
-│   ├── diagram-workflow.jpg       # End-to-end clinic workflow infographic
-│   ├── diagram-lifecycle.jpg      # Patient visit lifecycle infographic
-│   ├── diagram-sequence.jpg       # Cross-role handoff sequence infographic
-│   └── diagram-architecture.jpg   # Modular ES architecture infographic
+│   ├── readme-banner.jpg          # README hero banner
+│   ├── login-illustration.jpg     # Desktop login panel illustration
+│   ├── diagram-workflow.jpg       # End-to-end clinic workflow diagram
+│   ├── diagram-lifecycle.jpg      # Patient visit lifecycle diagram
+│   ├── diagram-sequence.jpg       # Cross-role handoff sequence diagram
+│   └── diagram-architecture.jpg   # Modular ES architecture diagram
 ├── index.html                     # Landscape sign-in & patient registration view
 ├── reception.html                 # Intake, vitals, waiting queue & appointments
 ├── doctor.html                    # Queue, allergy alert, Rx builder, reports & history
@@ -149,7 +150,6 @@ Built-in safeguards enforced by `scripts/verify.mjs` and `tests/`:
 ├── scripts/verify.mjs             # Zero-dependency static, security & a11y verifier
 ├── tests/                         # node:test suites (store.test.mjs, workflow.test.mjs)
 ├── .github/workflows/ci.yml       # GitHub Actions CI
-├── CHANGELOG.md                   # Full timestamped PR history & rationale
 └── LICENSE                        # MIT License
 ```
 
@@ -168,5 +168,5 @@ To graduate this frontend into a production clinical system, implement a separat
 ---
 
 <p align="center">
-  Full timestamped history of every pull request &amp; design decision lives in <a href="CHANGELOG.md"><code>CHANGELOG.md</code></a> · Licensed under <a href="LICENSE">MIT</a>.
+  Licensed under the <a href="LICENSE">MIT License</a>.
 </p>
