@@ -11,6 +11,7 @@ import {
     showToast,
     statusBadgeClass,
 } from '../ui.js';
+import { getLiveClient, getLiveProfile, isCloudSessionActive, mapReportRow } from '../supabase-sync.js';
 
 export function initPatientPage({ registerDirty, registerRefresher }) {
     const patientRemindersEl = document.getElementById('patient-reminders');
@@ -39,7 +40,7 @@ export function initPatientPage({ registerDirty, registerRefresher }) {
 
     const updateScopeToggleLabel = () => {
         if (!scopeToggleBtn) return;
-        if (!activePatientName && !activePatientPhone) {
+        if (!activePatientName && !activePatientPhone || isCloudSessionActive()) {
             scopeToggleBtn.style.display = 'none';
             return;
         }
@@ -79,11 +80,19 @@ export function initPatientPage({ registerDirty, registerRefresher }) {
                     text: m.taken ? 'Undo' : 'Taken',
                     attrs: { 'aria-pressed': String(Boolean(m.taken)) },
                     on: {
-                        click: () => {
+                        click: async () => {
                             const latest = getDB(STORAGE_KEYS.medReminders, []);
                             const idx = latest.findIndex((item) => item.id === m.id);
                             if (idx === -1) return;
                             const nextTaken = !latest[idx].taken;
+                            if (isCloudSessionActive()) {
+                                try {
+                                    await getLiveClient().toggleReminder(m.id, nextTaken);
+                                } catch (err) {
+                                    showToast(err?.message || 'Unable to update reminder in Supabase.', 'error');
+                                    return;
+                                }
+                            }
                             latest[idx] = { ...latest[idx], taken: nextTaken };
                             if (setDB(STORAGE_KEYS.medReminders, latest, saveOpts)) {
                                 renderPatientReminders();
@@ -98,7 +107,15 @@ export function initPatientPage({ registerDirty, registerRefresher }) {
                     text: 'Remove',
                     attrs: { 'aria-label': `Remove reminder ${m.name}` },
                     on: {
-                        click: () => {
+                        click: async () => {
+                            if (isCloudSessionActive()) {
+                                try {
+                                    await getLiveClient().deleteReminder(m.id);
+                                } catch (err) {
+                                    showToast(err?.message || 'Unable to remove reminder in Supabase.', 'error');
+                                    return;
+                                }
+                            }
                             const latest = getDB(STORAGE_KEYS.medReminders, []).filter((item) => item.id !== m.id);
                             if (setDB(STORAGE_KEYS.medReminders, latest, saveOpts)) {
                                 renderPatientReminders();
@@ -294,7 +311,7 @@ export function initPatientPage({ registerDirty, registerRefresher }) {
         refreshPatient();
     });
 
-    discomfortForm?.addEventListener('submit', (e) => {
+    discomfortForm?.addEventListener('submit', async (e) => {
         e.preventDefault();
         const painLevel = document.getElementById('pain-level').value;
         const symptoms = document.getElementById('symptom-desc').value.trim();
@@ -304,16 +321,33 @@ export function initPatientPage({ registerDirty, registerRefresher }) {
             return;
         }
 
-        const reports = getDB(STORAGE_KEYS.patientReports, []).filter((r) => matchesActivePatient(r.patientName, r.phone));
-        reports.push({
-            id: createUniqueId('rpt'),
-            patientName: (profileNameEl?.textContent || 'Robert Johnson').trim(),
-            phone: activePatientPhone,
-            painLevel,
-            symptoms,
-            reviewed: false,
-            createdAt: new Date().toISOString(),
-        });
+        const reports = getDB(STORAGE_KEYS.patientReports, []);
+        if (isCloudSessionActive()) {
+            try {
+                const profile = getLiveProfile() || session;
+                const row = await getLiveClient().createReport({
+                    patientUserId: profile?.id || profile?.userId,
+                    patientName: profile?.name || (profileNameEl?.textContent || 'Patient').trim(),
+                    patientPhone: profile?.phone || activePatientPhone,
+                    painLevel,
+                    symptoms,
+                });
+                reports.push(mapReportRow(row));
+            } catch (err) {
+                showToast(err?.message || 'Unable to submit report to Supabase.', 'error');
+                return;
+            }
+        } else {
+            reports.push({
+                id: createUniqueId('rpt'),
+                patientName: (profileNameEl?.textContent || 'Robert Johnson').trim(),
+                phone: activePatientPhone,
+                painLevel,
+                symptoms,
+                reviewed: false,
+                createdAt: new Date().toISOString(),
+            });
+        }
 
         if (!setDB(STORAGE_KEYS.patientReports, reports, saveOpts)) return;
 

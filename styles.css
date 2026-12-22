@@ -1042,3 +1042,63 @@ tr:hover td { background-color: var(--surface); }
 
 /* Wide modal for editing triage vitals */
 .modal-card-wide { max-width: 520px; }
+
+/* Dual-Mode Auth Toggle & Live Cloud Indicator */
+#login-controls-slot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+}
+.auth-mode-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-soft, var(--surface-alt, #EAE5DA));
+}
+.mode-pill {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+    white-space: nowrap;
+}
+.mode-pill.active {
+    background: var(--ink, #141413);
+    color: var(--paper, #F9F7F2);
+}
+[data-theme="dark"] .auth-mode-toggle {
+    background: #1B1D22;
+    border-color: #2E3138;
+}
+[data-theme="dark"] .mode-pill.active {
+    background: #FF5A2B;
+    color: #FFFFFF;
+}
+.cloud-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    border: 1px solid rgba(24, 169, 87, 0.35);
+    background: rgba(24, 169, 87, 0.1);
+    color: #138445;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+[data-theme="dark"] .cloud-status-pill {
+    color: #4AD988;
+    border-color: rgba(74, 217, 136, 0.35);
+    background: rgba(74, 217, 136, 0.12);
+}

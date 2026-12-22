@@ -19,6 +19,7 @@ import {
     showConfirm,
     showToast,
 } from '../ui.js';
+import { getLiveClient, isCloudSessionActive, mapInventoryRow } from '../supabase-sync.js';
 
 export function initPharmacyPage({ registerDirty, registerRefresher }) {
     const pharmacyQueueEl = document.getElementById('pharmacy-queue');
@@ -209,11 +210,20 @@ export function initPharmacyPage({ registerDirty, registerRefresher }) {
                 const statusText = stock <= 0 ? 'Out of Stock' : (stock <= threshold ? 'Low Stock' : 'In Stock');
                 const badgeClass = stock <= 0 ? 'severe' : (stock <= threshold ? 'waiting' : 'consulting');
 
-                const restockBy = (delta) => {
+                const restockBy = async (delta) => {
                     const latest = getDB(STORAGE_KEYS.inventory, createDefaultInventory());
                     const idx = latest.findIndex((x) => (item.id && x.id === item.id) || x.name.toLowerCase() === item.name.toLowerCase());
                     if (idx === -1) return;
-                    latest[idx] = { ...latest[idx], stock: Math.max(0, Number(latest[idx].stock || 0) + delta) };
+                    const nextStock = Math.max(0, Number(latest[idx].stock || 0) + delta);
+                    if (isCloudSessionActive()) {
+                        try {
+                            await getLiveClient().updateInventoryItem(item.id, { stock: nextStock });
+                        } catch (err) {
+                            showToast(err?.message || 'Unable to restock item in Supabase.', 'error');
+                            return;
+                        }
+                    }
+                    latest[idx] = { ...latest[idx], stock: nextStock };
                     if (setDB(STORAGE_KEYS.inventory, latest, saveOpts)) {
                         showToast(`Restocked ${item.name} (+${delta}).`, 'success');
                         renderInventory();
@@ -255,7 +265,7 @@ export function initPharmacyPage({ registerDirty, registerRefresher }) {
     registerRefresher(refreshPharmacy);
     phSearchInput?.addEventListener('input', renderPharmacyQueue);
 
-    invForm?.addEventListener('submit', (e) => {
+    invForm?.addEventListener('submit', async (e) => {
         e.preventDefault();
         const name = document.getElementById('inv-name').value.trim();
         const dose = document.getElementById('inv-dose').value.trim();
@@ -278,14 +288,31 @@ export function initPharmacyPage({ registerDirty, registerRefresher }) {
             return;
         }
 
-        inventory.push({
-            id: createUniqueId('med'),
-            name,
-            dose: dose || 'Standard',
-            unitPrice,
-            stock,
-            lowStockThreshold,
-        });
+        if (isCloudSessionActive()) {
+            try {
+                const row = await getLiveClient().addInventoryItem({
+                    id: createUniqueId('med'),
+                    name,
+                    dose: dose || 'Standard',
+                    unit_price: unitPrice,
+                    stock,
+                    low_stock_threshold: lowStockThreshold,
+                });
+                inventory.push(mapInventoryRow(row));
+            } catch (err) {
+                showToast(err?.message || 'Unable to add medicine to Supabase.', 'error');
+                return;
+            }
+        } else {
+            inventory.push({
+                id: createUniqueId('med'),
+                name,
+                dose: dose || 'Standard',
+                unitPrice,
+                stock,
+                lowStockThreshold,
+            });
+        }
         if (!setDB(STORAGE_KEYS.inventory, inventory, saveOpts)) return;
 
         invForm.reset();
@@ -373,19 +400,39 @@ export function initPharmacyPage({ registerDirty, registerRefresher }) {
         const inventory = getDB(STORAGE_KEYS.inventory, createDefaultInventory());
         const nowIso = new Date().toISOString();
 
-        // Auto-decrement matching inventory items (clamping at 0 and warning on shortage)
+        // Auto-decrement matching inventory items (atomic RPC in Supabase mode)
         const lowWarnings = [];
-        chosenMeds.forEach((m) => {
-            const idx = inventory.findIndex((item) => item.name.toLowerCase() === String(m.name || '').toLowerCase());
-            if (idx > -1) {
-                const qty = Number(m.qty || 1);
-                const prevStock = Number(inventory[idx].stock || 0);
-                const nextStock = Math.max(0, prevStock - qty);
-                inventory[idx] = { ...inventory[idx], stock: nextStock };
-                if (prevStock < qty) lowWarnings.push(`${m.name} (shortage, clamped to 0)`);
-                else if (nextStock <= Number(inventory[idx].lowStockThreshold || 0)) lowWarnings.push(`${m.name} (${nextStock} left)`);
+        if (isCloudSessionActive()) {
+            try {
+                const sb = getLiveClient();
+                for (const m of chosenMeds) {
+                    const idx = inventory.findIndex((item) => item.name.toLowerCase() === String(m.name || '').toLowerCase());
+                    if (idx > -1) {
+                        const qty = Math.max(1, Number(m.qty || 1));
+                        const updatedRow = await sb.dispenseInventory(inventory[idx].id, qty);
+                        inventory[idx] = mapInventoryRow(updatedRow);
+                        if (inventory[idx].stock <= Number(inventory[idx].lowStockThreshold || 0)) {
+                            lowWarnings.push(`${m.name} (${inventory[idx].stock} left)`);
+                        }
+                    }
+                }
+            } catch (err) {
+                showToast(err?.message || 'Dispensing stopped: check stock in Supabase.', 'error');
+                return;
             }
-        });
+        } else {
+            chosenMeds.forEach((m) => {
+                const idx = inventory.findIndex((item) => item.name.toLowerCase() === String(m.name || '').toLowerCase());
+                if (idx > -1) {
+                    const qty = Number(m.qty || 1);
+                    const prevStock = Number(inventory[idx].stock || 0);
+                    const nextStock = Math.max(0, prevStock - qty);
+                    inventory[idx] = { ...inventory[idx], stock: nextStock };
+                    if (prevStock < qty) lowWarnings.push(`${m.name} (shortage, clamped to 0)`);
+                    else if (nextStock <= Number(inventory[idx].lowStockThreshold || 0)) lowWarnings.push(`${m.name} (${nextStock} left)`);
+                }
+            });
+        }
 
         const hasPricing = chosenMeds.some(isPricedMed);
         const lineItems = hasPricing
@@ -401,6 +448,42 @@ export function initPharmacyPage({ registerDirty, registerRefresher }) {
             })
             : [{ label: 'Pharmacy Medications (Legacy Standard Fee)', qty: 1, unitPrice: PHARMACY_DEFAULT_FEE, lineTotal: PHARMACY_DEFAULT_FEE }];
         const pharmacyTotal = roundMoney(lineItems.reduce((sum, item) => sum + item.lineTotal, 0));
+
+        if (isCloudSessionActive()) {
+            try {
+                const sb = getLiveClient();
+                await sb.createInvoice({
+                    visit_id: visitId,
+                    token: order.token,
+                    patient_user_id: order.patientUserId || null,
+                    patient_name: order.name,
+                    patient_phone: order.phone || null,
+                    description: `Pharmacy Medications (${chosenMeds.length} item${chosenMeds.length === 1 ? '' : 's'})`,
+                    line_items: lineItems,
+                    amount: pharmacyTotal,
+                    status: 'Pending',
+                });
+                await sb.createReminders(
+                    chosenMeds.map((m) => ({
+                        visit_id: visitId,
+                        patient_user_id: order.patientUserId || null,
+                        patient_name: order.name || 'Prescription',
+                        patient_phone: order.phone || null,
+                        name: `${m.name || 'Medication'} (${order.token})`,
+                        schedule: isPricedMed(m) ? formatMedSchedule(m) : (m.dose || 'As directed'),
+                        taken: false,
+                    }))
+                );
+                await sb.updateVisit(visitId, {
+                    status: 'Dispensed',
+                    dispensed_meds: chosenMeds,
+                    dispensed_at: nowIso,
+                });
+            } catch (err) {
+                showToast(err?.message || 'Unable to save dispensed order to Supabase.', 'error');
+                return;
+            }
+        }
 
         billQ.push({
             id: createUniqueId(`${order.token}-rx`),

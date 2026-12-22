@@ -30,17 +30,20 @@ describe('supabase schema & client adapter', () => {
             );
         }
 
-        // Security guarantees
+        // Security guarantees (hardened private schema + cached initPlan RLS + SECURITY INVOKER RPCs)
+        assert(sql.includes('create schema if not exists private;'));
         assert(sql.includes("values (new.id, v_name, lower(new.email), v_phone, 'patient')"));
         assert(sql.includes('prevent_role_escalation'));
         assert(sql.includes('function public.next_visit_token'));
         assert(sql.includes('function public.dispense_inventory'));
         assert(sql.includes('function public.create_consultation_invoice'));
+        assert(sql.includes('security invoker'));
+        assert(sql.includes('(select auth.uid())'));
         assert(sql.includes('revoke all on function public.next_visit_token(date) from public, anon;'));
         assert(sql.includes('revoke all on function public.dispense_inventory(text, integer) from public, anon;'));
         assert(sql.includes('revoke all on function public.create_consultation_invoice(uuid) from public, anon;'));
         assert(sql.includes('create trigger trg_audit_visits'));
-        assert.equal(/insert into public\.audit_log/i.test(sql.split('-- 4. Row-Level Security')[1]), false);
+        assert.equal(/insert into public\.audit_log/i.test(sql.split('-- 5. Row-Level Security')[1]), false);
     });
 
     it('seeds all catalog medication IDs matching js/constants.js', () => {
@@ -50,7 +53,7 @@ describe('supabase schema & client adapter', () => {
         }
     });
 
-    it('rejects privileged service_role JWT keys in browser client', () => {
+    it('rejects privileged service_role and sb_secret_ keys in browser client', () => {
         const header = Buffer.from(JSON.stringify({ alg: 'HS256', typ: 'JWT' })).toString('base64url');
         const payload = Buffer.from(JSON.stringify({ role: 'service_role' })).toString('base64url');
         const fakeServiceKey = `${header}.${payload}.signature`;
@@ -62,6 +65,15 @@ describe('supabase schema & client adapter', () => {
                 sessionStore: makeMemorySession(),
             }),
             /service_role/
+        );
+        assert.throws(
+            () => createSupabaseClient({
+                url: 'https://demo.supabase.co',
+                anonKey: 'sb_secret_not_allowed_in_browser',
+                fetchImpl: async () => new Response('{}'),
+                sessionStore: makeMemorySession(),
+            }),
+            /sb_secret_/
         );
     });
 
@@ -117,6 +129,8 @@ describe('supabase schema & client adapter', () => {
         });
 
         await sb.signInWithPassword({ email: 'doc@clinic.test', password: 'SecretPassword!' });
+        assert.equal(calls[0].headers.Authorization, undefined, 'sb_publishable key must not be sent as Bearer token');
+        assert.equal(calls[0].headers.apikey, 'sb_publishable_demo_anon');
         assert.equal(sb.getSession().access_token, 'tok-abc');
 
         const visit = await sb.createVisit({ patient_name: 'Ananya Rao', patient_phone: '9876543210' });

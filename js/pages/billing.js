@@ -21,6 +21,7 @@ import {
     showToast,
     triggerFileDownload,
 } from '../ui.js';
+import { getLiveClient, isCloudSessionActive } from '../supabase-sync.js';
 
 export function initBillingPage({ registerRefresher }) {
     const billingBody = document.getElementById('billing-body');
@@ -31,6 +32,13 @@ export function initBillingPage({ registerRefresher }) {
     const paymentMethodSelect = document.getElementById('payment-method');
     const importInput = document.getElementById('import-backup-input');
     const saveOpts = { onError: (m) => showToast(m, 'error') };
+
+    if (isCloudSessionActive()) {
+        ['load-sample-btn', 'import-backup-btn', 'reset-db-btn'].forEach((id) => {
+            const btn = document.getElementById(id);
+            if (btn) btn.style.display = 'none';
+        });
+    }
 
     const renderBilling = () => {
         const billQ = getDB(STORAGE_KEYS.billingQ, []);
@@ -174,7 +182,7 @@ export function initBillingPage({ registerRefresher }) {
                             className: 'btn-small compact-btn',
                             text: 'Process Payment',
                             on: {
-                                click: () => {
+                                click: async () => {
                                     const latestBillQ = getDB(STORAGE_KEYS.billingQ, []);
                                     const targetIdx = latestBillQ.findIndex((item, idx) => getInvoiceKey(item, idx) === invoiceKey);
                                     if (targetIdx === -1 || latestBillQ[targetIdx].status !== 'Pending') {
@@ -185,11 +193,20 @@ export function initBillingPage({ registerRefresher }) {
 
                                     const method = paymentMethodSelect?.value || 'Cash';
                                     const inv = latestBillQ[targetIdx];
+                                    const paidAt = new Date().toISOString();
+                                    if (isCloudSessionActive()) {
+                                        try {
+                                            await getLiveClient().payInvoice(inv.id, method);
+                                        } catch (err) {
+                                            showToast(err?.message || 'Unable to process payment in Supabase.', 'error');
+                                            return;
+                                        }
+                                    }
                                     latestBillQ[targetIdx] = {
                                         ...inv,
                                         status: 'Paid',
                                         paymentMethod: method,
-                                        paidAt: new Date().toISOString(),
+                                        paidAt,
                                     };
                                     if (!setDB(STORAGE_KEYS.billingQ, latestBillQ, saveOpts)) return;
 
@@ -201,8 +218,15 @@ export function initBillingPage({ registerRefresher }) {
                                     const remainingBills = latestBillQ.some((item) => matchesVisit(item) && item.status === 'Pending');
 
                                     if (!remainingDocs && !remainingMeds && !remainingBills) {
+                                        if (isCloudSessionActive() && visitId) {
+                                            try {
+                                                await getLiveClient().updateVisit(visitId, { status: 'Completed', completed_at: paidAt });
+                                            } catch {
+                                                // invoice is already settled; status sync will retry on refresh
+                                            }
+                                        }
                                         const recQ = getDB(STORAGE_KEYS.receptionQ, []);
-                                        if (updateReceptionStatus(recQ, visitId, token, 'Completed', { completedAt: new Date().toISOString() })) {
+                                        if (updateReceptionStatus(recQ, visitId, token, 'Completed', { completedAt: paidAt })) {
                                             setDB(STORAGE_KEYS.receptionQ, recQ, saveOpts);
                                         }
                                     }

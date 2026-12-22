@@ -167,6 +167,7 @@ Built-in safeguards enforced by `scripts/verify.mjs` and `tests/`:
 │   ├── store.js                   # localStorage adapter, backup & CSV helpers
 │   ├── api-client.js              # Optional zero-dependency REST API adapter
 │   ├── supabase-client.js         # Optional zero-dependency Supabase Auth + PostgREST/RPC adapter
+│   ├── supabase-sync.js           # Dual-mode cloud session sync & row-mapping helpers
 │   ├── ui.js                      # Safe DOM builder, toasts, modal, print & theme toggle
 │   ├── main.js                    # App bootstrapper & cross-tab storage sync
 │   └── pages/                     # auth.js, reception.js, doctor.js, pharmacy.js, billing.js, patient.js

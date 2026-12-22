@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MediFlow | Healthcare Management</title>
     <meta name="description" content="MediFlow Healthcare Management frontend prototype for Reception, Doctor, Pharmacy, Billing, and Patient Portal workflows.">
+    <meta name="mediflow-supabase-url" content="https://mtnuyclumwibomfbdils.supabase.co">
+    <meta name="mediflow-supabase-anon-key" content="sb_publishable_zmlYJoeKkzNsxvgP-IDFWA_DWI0svSC">
     <meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#111214" media="(prefers-color-scheme: dark)">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -37,14 +39,19 @@
                 <img src="assets/login-illustration.jpg" alt="Minimalist clinic workstation tablet, prescription slip, medicine vial, and receipt illustration" class="login-illustration" width="1358" height="694" loading="eager">
             </figure>
 
-            <div class="prototype-banner" role="note">
-                Frontend prototype: data stays in your browser's local storage. Do not enter real patient information.
+            <div class="prototype-banner" id="prototype-banner" role="note">
+                Demo mode uses browser local storage. Switch to <strong>Live Cloud</strong> for Supabase Auth &amp; PostgreSQL.
             </div>
         </section>
 
         <!-- Right Sign-In / Registration Panel -->
         <section class="login-form-panel">
-            <div class="login-theme-row" id="login-controls-slot"></div>
+            <div class="login-theme-row" id="login-controls-slot">
+                <div class="auth-mode-toggle" id="auth-mode-toggle" role="group" aria-label="Authentication mode">
+                    <button type="button" id="mode-demo-btn" class="mode-pill active" aria-pressed="true">Demo Mode</button>
+                    <button type="button" id="mode-cloud-btn" class="mode-pill" aria-pressed="false">Live Cloud</button>
+                </div>
+            </div>
 
             <!-- LOGIN VIEW -->
             <div id="login-view">
@@ -63,7 +70,7 @@
                             <label for="password">Password</label>
                             <input type="password" id="password" autocomplete="current-password" minlength="6" placeholder="••••••••" required>
                         </div>
-                        <div class="form-group">
+                        <div class="form-group" id="role-field-group">
                             <label for="role">Select Portal</label>
                             <select id="role" required>
                                 <option value="patient">Patient Dashboard</option>
@@ -80,7 +87,7 @@
                 <div class="switch-form">
                     <p>New patient? <a href="#" id="show-register">Create an account</a></p>
                     <button type="button" id="load-sample-btn" class="btn-outline login-sample-btn">Load Sample Clinic Day</button>
-                    <small class="confidential-note">Staff accounts (Doctor, Reception, Pharmacy, Billing) are confidential and issued via internal email.</small>
+                    <small class="confidential-note" id="auth-mode-note">Staff accounts (Doctor, Reception, Pharmacy, Billing) are confidential and issued via internal email.</small>
                 </div>
             </div>
 
