@@ -1,5 +1,6 @@
 import { PHARMACY_DEFAULT_FEE, STORAGE_KEYS } from '../constants.js';
 import {
+    checkAllergyConflicts,
     createDefaultInventory,
     createUniqueId,
     getDB,
@@ -15,6 +16,7 @@ import {
     isPricedMed,
     printDocument,
     roundMoney,
+    showConfirm,
     showToast,
 } from '../ui.js';
 
@@ -333,7 +335,7 @@ export function initPharmacyPage({ registerDirty, registerRefresher }) {
         });
     });
 
-    document.getElementById('btn-dispense')?.addEventListener('click', () => {
+    document.getElementById('btn-dispense')?.addEventListener('click', async () => {
         const pharQ = getDB(STORAGE_KEYS.pharmacyQ, []);
         const orderIdx = pharQ.findIndex((o) => getRecordId(o) === activeOrderId);
         if (orderIdx === -1) {
@@ -349,6 +351,19 @@ export function initPharmacyPage({ registerDirty, registerRefresher }) {
         if (chosenMeds.length === 0) {
             showToast('Select at least one medicine to dispense.', 'warning');
             return;
+        }
+
+        const conflicts = checkAllergyConflicts(order.allergies, chosenMeds);
+        if (conflicts.length > 0) {
+            const detail = conflicts.map((c) => `${c.medName} ↔ allergy "${c.allergy}" (${c.reason})`).join('; ');
+            const proceed = await showConfirm({
+                title: 'Allergy Warning Before Dispensing',
+                message: `Potential conflict for ${order.name}: ${detail}. Confirm dispensing anyway?`,
+                confirmLabel: 'Dispense Anyway',
+                cancelLabel: 'Hold Order',
+                danger: true,
+            });
+            if (!proceed) return;
         }
 
         const visitId = getRecordId(order);

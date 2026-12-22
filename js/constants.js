@@ -1,5 +1,7 @@
-export const APP_VERSION = '2.0.0';
+export const APP_VERSION = '2.1.0';
 export const SCHEMA_VERSION = 2;
+
+export const SESSION_KEY = 'mediflow_active_session';
 
 export const STORAGE_KEYS = Object.freeze({
     init: 'mediflow_db_init',
@@ -55,6 +57,22 @@ export const RX_FREQUENCIES = Object.freeze([
     'Three times daily',
     'Every 8 hours',
     'As needed',
+]);
+
+export const FREQUENCY_PER_DAY = Object.freeze({
+    'Once daily': 1,
+    'Twice daily': 2,
+    'Three times daily': 3,
+    'Every 8 hours': 3,
+    'As needed': 1,
+});
+
+export const ALLERGY_DRUG_CLASSES = Object.freeze([
+    { key: 'penicillin', label: 'Penicillin class', drugs: ['penicillin', 'amoxicillin', 'ampicillin', 'augmentin', 'piperacillin'] },
+    { key: 'nsaid', label: 'NSAID / Aspirin class', drugs: ['nsaid', 'aspirin', 'ibuprofen', 'naproxen', 'diclofenac', 'ketorolac'] },
+    { key: 'sulfa', label: 'Sulfonamide (Sulfa) class', drugs: ['sulfa', 'sulfonamide', 'sulfamethoxazole', 'cotrimoxazole', 'bactrim'] },
+    { key: 'macrolide', label: 'Macrolide class', drugs: ['macrolide', 'azithromycin', 'clarithromycin', 'erythromycin'] },
+    { key: 'cephalosporin', label: 'Cephalosporin class', drugs: ['cephalosporin', 'cephalexin', 'cefixime', 'ceftriaxone'] },
 ]);
 
 export const ALLOWED_ROLES = new Set(['patient', 'reception', 'doctor', 'pharmacy', 'billing']);

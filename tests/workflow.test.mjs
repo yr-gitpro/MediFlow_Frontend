@@ -14,7 +14,18 @@ import {
     MEDICATION_CATALOG,
     PAYMENT_METHODS,
 } from '../js/constants.js';
-import { initDatabase, getDB, setDB } from '../js/store.js';
+import {
+    calculateSuggestedQty,
+    checkAllergyConflicts,
+    clearSession,
+    getDB,
+    getSession,
+    initDatabase,
+    seedSampleClinicDay,
+    setDB,
+    setSession,
+    updatePatientVitals,
+} from '../js/store.js';
 import { STORAGE_KEYS } from '../js/constants.js';
 
 function makeMemoryStorage() {
@@ -89,5 +100,48 @@ describe('ui & domain helpers', () => {
         inv[0].stock = 0;
         setDB(STORAGE_KEYS.inventory, inv, { storage });
         assert.equal(MEDICATION_CATALOG[0].stock, 120);
+    });
+
+    it('auto-calculates suggested medicine qty from frequency and days', () => {
+        assert.equal(calculateSuggestedQty('Once daily', 5), 5);
+        assert.equal(calculateSuggestedQty('Twice daily', 3), 6);
+        assert.equal(calculateSuggestedQty('Three times daily', 4), 12);
+        assert.equal(calculateSuggestedQty('Every 8 hours', 5), 15);
+        assert.equal(calculateSuggestedQty('As needed', 0), 1);
+    });
+
+    it('detects direct and drug-class allergy conflicts accurately', () => {
+        const c1 = checkAllergyConflicts('Penicillin', [{ name: 'Amoxicillin 500mg' }, { name: 'Paracetamol 500mg' }]);
+        assert.equal(c1.length, 1);
+        assert.equal(c1[0].medName, 'Amoxicillin 500mg');
+
+        const c2 = checkAllergyConflicts('Aspirin, Sulfa', [{ name: 'Ibuprofen 400mg' }, { name: 'Cotrimoxazole' }]);
+        assert.equal(c2.length, 2);
+
+        assert.deepEqual(checkAllergyConflicts('NKDA', [{ name: 'Amoxicillin 500mg' }]), []);
+        assert.deepEqual(checkAllergyConflicts('', [{ name: 'Ibuprofen 400mg' }]), []);
+    });
+
+    it('updates triage vitals in both receptionQ and doctorQ, manages sessions, and seeds sample day', () => {
+        const storage = makeMemoryStorage();
+        const sessionStore = makeMemoryStorage();
+
+        seedSampleClinicDay(storage);
+        assert.equal(getDB(STORAGE_KEYS.receptionQ, [], storage).length, 6);
+        assert.equal(getDB(STORAGE_KEYS.doctorQ, [], storage).length, 2);
+        assert.equal(getDB(STORAGE_KEYS.billingQ, [], storage).length, 5);
+        assert.equal(getDB(STORAGE_KEYS.appointments, [], storage).length, 2);
+
+        const recQ = getDB(STORAGE_KEYS.receptionQ, [], storage);
+        const docQ = getDB(STORAGE_KEYS.doctorQ, [], storage);
+        const ok = updatePatientVitals(recQ, docQ, 'A-45-sample', 'A-45', { temp: '99.4°F', bp: '118/76 mmHg', allergies: 'Sulfa' });
+        assert.equal(ok, true);
+        assert.equal(docQ.find((p) => p.token === 'A-45').allergies, 'Sulfa');
+        assert.equal(recQ.find((p) => p.token === 'A-45').temp, '99.4°F');
+
+        setSession({ role: 'patient', name: 'Ananya Rao', phone: '9876543210' }, sessionStore);
+        assert.equal(getSession(sessionStore).name, 'Ananya Rao');
+        clearSession(sessionStore);
+        assert.equal(getSession(sessionStore), null);
     });
 });

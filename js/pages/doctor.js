@@ -6,6 +6,8 @@ import {
     STORAGE_KEYS,
 } from '../constants.js';
 import {
+    calculateSuggestedQty,
+    checkAllergyConflicts,
     createUniqueId,
     getDB,
     getRecordId,
@@ -20,6 +22,7 @@ import {
     formatMoney,
     printDocument,
     roundMoney,
+    showConfirm,
     showToast,
     statusBadgeClass,
 } from '../ui.js';
@@ -93,6 +96,7 @@ export function initDoctorPage({ registerDirty, registerRefresher }) {
     const addMedRow = (initial = {}) => {
         if (!medItemsContainer) return;
         let manualPrice = Boolean(initial.unitPrice !== undefined && initial.unitPrice !== '');
+        let manualQty = Boolean(initial.qty !== undefined && initial.qty !== '');
 
         const nameInput = el('input', {
             type: 'text',
@@ -166,7 +170,18 @@ export function initDoctorPage({ registerDirty, registerRefresher }) {
             manualPrice = priceInput.value.trim() !== '';
             updateRxEstimate();
         });
-        qtyInput.addEventListener('input', updateRxEstimate);
+        const applySuggestedQty = () => {
+            if (!manualQty) {
+                qtyInput.value = String(calculateSuggestedQty(freqSelect.value, daysInput.value));
+            }
+            updateRxEstimate();
+        };
+        freqSelect.addEventListener('change', applySuggestedQty);
+        daysInput.addEventListener('input', applySuggestedQty);
+        qtyInput.addEventListener('input', () => {
+            manualQty = qtyInput.value.trim() !== '';
+            updateRxEstimate();
+        });
 
         const rowUid = createUniqueId('medrow');
         const field = (lbl, input, key) => {
@@ -448,7 +463,7 @@ export function initDoctorPage({ registerDirty, registerRefresher }) {
         printVisitRx(patient, notesText, meds);
     });
 
-    prescriptionForm?.addEventListener('submit', (e) => {
+    prescriptionForm?.addEventListener('submit', async (e) => {
         e.preventDefault();
 
         const notesText = document.getElementById('clinical-notes').value.trim();
@@ -484,6 +499,18 @@ export function initDoctorPage({ registerDirty, registerRefresher }) {
         }
 
         const patient = docQ[patientIdx];
+        const conflicts = checkAllergyConflicts(patient.allergies, meds);
+        if (conflicts.length > 0) {
+            const detail = conflicts.map((c) => `${c.medName} ↔ allergy "${c.allergy}" (${c.reason})`).join('; ');
+            const proceed = await showConfirm({
+                title: 'Potential Allergy Conflict!',
+                message: `Warning for ${patient.name}: ${detail}. Proceed with prescribing anyway?`,
+                confirmLabel: 'Prescribe Anyway',
+                cancelLabel: 'Review Rx',
+                danger: true,
+            });
+            if (!proceed) return;
+        }
         const visitId = getRecordId(patient);
         const pharQ = getDB(STORAGE_KEYS.pharmacyQ, []);
         const billQ = getDB(STORAGE_KEYS.billingQ, []);

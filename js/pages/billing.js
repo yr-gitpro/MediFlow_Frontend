@@ -6,6 +6,7 @@ import {
     getInvoiceKey,
     importBackupPayload,
     resetMediFlowDB,
+    seedSampleClinicDay,
     setDB,
     updateReceptionStatus,
     validateBackupPayload,
@@ -40,6 +41,54 @@ export function initBillingPage({ registerRefresher }) {
         document.getElementById('pending-count').textContent = String(pendingInvoices.length);
         document.getElementById('total-revenue').textContent = formatMoney(totalRevenue);
         document.getElementById('processed-count').textContent = String(paidInvoices.length);
+
+        // Render pure-CSS revenue breakdown bars
+        const analyticsEl = document.getElementById('revenue-analytics');
+        if (analyticsEl) {
+            const byMethod = new Map();
+            paidInvoices.forEach((b) => {
+                const method = b.paymentMethod || 'Unspecified';
+                byMethod.set(method, roundMoney((byMethod.get(method) || 0) + Number(b.amt || 0)));
+            });
+            const consultTotal = roundMoney(paidInvoices.filter((b) => String(b.desc || '').toLowerCase().includes('consultation')).reduce((s, b) => s + Number(b.amt || 0), 0));
+            const rxTotal = roundMoney(totalRevenue - consultTotal);
+            const maxVal = Math.max(1, totalRevenue);
+
+            const makeBar = (label, amt, cls) => {
+                const pct = totalRevenue > 0 ? Math.max(3, Math.round((amt / maxVal) * 100)) : 0;
+                const fill = el('div', { className: `bar-fill ${cls}` });
+                fill.style.width = `${pct}%`;
+                return el(
+                    'div',
+                    { className: 'bar-row' },
+                    el('div', { className: 'bar-meta' }, el('span', { text: label }), el('strong', { text: formatMoney(amt) })),
+                    el('div', { className: 'bar-track' }, fill)
+                );
+            };
+
+            const methodRows = [...byMethod.entries()].sort((a, b) => b[1] - a[1]);
+            analyticsEl.replaceChildren(
+                el(
+                    'div',
+                    { className: 'analytics-grid' },
+                    el(
+                        'div',
+                        { className: 'analytics-col' },
+                        el('h4', { className: 'section-subheading analytics-heading', text: 'By Department' }),
+                        makeBar('Consultations', consultTotal, 'bar-orange'),
+                        makeBar('Pharmacy Medications', rxTotal, 'bar-blue')
+                    ),
+                    el(
+                        'div',
+                        { className: 'analytics-col' },
+                        el('h4', { className: 'section-subheading analytics-heading', text: 'By Payment Method' }),
+                        methodRows.length === 0
+                            ? el('p', { className: 'empty-state', text: 'Process a payment to see method breakdown.' })
+                            : methodRows.map(([m, amt]) => makeBar(m, amt, 'bar-green'))
+                    )
+                )
+            );
+        }
 
         const query = (searchInput?.value || '').trim().toLowerCase();
         const statusVal = statusFilter?.value || 'All';
@@ -246,6 +295,47 @@ export function initBillingPage({ registerRefresher }) {
         } catch {
             showToast('Unable to read backup file: invalid JSON.', 'error');
         }
+    });
+
+    document.getElementById('load-sample-btn')?.addEventListener('click', async () => {
+        const existing = getDB(STORAGE_KEYS.receptionQ, []).length;
+        if (existing > 0) {
+            const ok = await showConfirm({
+                title: 'Load Sample Clinic Day?',
+                message: 'Replace current demo records with 6 sample visits, 2 appointments, symptom reports, and billing records?',
+                confirmLabel: 'Load Sample Data',
+                cancelLabel: 'Cancel',
+            });
+            if (!ok) return;
+        }
+        seedSampleClinicDay();
+        renderBilling();
+        showToast('Sample clinic day loaded across all portals.', 'success');
+    });
+
+    document.getElementById('print-summary-btn')?.addEventListener('click', () => {
+        const billQ = getDB(STORAGE_KEYS.billingQ, []);
+        const paid = billQ.filter((b) => b.status === 'Paid');
+        const pending = billQ.filter((b) => b.status === 'Pending');
+        const totalPaid = roundMoney(paid.reduce((s, b) => s + Number(b.amt || 0), 0));
+        const totalPending = roundMoney(pending.reduce((s, b) => s + Number(b.amt || 0), 0));
+        printDocument({
+            docType: 'Daily Billing Summary',
+            statusText: new Date().toISOString().slice(0, 10),
+            metaRows: [
+                ['Paid Invoices', paid.length],
+                ['Pending Invoices', pending.length],
+                ['Collected Revenue', formatMoney(totalPaid)],
+                ['Outstanding Balance', formatMoney(totalPending)],
+            ],
+            columns: ['Token', 'Patient', 'Service', 'Method', 'Status', 'Amount'],
+            rows: billQ.length > 0
+                ? billQ.map((b) => [b.token, b.name, b.desc, b.paymentMethod || '—', b.status, formatMoney(b.amt)])
+                : [['—', 'No invoices recorded', '—', '—', '—', '$0.00']],
+            totalLabel: 'Total Collected',
+            totalAmount: totalPaid,
+            footerNote: 'MediFlow Billing — End-of-Day Summary Report',
+        });
     });
 
     document.getElementById('reset-db-btn')?.addEventListener('click', async () => {

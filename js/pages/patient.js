@@ -1,10 +1,11 @@
 import { PAIN_LABELS, STORAGE_KEYS } from '../constants.js';
-import { createUniqueId, getDB, setDB } from '../store.js';
+import { createUniqueId, getDB, getSession, setDB } from '../store.js';
 import {
     el,
     formatDateTime,
     formatMedSchedule,
     formatMoney,
+    getInitials,
     printDocument,
     roundMoney,
     showToast,
@@ -18,7 +19,9 @@ export function initPatientPage({ registerDirty, registerRefresher }) {
     const discomfortForm = document.getElementById('discomfort-form');
     const clearPatientDirty = registerDirty(discomfortForm);
     const reminderFilter = document.getElementById('reminder-filter');
+    const scopeToggleBtn = document.getElementById('patient-scope-toggle');
     const profileNameEl = document.getElementById('patient-profile-name');
+    const profileAvatarEl = document.getElementById('patient-profile-avatar');
     const reportHistoryEl = document.getElementById('patient-report-history');
     const visitsEl = document.getElementById('patient-visits');
     const visitCountEl = document.getElementById('patient-visit-count');
@@ -26,8 +29,35 @@ export function initPatientPage({ registerDirty, registerRefresher }) {
     const invoiceCountEl = document.getElementById('patient-invoice-count');
     const saveOpts = { onError: (m) => showToast(m, 'error') };
 
+    const session = getSession();
+    const activePatientName = session?.role === 'patient' && session.name ? session.name : '';
+    const activePatientPhone = session?.role === 'patient' && session.phone ? session.phone : '';
+    let scopedOnly = Boolean(activePatientName || activePatientPhone);
+
+    if (profileNameEl && activePatientName) profileNameEl.textContent = activePatientName;
+    if (profileAvatarEl && activePatientName) profileAvatarEl.textContent = getInitials(activePatientName);
+
+    const updateScopeToggleLabel = () => {
+        if (!scopeToggleBtn) return;
+        if (!activePatientName && !activePatientPhone) {
+            scopeToggleBtn.style.display = 'none';
+            return;
+        }
+        scopeToggleBtn.style.display = '';
+        scopeToggleBtn.textContent = scopedOnly ? 'Show All Demo Records' : 'My Records Only';
+        scopeToggleBtn.setAttribute('aria-pressed', String(scopedOnly));
+    };
+    updateScopeToggleLabel();
+
+    const matchesActivePatient = (nameVal, phoneVal) => {
+        if (!scopedOnly || (!activePatientName && !activePatientPhone)) return true;
+        if (activePatientPhone && phoneVal && String(phoneVal) === String(activePatientPhone)) return true;
+        if (activePatientName && nameVal && String(nameVal).trim().toLowerCase() === activePatientName.trim().toLowerCase()) return true;
+        return false;
+    };
+
     const renderPatientReminders = () => {
-        const reminders = getDB(STORAGE_KEYS.medReminders, []);
+        const reminders = getDB(STORAGE_KEYS.medReminders, []).filter((m) => matchesActivePatient(m.source, m.phone));
         const filterVal = reminderFilter?.value || 'All';
         const filtered = reminders.filter((m) => {
             if (filterVal === 'Pending') return !m.taken;
@@ -98,7 +128,7 @@ export function initPatientPage({ registerDirty, registerRefresher }) {
 
     const renderPatientReports = () => {
         if (!reportHistoryEl) return;
-        const reports = getDB(STORAGE_KEYS.patientReports, []);
+        const reports = getDB(STORAGE_KEYS.patientReports, []).filter((r) => matchesActivePatient(r.patientName, r.phone));
         const fragment = document.createDocumentFragment();
 
         if (reports.length === 0) {
@@ -127,7 +157,7 @@ export function initPatientPage({ registerDirty, registerRefresher }) {
 
     const renderPatientVisits = () => {
         if (!visitsEl) return;
-        const visits = getDB(STORAGE_KEYS.receptionQ, []).filter((v) => v.status !== 'Cancelled');
+        const visits = getDB(STORAGE_KEYS.receptionQ, []).filter((v) => v.status !== 'Cancelled' && matchesActivePatient(v.name, v.phone));
         if (visitCountEl) visitCountEl.textContent = `${visits.length} Visit${visits.length === 1 ? '' : 's'}`;
 
         const fragment = document.createDocumentFragment();
@@ -188,7 +218,7 @@ export function initPatientPage({ registerDirty, registerRefresher }) {
 
     const renderPatientInvoices = () => {
         if (!invoicesEl) return;
-        const bills = getDB(STORAGE_KEYS.billingQ, []);
+        const bills = getDB(STORAGE_KEYS.billingQ, []).filter((b) => matchesActivePatient(b.name, b.phone));
         const pendingCount = bills.filter((b) => b.status === 'Pending').length;
         if (invoiceCountEl) {
             invoiceCountEl.textContent = `${pendingCount} Pending`;
@@ -258,6 +288,11 @@ export function initPatientPage({ registerDirty, registerRefresher }) {
     refreshPatient();
     registerRefresher(refreshPatient);
     reminderFilter?.addEventListener('change', renderPatientReminders);
+    scopeToggleBtn?.addEventListener('click', () => {
+        scopedOnly = !scopedOnly;
+        updateScopeToggleLabel();
+        refreshPatient();
+    });
 
     discomfortForm?.addEventListener('submit', (e) => {
         e.preventDefault();
@@ -269,10 +304,11 @@ export function initPatientPage({ registerDirty, registerRefresher }) {
             return;
         }
 
-        const reports = getDB(STORAGE_KEYS.patientReports, []);
+        const reports = getDB(STORAGE_KEYS.patientReports, []).filter((r) => matchesActivePatient(r.patientName, r.phone));
         reports.push({
             id: createUniqueId('rpt'),
             patientName: (profileNameEl?.textContent || 'Robert Johnson').trim(),
+            phone: activePatientPhone,
             painLevel,
             symptoms,
             reviewed: false,
