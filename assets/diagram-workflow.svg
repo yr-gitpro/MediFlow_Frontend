@@ -68,14 +68,14 @@
   </g>
 
   <!-- Connector Row 1 -> Row 2 (Doctor -> Pharmacy via smooth U-path) -->
-  <path d="M618 322 L618 354 Q618 364 608 364 L212 364 Q202 364 202 374 L202 396" fill="none" stroke="#2563EB" stroke-width="3" marker-end="url(#w-blue)"/>
-  <rect x="330" y="348" width="160" height="30" rx="15" fill="#F9F7F2" stroke="#2563EB" stroke-width="1.5"/>
-  <text x="410" y="368" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#1D4ED8">Rx Order Sent</text>
+  <path d="M580 322 L580 354 Q580 364 570 364 L212 364 Q202 364 202 374 L202 396" fill="none" stroke="#2563EB" stroke-width="3" marker-end="url(#w-blue)"/>
+  <rect x="304" y="348" width="160" height="30" rx="15" fill="#F9F7F2" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="384" y="368" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#1D4ED8">Rx Order Sent</text>
 
   <!-- Consult Fee arrow directly Doctor -> Billing -->
-  <line x1="700" y1="322" x2="700" y2="396" stroke="#18A957" stroke-width="2.6" stroke-dasharray="6 5" marker-end="url(#w-green)"/>
-  <rect x="572" y="344" width="150" height="28" rx="14" fill="#F9F7F2" stroke="#18A957" stroke-width="1.5"/>
-  <text x="647" y="363" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#166534">$125 / $200 Fee</text>
+  <line x1="708" y1="322" x2="708" y2="396" stroke="#18A957" stroke-width="2.6" stroke-dasharray="6 5" marker-end="url(#w-green)"/>
+  <rect x="633" y="346" width="150" height="28" rx="14" fill="#F9F7F2" stroke="#18A957" stroke-width="1.5"/>
+  <text x="708" y="365" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#166534">$125 / $200 Fee</text>
 
   <!-- ROW 2: STEP 03 PHARMACY -->
   <g transform="translate(36, 404)">
@@ -100,13 +100,13 @@
   </g>
 
   <!-- Arrows down into Patient Portal -->
-  <line x1="202" y1="528" x2="202" y2="574" stroke="#2563EB" stroke-width="2.6" marker-end="url(#w-blue)"/>
-  <rect x="114" y="538" width="176" height="26" rx="13" fill="#F9F7F2" stroke="#2563EB" stroke-width="1.3"/>
-  <text x="202" y="556" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#1D4ED8">Med Reminders</text>
+  <line x1="202" y1="528" x2="202" y2="578" stroke="#2563EB" stroke-width="2.6" marker-end="url(#w-blue)"/>
+  <rect x="114" y="534" width="176" height="25" rx="12.5" fill="#F9F7F2" stroke="#2563EB" stroke-width="1.3"/>
+  <text x="202" y="551" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#1D4ED8">Med Reminders</text>
 
-  <line x1="618" y1="528" x2="618" y2="574" stroke="#18A957" stroke-width="2.6" marker-end="url(#w-green)"/>
-  <rect x="530" y="538" width="176" height="26" rx="13" fill="#F9F7F2" stroke="#18A957" stroke-width="1.3"/>
-  <text x="618" y="556" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#166534">Paid Receipts</text>
+  <line x1="618" y1="528" x2="618" y2="578" stroke="#18A957" stroke-width="2.6" marker-end="url(#w-green)"/>
+  <rect x="530" y="534" width="176" height="25" rx="12.5" fill="#F9F7F2" stroke="#18A957" stroke-width="1.3"/>
+  <text x="618" y="551" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#166534">Paid Receipts</text>
 
   <!-- Bottom Full-Width Patient Portal Pill -->
   <rect x="36" y="582" width="748" height="92" rx="22" fill="#141413"/>

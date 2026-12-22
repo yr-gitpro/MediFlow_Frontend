@@ -36,7 +36,7 @@
 How a patient moves through every department inside MediFlow:
 
 <p align="center">
-  <img src="assets/diagram-workflow.svg" alt="MediFlow End-to-End Clinic Workflow Diagram" width="100%">
+  <img src="assets/diagram-workflow.svg?v=2" alt="MediFlow End-to-End Clinic Workflow Diagram" width="100%">
 </p>
 
 ---
@@ -46,7 +46,7 @@ How a patient moves through every department inside MediFlow:
 Every visit token (`A-41`, `A-42`, ...) tracks cleanly through validated statuses—and only reaches **`Completed`** once no doctor, pharmacy, or unpaid billing items remain:
 
 <p align="center">
-  <img src="assets/diagram-lifecycle.svg" alt="MediFlow Patient Visit Lifecycle State Diagram" width="100%">
+  <img src="assets/diagram-lifecycle.svg?v=2" alt="MediFlow Patient Visit Lifecycle State Diagram" width="100%">
 </p>
 
 ---
@@ -56,7 +56,7 @@ Every visit token (`A-41`, `A-42`, ...) tracks cleanly through validated statuse
 A typical visit across open tabs or portals:
 
 <p align="center">
-  <img src="assets/diagram-sequence.svg" alt="MediFlow Cross-Role Visit Sequence Diagram" width="100%">
+  <img src="assets/diagram-sequence.svg?v=2" alt="MediFlow Cross-Role Visit Sequence Diagram" width="100%">
 </p>
 
 ---
@@ -66,7 +66,7 @@ A typical visit across open tabs or portals:
 All persistence flows through a single adapter module ([`js/store.js`](js/store.js)), making it straightforward to swap browser `localStorage` for a real REST API or database later:
 
 <p align="center">
-  <img src="assets/diagram-architecture.svg" alt="MediFlow Modular ES Architecture Diagram" width="100%">
+  <img src="assets/diagram-architecture.svg?v=2" alt="MediFlow Modular ES Architecture Diagram" width="100%">
 </p>
 
 ---
