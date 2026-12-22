@@ -69,6 +69,45 @@
                                 <option value="specialist">Specialist ($200)</option>
                             </select>
                         </div>
+
+                        <div class="form-section-title">Demographics &amp; Triage Vitals (Optional)</div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="patient-age">Age</label>
+                                <input type="number" id="patient-age" min="0" max="120" step="1" placeholder="e.g. 34">
+                            </div>
+                            <div class="form-group">
+                                <label for="patient-sex">Sex</label>
+                                <select id="patient-sex">
+                                    <option value="">Not specified</option>
+                                    <option value="F">Female</option>
+                                    <option value="M">Male</option>
+                                    <option value="O">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="patient-allergies">Known Allergies</label>
+                            <input type="text" id="patient-allergies" placeholder="e.g. Penicillin, Sulfa (leave blank if none)">
+                        </div>
+                        <div class="form-group">
+                            <label for="patient-complaint">Chief Complaint / Visit Reason</label>
+                            <input type="text" id="patient-complaint" placeholder="e.g. Fever &amp; sore throat">
+                        </div>
+                        <div class="form-row form-row-3">
+                            <div class="form-group">
+                                <label for="vital-temp">Temp (°F)</label>
+                                <input type="number" id="vital-temp" min="90" max="110" step="0.1" placeholder="98.6">
+                            </div>
+                            <div class="form-group">
+                                <label for="vital-bp">BP (mmHg)</label>
+                                <input type="text" id="vital-bp" pattern="\d{2,3}/\d{2,3}" title="Format like 120/80" placeholder="120/80">
+                            </div>
+                            <div class="form-group">
+                                <label for="vital-spo2">SpO₂ (%)</label>
+                                <input type="number" id="vital-spo2" min="50" max="100" step="1" placeholder="98">
+                            </div>
+                        </div>
                         <button type="submit" class="btn-primary">Register &amp; Generate Token</button>
                     </form>
                 </div>

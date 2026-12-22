@@ -61,6 +61,12 @@
                         <div class="detail-box"><strong>Name:</strong> <span id="p-name">—</span></div>
                         <div class="detail-box"><strong>Age/Sex:</strong> <span id="p-demographics">—</span></div>
                         <div class="detail-box"><strong>History:</strong> <span id="p-history">—</span></div>
+                        <div class="detail-box"><strong>Complaint:</strong> <span id="p-complaint">—</span></div>
+                    </div>
+
+                    <!-- Allergy Alert -->
+                    <div id="p-allergies" class="allergy-banner" role="status" aria-live="polite">
+                        Allergies: None selected
                     </div>
 
                     <!-- Vitals -->
@@ -76,11 +82,26 @@
                             <label for="clinical-notes">Clinical Notes</label>
                             <textarea id="clinical-notes" rows="3" placeholder="Enter symptoms and observations..." required disabled></textarea>
                         </div>
+
                         <div class="form-group">
-                            <label for="medicines">Digital Prescription</label>
-                            <textarea id="medicines" rows="4" placeholder="e.g. Paracetamol 500mg - 1 tablet - Twice a day" required disabled></textarea>
+                            <div class="rx-header-row">
+                                <span id="rx-builder-label" class="group-label">Digital Prescription (Itemized)</span>
+                                <button type="button" class="btn-small btn-secondary" id="add-med-row" disabled>+ Add Medicine</button>
+                            </div>
+                            <datalist id="med-catalog"></datalist>
+                            <div id="med-items-container" class="med-builder-list" role="group" aria-labelledby="rx-builder-label">
+                                <!-- Populated dynamically by JS -->
+                            </div>
+                            <div class="rx-total-bar">
+                                <span>Estimated Pharmacy Total:</span>
+                                <strong id="rx-estimate-total">$0.00</strong>
+                            </div>
                         </div>
-                        <button type="submit" class="btn-primary" id="btn-prescribe" disabled>Submit &amp; Send to Pharmacy</button>
+
+                        <div class="form-action-row">
+                            <button type="submit" class="btn-primary" id="btn-prescribe" disabled>Submit &amp; Send to Pharmacy</button>
+                            <button type="button" class="btn-outline" id="btn-print-rx" disabled>Print Prescription</button>
+                        </div>
                     </form>
                 </div>
 
