@@ -244,3 +244,220 @@ tr:hover td { background-color: #F9FAFB; }
     .card { padding: 18px; }
     .login-card { padding: 28px 20px; }
 }
+
+/* Intake Form Rows & Section Labels */
+.form-section-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    border-top: 1px solid var(--border-color);
+    padding-top: 16px;
+    margin: 4px 0 14px;
+}
+.form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.form-row-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.form-row .form-group { margin-bottom: 16px; }
+@media (max-width: 520px) {
+    .form-row, .form-row-3 { grid-template-columns: 1fr; }
+}
+
+/* Allergy Safety Banner */
+.allergy-banner {
+    background-color: var(--bg-color);
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--text-muted);
+    border-radius: var(--radius-md);
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 16px;
+}
+.allergy-banner.has-allergy {
+    background-color: #FEE2E2;
+    color: #991B1B;
+    border-color: #FCA5A5;
+    border-left-color: var(--danger);
+    font-weight: 600;
+}
+
+/* Structured Prescription Builder */
+.rx-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+.rx-header-row label, .rx-header-row .group-label { margin-bottom: 0; font-size: 14px; font-weight: 500; color: var(--text-main); }
+.med-builder-list { display: flex; flex-direction: column; gap: 10px; }
+.med-builder-row {
+    display: grid;
+    grid-template-columns: 1.8fr 0.9fr 1.2fr 0.65fr 0.65fr 0.85fr auto;
+    gap: 8px;
+    align-items: end;
+    background-color: var(--bg-color);
+    padding: 12px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+}
+.med-field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+}
+.med-field input, .med-field select {
+    padding: 8px 10px;
+    font-size: 13px;
+    background-color: var(--white);
+}
+.med-row-remove {
+    padding: 8px 10px;
+    font-size: 14px;
+    line-height: 1;
+}
+@media (max-width: 1180px) {
+    .med-builder-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+    .med-builder-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.rx-total-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 14px;
+    padding: 12px 14px;
+    background-color: var(--primary-light-blue);
+    border-radius: var(--radius-md);
+    color: var(--primary-navy);
+    font-size: 14px;
+}
+.rx-total-bar strong { font-size: 18px; color: var(--primary-teal); }
+
+.form-action-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+}
+.form-action-row .btn-primary { flex: 1 1 220px; margin-top: 0; }
+.btn-outline {
+    padding: 12px 18px;
+    background-color: var(--white);
+    color: var(--primary-navy);
+    border: 1px solid var(--primary-navy);
+    border-radius: var(--radius-md);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+.btn-outline:hover:not(:disabled) { background-color: var(--primary-light-blue); }
+.btn-outline:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Pharmacy Checkable Medicine Items & Billing Line Items */
+.medicine-item-check { align-items: flex-start; }
+.med-check-label { display: flex; align-items: flex-start; gap: 10px; flex: 1; cursor: pointer; min-width: 0; }
+.med-check-label input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--primary-teal); flex-shrink: 0; }
+.med-line-price { font-size: 14px; font-weight: 700; color: var(--primary-navy); white-space: nowrap; flex-shrink: 0; }
+
+.invoice-item-list { list-style: none; margin-top: 6px; padding-left: 0; display: flex; flex-direction: column; gap: 2px; }
+.invoice-item-list li { font-size: 12px; color: var(--text-muted); }
+.billing-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+/* Printable Clinical Sheet (hidden on screen, sole output in print) */
+.print-sheet { display: none; }
+
+@media print {
+    body { background: #FFFFFF !important; color: #111827 !important; }
+    .app-layout, .toast-container, .modal-backdrop { display: none !important; }
+    .print-sheet {
+        display: block !important;
+        padding: 28px;
+        max-width: 800px;
+        margin: 0 auto;
+        font-family: 'Inter', sans-serif;
+    }
+    .print-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        border-bottom: 2px solid #0B1C3D;
+        padding-bottom: 14px;
+        margin-bottom: 20px;
+    }
+    .print-brand { font-size: 22px; font-weight: 700; color: #0B1C3D; }
+    .print-brand-sub { font-size: 12px; color: #6B7280; margin-top: 2px; }
+    .print-doc-meta { text-align: right; }
+    .print-doc-type { font-size: 16px; font-weight: 700; color: #008080; text-transform: uppercase; }
+    .print-stamp {
+        display: inline-block;
+        margin-top: 6px;
+        padding: 3px 10px;
+        border: 1.5px solid #0B1C3D;
+        border-radius: 4px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+    }
+    .print-meta-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px 20px;
+        margin-bottom: 18px;
+        font-size: 13px;
+    }
+    .print-allergy {
+        border: 1px solid #DC2626;
+        background: #FEF2F2;
+        color: #991B1B;
+        padding: 8px 12px;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 16px;
+    }
+    .print-notes {
+        border: 1px solid #E5E7EB;
+        border-radius: 6px;
+        padding: 10px 12px;
+        margin-bottom: 18px;
+        font-size: 13px;
+        white-space: pre-wrap;
+    }
+    .print-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+    .print-table th, .print-table td {
+        border-bottom: 1px solid #E5E7EB;
+        padding: 10px 8px;
+        font-size: 13px;
+        text-align: left;
+    }
+    .print-table th { background-color: #F3F4F6; color: #374151; font-weight: 600; }
+    .print-total-row {
+        display: flex;
+        justify-content: flex-end;
+        gap: 24px;
+        font-size: 16px;
+        font-weight: 700;
+        color: #0B1C3D;
+        border-top: 2px solid #0B1C3D;
+        padding-top: 10px;
+        margin-top: 8px;
+    }
+    .print-footer {
+        margin-top: 32px;
+        font-size: 11px;
+        color: #6B7280;
+        border-top: 1px solid #E5E7EB;
+        padding-top: 10px;
+        text-align: center;
+    }
+}

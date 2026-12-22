@@ -4,7 +4,25 @@ All notable changes to **MediFlow Frontend** are documented in this file with ti
 
 ---
 
-## [Unreleased] — PR: Security, Core Bug Fixes, Accessibility & Documentation
+## [Unreleased] — PR #2: Vitals Intake, Structured Prescriptions, Itemized Billing & Printable Receipts
+
+**Date:** `2026-12-22` (IST, `UTC+05:30`)  
+**Branch:** `feat/vitals-prescriptions-receipts` (stacked on `fix/security-and-core-bugs` at `647ff7f`)
+
+| Timestamp (IST) | Area / Category | Files Changed | What Changed | Why It Was Needed |
+| :--- | :--- | :--- | :--- | :--- |
+| `2026-12-22 10:46` | Intake & Clinical Safety | `reception.html` | Added optional **Demographics & Triage Vitals** fields: Age (`0–120`), Sex, Known Allergies, Chief Complaint, Temperature (`°F`), BP (`systolic/diastolic`), and SpO₂ (`%`) with responsive 2- and 3-column rows and `<label for>` associations. | Previously no vitals, demographics, complaint, or allergy data could be captured during intake, leaving Doctor and Pharmacy without essential clinical context. |
+| `2026-12-22 10:46` | Clinical Safety & Rx UX | `doctor.html` | Added Chief Complaint field (`#p-complaint`), high-visibility Allergy Alert banner (`#p-allergies`), structured multi-row prescription builder (`#med-items-container`, `#add-med-row`, `<datalist id="med-catalog">`), live **Estimated Pharmacy Total** (`#rx-estimate-total`), and **Print Prescription** button (`#btn-print-rx`). Replaced the free-text `#medicines` textarea. | Free-text prescriptions could not be itemized or accurately priced, and allergies had no visual warning for prescribers. |
+| `2026-12-22 10:46` | Pharmacy Safety & Dispensing | `pharmacy.html` | Added Allergy Alert banner (`#ph-allergies`), selectable medicine checklist heading, live **Dispensing Bill Total** (`#ph-order-total`), and **Print Slip** button (`#btn-print-slip`). | Pharmacists need allergy alerts, ability to skip out-of-stock medicines when billing, and printable dispensing slips. |
+| `2026-12-22 10:46` | Layout & Print Styles | `styles.css` | Added styles for `.form-row`, `.form-row-3`, `.allergy-banner.has-allergy`, `.med-builder-row` (responsive grid), `.rx-total-bar`, `.btn-outline`, `.medicine-item-check`, `.invoice-item-list`, `.billing-actions`, and complete `@media print` styling for `.print-sheet`. | Keeps complex intake/Rx controls clean on desktop and mobile while ensuring crisp, chrome-free clinical printouts with zero popups. |
+| `2026-12-22 10:47` | Validation, Pricing & Printing | `app.js` | Added `roundMoney()`/`formatMoney()`, `MEDICATION_CATALOG` (8 demo generics with default dose & unit price), `RX_FREQUENCIES`, `formatAllergyBanner()`, `formatMedSchedule()`, and safe `printDocument()` helper (`el()`/`textContent`, cleans up on `afterprint`). Added `value`, `checked`, and `dataset` support to `el()`. Added validation for optional Age, Temp, BP, and SpO₂ with honest `Not recorded`/`Pending triage` fallbacks. Built dynamic multi-row Rx editor with auto-fill, unique `id`/`for` per generated row, and live estimate. Added Pharmacy selective checkboxes with exact itemized billing (keeping `$45.50` fallback for legacy unpriced PR #1 orders). Rendered itemized breakdowns in Billing with **Print Invoice** (`PENDING`) / **Print Receipt** (`PAID`) buttons on every row. | Eliminated hardcoded pharmacy billing (`$45.50`), prevented misleading defaults or floating-point rounding drift (`$0.30000000000000004`), enabled XSS-safe printing without popups, and preserved backwards compatibility with PR #1 records. |
+| `2026-12-22 10:47` | Accessibility Fix | `doctor.html`, `styles.css`, `app.js` | Converted `#rx-builder-label` from `<label>` (on a non-labelable `<div>`) to `<span class="group-label">` with `role="group"` on `#med-items-container`; generated unique `id`/`for` pairs for every dynamic medication row field. | Caught by automated accessibility check so all `<label>` tags strictly associate with real form controls. |
+| `2026-12-22 10:47` | Documentation | `README.md` | Documented demographics/allergies/vitals intake, structured prescriptions with itemized billing, and printable clinical sheets. | Keep repository docs aligned with new capabilities. |
+| `2026-12-22 10:48` | Verification | `node --check` + `verify-pr2.js` | Ran `node --check app.js`, static security/print CSS/HTML label checks, and DOM-mock smoke tests covering bad-BP rejection, honest blank fallbacks, allergy banner highlighting, catalog auto-pricing, `Print Prescription` XSS escaping + `afterprint` cleanup, selective dispensing (`$15.50 → $3.00`), legacy `$45.50` fallback, itemized Billing display, `Print Invoice`/`Print Receipt` stamps, and full `Waiting → Consulted → Dispensed → Completed` lifecycle. All passed. | Confirmed PR #2 features work end-to-end with zero regressions against PR #1. |
+
+---
+
+## [Unreleased] — PR #1: Security, Core Bug Fixes, Accessibility & Documentation
 
 **Date:** `2026-12-22` (IST, `UTC+05:30`)  
 **Branch:** `fix/security-and-core-bugs` (branched from `main` at `7822beb`)  

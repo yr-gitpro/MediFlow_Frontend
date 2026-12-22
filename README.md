@@ -21,6 +21,9 @@ Patient Portal (submit discomfort report)
 ## Features
 
 - **Five Role Dashboards:** Login/registration switcher (`index.html`), Reception (`reception.html`), Doctor (`doctor.html`), Pharmacy (`pharmacy.html`), Billing (`billing.html`), and Patient (`patient.html`).
+- **Demographics, Allergies & Triage Vitals:** Reception captures optional age, sex, allergies, chief complaint, temperature, BP, and SpO₂—surfacing allergy alert banners in both Doctor and Pharmacy views.
+- **Structured Prescriptions & Itemized Billing:** Doctor builds multi-row prescriptions with a demo medication catalog, dosage, frequency, duration, quantity, and unit price; Pharmacy supports selective dispensing (e.g., out-of-stock toggles) and generates exact itemized bills (no hardcoded pharmacy fee).
+- **Printable Clinical Sheets:** Safe `@media print` layouts (built via `textContent`, zero popups) for **Prescriptions** (Doctor), **Dispensing Slips** (Pharmacy), and **Itemized Invoices/Receipts** (Billing).
 - **Live Cross-Tab Sync:** Open multiple role portals in separate browser tabs—updates propagate automatically via the `storage` event.
 - **Dynamic Metrics:** Reception KPI cards (`Registered Today`, `Current Token`, `Waiting Patients`) and Billing stats (`Today's Revenue`, `Pending Bills`, `Processed Invoices`) are computed live from stored records.
 - **Safe Client-Side Rendering:** All dynamic text is rendered with `textContent` and `DocumentFragment` builders (no raw `innerHTML` interpolation).

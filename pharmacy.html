@@ -46,15 +46,27 @@
                         <div class="detail-box"><strong>Doctor:</strong> <span id="ph-doc">—</span></div>
                     </div>
 
+                    <div id="ph-allergies" class="allergy-banner" role="status" aria-live="polite">
+                        Allergies: None selected
+                    </div>
+
                     <h4 class="section-subheading">Clinical Notes</h4>
                     <div id="ph-notes" class="detail-box notes-box">Select an order to view clinical notes.</div>
 
-                    <h4 class="section-subheading">Prescribed Medicines</h4>
+                    <h4 class="section-subheading">Prescribed Medicines (Select Items to Dispense)</h4>
                     <div id="medicine-list" class="medicine-list">
                         <p class="empty-state">Select an order to view medicines.</p>
                     </div>
 
-                    <button type="button" class="btn-primary spaced-btn" id="btn-dispense" disabled>Confirm &amp; Dispense Medicines</button>
+                    <div class="rx-total-bar">
+                        <span>Dispensing Bill Total:</span>
+                        <strong id="ph-order-total">$0.00</strong>
+                    </div>
+
+                    <div class="form-action-row">
+                        <button type="button" class="btn-primary" id="btn-dispense" disabled>Confirm &amp; Dispense Medicines</button>
+                        <button type="button" class="btn-outline" id="btn-print-slip" disabled>Print Slip</button>
+                    </div>
                 </div>
             </div>
         </main>
