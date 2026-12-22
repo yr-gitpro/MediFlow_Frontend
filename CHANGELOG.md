@@ -4,7 +4,20 @@ All notable changes to **MediFlow Frontend** are documented in this file with ti
 
 ---
 
-## [Unreleased] — PR #4: Complete Clinic Operations Features
+## [Unreleased] — PR #5: Visual Polish, Inline SVGs, Dark Mode & PWA Metadata
+
+**Date:** `2026-12-22` (IST, `UTC+05:30`)  
+**Branch:** `feat/svg-darkmode-pwa` (branched from `main` at `fc3bfab`)
+
+| Timestamp (IST) | Area / Category | Files Changed | What Changed | Why It Was Needed |
+| :--- | :--- | :--- | :--- | :--- |
+| `2026-12-22 11:02` | Branding & PWA | `favicon.svg`, `manifest.webmanifest` *(new)* | Added custom navy/teal medical-cross + ECG SVG favicon and installable web app manifest (`display: standalone`). | Replaces blank browser tab icon and adds clean PWA metadata with zero external assets. |
+| `2026-12-22 11:02` | Icons & SEO Meta | `index.html`, `reception.html`, `doctor.html`, `pharmacy.html`, `billing.html`, `patient.html` | Replaced OS-dependent emoji in logos, nav links, and vitals with crisp uniform inline SVG icons (`aria-hidden="true"`); added `<meta name="description">`, `theme-color`, favicon, and manifest links on all 6 pages. | Eliminates inconsistent emoji rendering across Windows/macOS/Linux/mobile and improves polish and metadata. |
+| `2026-12-22 11:02` | Dark Mode & Footer | `js/ui.js`, `js/main.js`, `styles.css` | Added `initThemeToggle()` persisting light/dark preference (`mediflow_theme`) and respecting `prefers-color-scheme`; added WCAG-friendly `[data-theme="dark"]` palette tokens while keeping `@media print` white/ink; added consistent versioned `.app-footer` across dashboards; added `@media (prefers-reduced-motion: reduce)`. | Enhances visual ergonomics, accessibility for motion-sensitive users, and branding consistency. |
+
+---
+
+## [Merged] — PR #4: Complete Clinic Operations Features
 
 **Date:** `2026-12-22` (IST, `UTC+05:30`)  
 **Branch:** `feat/clinic-operations` (branched from `main` at `f8d6cb4`)

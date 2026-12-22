@@ -315,3 +315,81 @@ export function createDirtyTracker() {
 
     return { register, hasDirty: () => dirtyForms.size > 0 };
 }
+
+export function initThemeToggle(themeKey, appVersion) {
+    const applyTheme = (theme) => {
+        const isDark = theme === 'dark';
+        if (document.documentElement) {
+            document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        }
+        const btn = document.getElementById('theme-toggle');
+        if (btn) {
+            btn.setAttribute('aria-pressed', String(isDark));
+            btn.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+            btn.textContent = isDark ? 'Light' : 'Dark';
+        }
+    };
+
+    const getPreferredTheme = () => {
+        try {
+            const saved = localStorage.getItem(themeKey);
+            if (saved === 'dark' || saved === 'light') return saved;
+        } catch {
+            // ignore storage access errors
+        }
+        if (typeof window.matchMedia === 'function' && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            return 'dark';
+        }
+        return 'light';
+    };
+
+    let current = getPreferredTheme();
+    applyTheme(current);
+
+    let toggleBtn = document.getElementById('theme-toggle');
+    if (!toggleBtn) {
+        toggleBtn = el('button', {
+            type: 'button',
+            id: 'theme-toggle',
+            className: 'btn-small btn-secondary compact-btn theme-toggle-btn',
+            text: current === 'dark' ? 'Light' : 'Dark',
+            attrs: {
+                'aria-pressed': String(current === 'dark'),
+                'aria-label': current === 'dark' ? 'Switch to light theme' : 'Switch to dark theme',
+            },
+        });
+        const topHeader = document.querySelector?.('.top-header .user-profile');
+        if (topHeader && topHeader.parentNode) {
+            const wrap = el('div', { className: 'header-actions' });
+            topHeader.parentNode.insertBefore(wrap, topHeader);
+            wrap.appendChild(toggleBtn);
+            wrap.appendChild(topHeader);
+        } else {
+            const loginContainer = document.querySelector?.('.login-container');
+            if (loginContainer) {
+                loginContainer.insertBefore(el('div', { className: 'login-theme-row' }, toggleBtn), loginContainer.firstChild);
+            }
+        }
+    }
+
+    toggleBtn.addEventListener('click', () => {
+        current = current === 'dark' ? 'light' : 'dark';
+        try {
+            localStorage.setItem(themeKey, current);
+        } catch {
+            // ignore storage errors
+        }
+        applyTheme(current);
+    });
+
+    const mainContent = document.querySelector?.('.main-content');
+    if (mainContent && !document.getElementById('app-footer')) {
+        mainContent.appendChild(
+            el('footer', {
+                id: 'app-footer',
+                className: 'app-footer',
+                text: `MediFlow v${appVersion} · Browser-local demo prototype — do not enter real patient information.`,
+            })
+        );
+    }
+}
