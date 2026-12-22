@@ -4,7 +4,18 @@ All notable changes to **MediFlow Frontend** are documented in this file with ti
 
 ---
 
-## [Unreleased] — PR #14: Large 1:1 Scale README Diagrams
+## [Unreleased] — PR #15: Center Consult Fee Pill in Workflow Diagram
+
+**Date:** `2026-12-22` (IST, `UTC+05:30`)  
+**Branch:** `fix/workflow-svg-fee-pill` (branched from `main` at `09aa1ec`)
+
+| Timestamp (IST) | Area / Category | Files Changed | What Changed | Why It Was Needed |
+| :--- | :--- | :--- | :--- | :--- |
+| `2026-12-22 12:09` | Visual QA Fix | `assets/diagram-workflow.svg` | Separated blue `Rx Order` drop line (`x=580`) and dashed green fee line (`x=708`) and centered the `$125 / $200 Fee` pill on `x=708` (`x=633..783`). | Caught in visual verification where the blue drop line passed behind the left edge of the fee pill. |
+
+---
+
+## [Merged] — PR #14: Large 1:1 Scale README Diagrams
 
 **Date:** `2026-12-22` (IST, `UTC+05:30`)  
 **Branch:** `fix/large-readable-diagrams` (branched from `main` at `13ba784`)
