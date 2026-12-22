@@ -4,7 +4,18 @@ All notable changes to **MediFlow Frontend** are documented in this file with ti
 
 ---
 
-## [Unreleased] — PR #11: SVG Banner Text Alignment Fix
+## [Unreleased] — PR #12: Full-Width Colored SVG Diagrams for README
+
+**Date:** `2026-12-22` (IST, `UTC+05:30`)  
+**Branch:** `docs/colored-svg-readme-diagrams` (branched from `main` at `aadfc54`)
+
+| Timestamp (IST) | Area / Category | Files Changed | What Changed | Why It Was Needed |
+| :--- | :--- | :--- | :--- | :--- |
+| `2026-12-22 11:52` | README Visuals | `assets/diagram-workflow.svg`, `assets/diagram-lifecycle.svg`, `assets/diagram-sequence.svg`, `assets/diagram-architecture.svg` *(new)*, `README.md` | Replaced all 4 tiny monochrome GitHub Mermaid blocks with crisp, full-width color-coded vector SVG diagrams styled in MediFlow's exact warm-paper palette (`#F4F1EA` bg, `#F9F7F2` cards, `#D97706` amber Reception, `#FF4D1C` orange Doctor, `#2563EB` blue Pharmacy, `#18A957` green Billing, `#DC2626` red Cancel, `#141413` carbon Patient Portal). | GitHub's dark-mode Mermaid renderer made diagrams tiny, black-and-white, clipped long labels, and overlaid zoom buttons on top of text. |
+
+---
+
+## [Merged] — PR #11: SVG Banner Text Alignment Fix
 
 **Date:** `2026-12-22` (IST, `UTC+05:30`)  
 **Branch:** `fix/readme-banner-text-wrap` (branched from `main` at `bbe705b`)
